@@ -1,0 +1,21 @@
+{
+  "version": "v4_split40_30_30_156photos",
+  "seed": 2026,
+  "split_method": "stratified_random_per_photo",
+  "requested_ratios": {
+    "train": 0.4,
+    "val": 0.3,
+    "test": 0.3
+  },
+  "counts": {
+    "train": 62,
+    "test": 47,
+    "val": 47
+  },
+  "source_metadata_sha256": "2dfb7f11535b8a411f325f60b9230f371001643713590f3427f779a7ba775cca",
+  "physical_bottle_ids_known": false,
+  "pixel_bytes_changed": false,
+  "augmentation_in_dataset_files": false,
+  "test_independent_of_all_prior_experiments": false,
+  "scope": "progress-3 v3.3 photos (102) + new photos 7892-7946 (54), all re-split together; exploratory, test is not independent of earlier experiments for the 102 old photos. No bottle IDs."
+}

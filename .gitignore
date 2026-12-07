@@ -7,7 +7,8 @@ node_modules/
 # local-only: data, exports, scratch notes
 gd/
 img/
-data/
+data/*
+!data/comvis_dataset_v4/
 runs/
 *.zip
 *.heic

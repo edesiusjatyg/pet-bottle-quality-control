@@ -1,0 +1,4 @@
+split,label_hilang,label_miring,normal,penyok
+test,11,12,13,11
+train,14,17,16,15
+val,11,13,12,11
