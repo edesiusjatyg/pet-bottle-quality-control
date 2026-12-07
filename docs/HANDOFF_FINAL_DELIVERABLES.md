@@ -63,3 +63,25 @@ Branch: `deliverables/final-report` (turunan `feat/dino-frozen`, yang memuat PR 
   `results_external/clahe_roi/`, dan `progress3_403030/V4_RETRAINING.md`. Jika ada run
   baru, perbarui tabel dan jalankan ulang `tools/make_report_figures.py` dan
   `tools/build_final_ppt.py`.
+
+## Keputusan yang sudah dibuat (jangan dibuka ulang tanpa alasan)
+
+- **Dataset:** sejak Progress 3 semua botol dianggap acak, ID botol tidak dipakai. Split murni acak per foto,
+  40:30:30, seed 2026. Dataset v4 = 102 foto Progress 3 + 54 foto baru (7892--7946), dibagi ulang bersama.
+- **Model utama:** DINOv2 ViT-S/14 beku + class token + regresi logistik (cabang PCD). MobileNetV3 sebagai
+  pembanding. DINOv3 belum dicoba (butuh persetujuan lisensi Meta di Hugging Face). Tidak ada head native
+  DINOv2 yang dicoba (HF checkpoint tidak punya).
+- **CLAHE:** diuji sebelum Canny pada lokalisasi saja, bukan di classifier. IoU naik, klasifikasi tidak konsisten.
+  Model final tidak memakai CLAHE. Hasil ada di `results_external/clahe_roi/` dan `results_external/clahe_ml/`.
+- **Placeholder:** nama mahasiswa 3, kontribusi, dan detail akuisisi sengaja dikosongkan oleh pemilik proyek.
+  Jangan diisi dengan tebakan.
+- **Demo:** enam model (SVM, XGBoost, MobileNetV3 raw/PCD, DINOv2 raw/PCD). Stack: backend FastAPI di
+  Hugging Face Space (Docker, CPU), frontend statis di Vercel. Marquee foto contoh adalah permintaan pemilik.
+- **Branch:** tidak ada PR/merge yang dibuat. Push hanya ke branch fitur.
+
+## Cara lanjut
+
+1. `git checkout deliverables/final-report`
+2. Kerjakan butir 1--9 di atas berurutan. Butir 3 (test DINOv2) dan 1 (kompilasi) paling mendesak.
+3. Setelah angka berubah, jalankan ulang `tools/make_report_figures.py` dan `tools/build_final_ppt.py`,
+   lalu perbarui tabel di `docs/laporan_final/main.tex`.
