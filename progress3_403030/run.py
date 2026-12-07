@@ -4,11 +4,25 @@ import argparse,datetime,json,os,platform,sys,time,traceback
 from importlib.metadata import version,PackageNotFoundError
 import numpy as np,pandas as pd
 from common import dataset_root,identity,digest,save_json,load_json,audit
+from vision import preprocessing_config
 
 HERE=Path(__file__).resolve().parent
 CORE=['common.py','vision.py','features.py','ml.py','deep_learning.py']
 
 def core_hashes():return {p:digest(HERE/p) for p in CORE}
+
+def resolve_preprocessing(out,clahe_edge=None,tile=None):
+    saved=[]
+    for name in ['ml_selected_config.json','dl_selected_config.json']:
+        if (out/name).exists():
+            saved.append(preprocessing_config(load_json(out/name).get('preprocessing')))
+    config=dict(saved[0]) if saved else preprocessing_config()
+    if clahe_edge is not None:config['clahe_edge']=clahe_edge
+    if tile is not None:config['tile']=tile
+    config=preprocessing_config(config)
+    if any(c!=config for c in saved):
+        raise ValueError('Preprocessing differs from this run. Choose a fresh --output directory.')
+    return config
 
 def environment():
     import torch
@@ -26,6 +40,7 @@ def lock(root,out):
     if old.exists() and load_json(old)!=core_hashes():raise ValueError('Training source changed: use a fresh run.')
     ml=load_json(out/'ml_selected_config.json');dl=load_json(out/'dl_selected_config.json')
     if ml['dataset']!=identity(root) or dl['dataset']!=identity(root):raise ValueError('Dataset mismatch')
+    resolve_preprocessing(out)
     save_json(out/'selection_lock.json',{'dataset':identity(root),'core_sha256':core_hashes(),
         'config_sha256':{p:digest(out/p) for p in ['ml_selected_config.json','dl_selected_config.json']},
         'locked_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -73,8 +88,12 @@ def main():
     p.add_argument('--batch-size',type=int,default=16);p.add_argument('--augmentation-copies',type=int,default=5)
     p.add_argument('--backbone',default=str(HERE/'models/backbone_imagenet_v2.pt'))
     p.add_argument('--importance-repeats',type=int,default=10)
+    p.add_argument('--clahe-edge',type=float,default=None,help='CLAHE clip limit before Canny for ROI detection; 0 disables it, 2 is the v4 experiment.')
+    p.add_argument('--clahe-tile',type=int,default=None,help='CLAHE grid size (default 8). Inherits saved settings when continuing a run.')
     p.add_argument('--evaluate-test',action='store_true')
     a=p.parse_args();root=dataset_root(a.data);out=Path(a.output).expanduser().resolve()
+    try:preprocessing=resolve_preprocessing(out,a.clahe_edge,a.clahe_tile)
+    except ValueError as e:p.error(str(e))
     if min(a.ml_folds,a.dl_folds)<2 or max(a.ml_folds,a.dl_folds)>14:p.error('CV folds must be between 2 and 14')
     if min(a.head_epochs,a.fine_epochs,a.batch_size,a.size,a.importance_repeats)<1 or a.augmentation_copies<0:p.error('Invalid training dimensions/counts')
     if not 1<=a.unfreeze_blocks<=17:p.error('--unfreeze-blocks must be 1..17')
@@ -93,18 +112,21 @@ def main():
             save_json(out/f'command_{a.stage}.json',{'argv':sys.argv,'args':vars(a),'dataset':str(root)})
             save_json(out/f'environment_{a.stage}.json',environment())
             if a.stage in ['all','ml','dl']:
+                for name in ['ml_selected_config.json','dl_selected_config.json']:
+                    if (out/name).exists() and load_json(out/name)['dataset']!=identity(root):
+                        raise ValueError('Dataset differs from this run; choose a fresh --output.')
                 fp=out/'training_source_fingerprints.json'
                 if fp.exists() and load_json(fp)!=core_hashes():raise ValueError('Training core changed: use a new output')
                 save_json(fp,core_hashes());save_json(out/'dataset_audit.json',audit(root))
             if a.stage in ['all','vision']:
                 from audit_vision import audit as vision_audit
-                for split in ['train','val']:vision_audit(root,out/'vision_audit'/split,split)
+                for split in ['train','val']:vision_audit(root,out/'vision_audit'/split,split,preprocessing)
             if a.stage in ['all','ml']:
                 from ml import run_cv
-                run_cv(root,out,a.glcm_distances,a.ml_folds,a.seed)
+                run_cv(root,out,a.glcm_distances,a.ml_folds,a.seed,preprocessing)
             if a.stage in ['all','dl']:
                 from deep_learning import run_cv
-                run_cv(root,out,a.device,a.size,a.dl_folds,a.head_epochs,a.fine_epochs,a.batch_size,a.augmentation_copies,a.unfreeze_blocks,a.seed,a.backbone)
+                run_cv(root,out,a.device,a.size,a.dl_folds,a.head_epochs,a.fine_epochs,a.batch_size,a.augmentation_copies,a.unfreeze_blocks,a.seed,a.backbone,preprocessing)
             if a.stage in ['all','verify']:
                 from verify import verify
                 verify(root,out,a.device)

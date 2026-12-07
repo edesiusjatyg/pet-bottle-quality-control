@@ -14,7 +14,7 @@ def predict(image,results,model='all',device='auto'):
             if model not in ['all',name]:continue
             path=results/c['model_path']
             if digest(path)!=c['model_sha256']:raise ValueError('ML checksum mismatch')
-            f,info,_=extract(rgb,'roi',c['glcm_distance'])
+            f,info,_=extract(rgb,'roi',c['glcm_distance'],cfg.get('preprocessing'))
             x=reference_apply(pd.DataFrame([f]),c['reference']);fitted=joblib.load(path)
             out[name]={'label':str(predict_model(name,fitted,x)[0]),'glcm_distance':c['glcm_distance'],
                 'roi_found':info['roi_found'],'axis_found':info['axis_found'],'label_found':f['label_found']}
@@ -25,7 +25,7 @@ def predict(image,results,model='all',device='auto'):
         names=cfg['models'] if model=='all' else cfg['selected_models'] if model=='selected' else [model]
         for name in names:
             fitted,c,_=load_model(results,name,dev)
-            im=prepare(rgb,'roi')[0] if c['branch']=='pcd' else rgb
+            im=prepare(rgb,'roi',cfg.get('preprocessing'))[0] if c['branch']=='pcd' else rgb
             tensor=normalize(np.stack([letterbox(im,cfg['size'])]))
             prob=predict_tensor(fitted,tensor,dev)[0]
             out[name]={'label':CLASSES[int(prob.argmax())],'softmax':dict(zip(CLASSES,map(float,prob))),

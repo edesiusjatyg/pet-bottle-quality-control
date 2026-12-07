@@ -38,16 +38,13 @@ sys.path.insert(0, str(CODE_DIR))
 from common import CLASSES, digest, load_json, load_rgb  # noqa: E402
 from features import extract, reference_apply  # noqa: E402
 from ml import predict_model  # noqa: E402
-from vision import letterbox, locate, prepare  # noqa: E402
+from vision import letterbox, locate, prepare, preprocessing_config  # noqa: E402
 
 # Shown in this order in the UI.
 ML_MODELS = ["svm", "xgboost"]
-DL_MODELS = ["dl_raw_partial", "dl_pcd_partial"]
 LABELS = {
     "svm": "SVM (PCD + fitur manual)",
     "xgboost": "XGBoost (PCD + fitur manual)",
-    "dl_raw_partial": "MobileNetV3, foto mentah",
-    "dl_pcd_partial": "MobileNetV3, foto hasil PCD",
 }
 
 
@@ -61,6 +58,11 @@ class Predictor:
         self.lock = threading.Lock()  # torch/xgboost models are not guaranteed thread-safe
         ml_cfg = load_json(model_dir / "ml_selected_config.json")
         dl_cfg = load_json(model_dir / "dl_selected_config.json")
+        if ml_cfg['dataset'] != dl_cfg['dataset']:
+            raise ValueError('ML and DL checkpoints use different datasets')
+        self.preprocessing = preprocessing_config(ml_cfg.get('preprocessing'))
+        if self.preprocessing != preprocessing_config(dl_cfg.get('preprocessing')):
+            raise ValueError('ML and DL checkpoints use different preprocessing')
         self.size = dl_cfg["size"]
         self.ml = {}
         import joblib
@@ -72,14 +74,14 @@ class Predictor:
                 raise ValueError(f"{name}: checksum mismatch")
             self.ml[name] = (joblib.load(path), c)
         self.dl = {}
-        for name in DL_MODELS:
+        for name in dl_cfg['selected_models']:
             model, c, _ = load_model(model_dir, name, self.device)
             self.dl[name] = (model, c)
         self.dl_selected = set(dl_cfg["selected_models"])
 
     def predict(self, rgb: np.ndarray) -> dict:
         h, w = rgb.shape[:2]
-        _, info, _ = locate(rgb)
+        _, info, _ = locate(rgb, **self.preprocessing)
         found = bool(info["roi_found"]) and not info.get("fallback")
         bbox = None
         if found:
@@ -98,7 +100,7 @@ class Predictor:
         models = {}
         with self.lock:
             for name, (fitted, c) in self.ml.items():
-                f, finfo, _ = extract(rgb, "roi", c["glcm_distance"])
+                f, finfo, _ = extract(rgb, "roi", c["glcm_distance"], self.preprocessing)
                 x = reference_apply(pd.DataFrame([f]), c["reference"])
                 models[name] = {
                     "title": LABELS[name], "kind": "ml",
@@ -106,11 +108,11 @@ class Predictor:
                     "probabilities": None,
                 }
             for name, (model, c) in self.dl.items():
-                im = prepare(rgb, "roi")[0] if c["branch"] == "pcd" else rgb
+                im = prepare(rgb, "roi", self.preprocessing)[0] if c["branch"] == "pcd" else rgb
                 tensor = self.normalize(np.stack([letterbox(im, self.size)]))
                 prob = self.predict_tensor(model, tensor, self.device)[0]
                 models[name] = {
-                    "title": LABELS[name], "kind": "dl",
+                    "title": "MobileNetV3, foto hasil PCD" if c['branch'] == 'pcd' else "MobileNetV3, foto mentah", "kind": "dl",
                     "label": CLASSES[int(prob.argmax())],
                     "probabilities": dict(zip(CLASSES, map(float, prob))),
                     "selected": name in self.dl_selected,
