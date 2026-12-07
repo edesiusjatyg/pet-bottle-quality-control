@@ -16,9 +16,18 @@ def letterbox(rgb, size=224):
         method=Image.Resampling.LANCZOS, color=(128,128,128)))
 
 
-def locate(rgb):
+def _clahe_l(rgb,clip,tile=8):
+    lab=cv2.cvtColor(rgb,cv2.COLOR_RGB2LAB)
+    lab[:,:,0]=cv2.createCLAHE(clip,(tile,tile)).apply(lab[:,:,0])
+    return cv2.cvtColor(lab,cv2.COLOR_LAB2RGB)
+
+
+def locate(rgb,clahe_edge=0,clahe_cap=0,tile=8):
+    """clahe_edge/clahe_cap: CLAHE clip limit applied to the lightness channel before
+    Canny edges / before cap HSV masking (0 = off, the shipped behaviour). The returned
+    crop always comes from the original pixels."""
     h,w = rgb.shape[:2]
-    hsv=cv2.cvtColor(rgb,cv2.COLOR_RGB2HSV)
+    hsv=cv2.cvtColor(_clahe_l(rgb,clahe_cap,tile) if clahe_cap else rgb,cv2.COLOR_RGB2HSV)
     blue=((hsv[:,:,0]>=92)&(hsv[:,:,0]<=128)&(hsv[:,:,1]>=95)&(hsv[:,:,2]>=35)).astype(np.uint8)*255
     blue=cv2.morphologyEx(blue,cv2.MORPH_CLOSE,np.ones((3,3),np.uint8))
     contours,_=cv2.findContours(blue,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
@@ -48,7 +57,7 @@ def locate(rgb):
                 'axis_angle_deg':None,'bbox':[0,0,w,h]},np.ones((h,w),bool)
     _,cap,cap_c=max(caps,key=lambda x:x[0]);cx=cap[0]+cap[2]/2;cy=cap[1]+cap[3]/2
     diameter=max(cap[2],cap[3])
-    gray=cv2.cvtColor(rgb,cv2.COLOR_RGB2GRAY)
+    gray=cv2.cvtColor(_clahe_l(rgb,clahe_edge,tile) if clahe_edge else rgb,cv2.COLOR_RGB2GRAY)
     edge=cv2.Canny(cv2.GaussianBlur(gray,(3,3),0),30,100)
     joined=cv2.morphologyEx(edge,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8),iterations=2)
     joined=cv2.dilate(joined,np.ones((3,3),np.uint8))
