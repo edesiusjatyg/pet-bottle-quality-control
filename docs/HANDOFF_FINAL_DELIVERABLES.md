@@ -14,6 +14,21 @@ Branch: `deliverables/final-report` (turunan `feat/dino-frozen`, yang memuat PR 
 | Dataset v4 | `data/comvis_dataset_v4/` | 156 foto, di repo (40 MB). |
 | Demo | `demo/` | Backend FastAPI dengan enam model, frontend statis. |
 
+## Status per luaran final (sesuai sheet TIMELINE Pengerjaan)
+
+| Luaran | Status | Yang masih kurang |
+|---|---|---|
+| Laporan Final (PDF, LaTeX sesuai template) | **Belum jadi PDF.** Draf `.tex` ada. | Kompilasi di Overleaf, isi placeholder, cek halaman (butir 1, 2). |
+| PPT Presentasi Final | Draf 15 slide ada, belum dirender. | Cek tata letak, isi placeholder, isi baris DINOv2 test, ganti screenshot demo (butir 2, 3, 7). |
+| Source Code, GitHub | Ada di repo ini. | Repo harus publik saat penilaian, putuskan merge ke `main` (butir 5, 6). |
+| Link Repository di laporan | Sudah tertulis di laporan. | Pastikan URL sesuai setelah repo/branch final ditentukan. |
+| Dataset Primer, link publik beserta dokumentasi | Dataset v4 ada di repo. **Link publik dan dokumentasi akuisisi belum ada.** | Tautan akses publik, dokumentasi akuisisi (butir 2, 5). |
+| Demo/Inferensi | Kode demo siap dan teruji lokal (HTTP = CLI = prediksi tersimpan). **Belum di-deploy, Docker belum di-build.** | Akun HF dan Vercel, deploy, isi `API_URL` (butir 4). |
+| Eksperimen final PCD+ML vs Raw+DL vs PCD+DL | Ada di val dan test (kecuali DINOv2 test). | Evaluasi test DINOv2 (butir 3). |
+| Ablasi/analisis pengaruh PCD | Ada: $\Delta$F1 raw vs PCD, ablasi CLAHE. Belum ada ablasi per tahap PCD (mis. hanya ROI vs ROI+filter). | Opsional bila waktu ada. |
+| Kontribusi tiap anggota | **Placeholder.** | Diisi kelompok (butir 2). |
+| Bukti akuisisi data sendiri di UB | **Belum ada di repo.** Aturan 8 di sheet mensyaratkan dokumentasi proses akuisisi dan contoh data mentah sebelum preprocessing. | Foto/dokumentasi proses pengambilan, taruh di laporan atau `docs/`. Foto asli lama ada di Drive, 54 foto baru asli (238 MB) hanya lokal. |
+
 ## Harus dikerjakan Honiboni / kelompok
 
 1. **Kompilasi laporan di Overleaf.** Upload isi `docs/laporan_final/`, kompilasi dengan
