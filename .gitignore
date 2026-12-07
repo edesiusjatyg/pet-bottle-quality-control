@@ -14,3 +14,4 @@ runs/
 *.HEIC
 .claude/
 build/
+demo/frontend/.taste-skill/chrome*/
