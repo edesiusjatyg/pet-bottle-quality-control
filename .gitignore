@@ -16,3 +16,10 @@ runs/
 .claude/
 build/
 demo/frontend/.taste-skill/chrome*/
+
+# Generated LaTeX build intermediates
+docs/laporan_final/*.aux
+docs/laporan_final/*.bbl
+docs/laporan_final/*.blg
+docs/laporan_final/*.log
+docs/laporan_final/*.out

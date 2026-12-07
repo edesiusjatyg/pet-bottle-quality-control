@@ -1,6 +1,14 @@
 \documentclass[10pt,twocolumn,a4paper]{article}
 \usepackage[margin=1.7cm,columnsep=0.65cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
 \usepackage{times}
+\else
+\usepackage{fontspec}
+\setmainfont{NimbusRoman}[Path=fonts/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\fi
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{multirow}
@@ -20,39 +28,43 @@
 
 \definecolor{notegray}{RGB}{90,90,90}
 % Bagian yang belum diketahui penulis draf ini ditandai dengan \isian dan harus diisi kelompok.
-\newcommand{\isian}[1]{\textcolor{notegray}{\textit{[Isi: #1]}}}
+\newcommand{\isian}[1]{\textcolor{notegray}{\textit{[Konfirmasi kelompok: #1]}}}
 \newcommand{\projecttitle}{Inspeksi Visual Botol PET Aquviva 700\,ml dengan Pengolahan Citra Digital, Machine Learning, dan Deep Learning (MobileNetV3 dan DINOv2)}
 
 \title{\bfseries \projecttitle}
 \author{
-Edesius Jaty Giovanni$^{1}$, Alia Atikah Sana$^{1}$, \isian{nama mahasiswa 3}$^{1}$\\[-1mm]
+Ivan$^{1}$, Alia$^{1}$\\[-1mm]
 \small $^{1}$\isian{Program Studi}, Fakultas Ilmu Komputer, Universitas Brawijaya\\
-\small Email: \isian{email mahasiswa 1, 2, dan 3}
+\small Email: \isian{email Ivan dan Alia}\\
+\small \isian{identitas lengkap dan NIM anggota}
 }
 \date{}
 
 \begin{document}
+\raggedbottom
 \maketitle
 
 \begin{abstract}
-Pemeriksaan kualitas kemasan botol air minum masih sering dilakukan secara visual. Kami membangun sistem inspeksi untuk botol PET Aquviva 700\,ml yang mengelompokkan foto ke empat kelas: normal, penyok, label miring, dan label hilang. Data primer berupa 156 foto botol yang kami ambil sendiri di lingkungan Universitas Brawijaya, dibagi acak per foto menjadi 62 data latih, 47 validasi, dan 47 uji. Pengolahan citra mencari tutup botol lewat segmentasi warna HSV, menelusuri tepi dengan Canny, lalu meluruskan botol dengan analisis komponen utama untuk menghasilkan ROI. Dari ROI diekstraksi 64 fitur bentuk, label, dan tekstur untuk SVM dan XGBoost. Dua model deep learning, MobileNetV3 dan DINOv2 ViT-S/14, dipakai sebagai ekstraktor fitur beku dan dibandingkan pada foto utuh (raw) maupun ROI (PCD). Pada data validasi, ROI meningkatkan macro-F1 MobileNetV3 dari 0,788 menjadi 0,918 dan DINOv2 dari 0,841 menjadi 0,959. Pada data uji eksploratif, MobileNetV3 PCD mencapai macro-F1 0,805 dibanding 0,751 untuk raw, sedangkan SVM dan XGBoost berada di 0,62--0,63. CLAHE sebelum deteksi tepi menaikkan IoU kotak botol terhadap anotasi manual, tetapi tidak konsisten memperbaiki akurasi klasifikasi. Model DINOv2 belum dievaluasi pada data uji. Sistem dilengkapi demo web yang menampilkan kelas dari enam model dan letak botol.
+Pemeriksaan kualitas kemasan memerlukan pengenalan bentuk badan dan posisi label. Proyek ini membangun sistem inspeksi botol PET Aquviva 700 ml untuk empat kelas, yaitu normal, penyok, label miring, dan label hilang. Dataset primer berisi 156 foto yang diambil bersama oleh Ivan dan Alia di lingkungan Universitas Brawijaya selama sekitar empat minggu. Data dibagi acak per foto menjadi 62 train, 47 validation, dan 47 test. Pipeline pengolahan citra mencari tutup melalui segmentasi warna HSV, menelusuri tepi Canny, dan meluruskan botol dengan analisis komponen utama untuk menghasilkan ROI. Sebanyak 64 fitur bentuk, label, dan tekstur dipakai oleh SVM dan XGBoost. MobileNetV3 dan DINOv2 ViT-S/14 digunakan sebagai ekstraktor fitur beku pada foto utuh dan ROI. Pada validation, macro-F1 MobileNetV3 meningkat dari 0,788 menjadi 0,918, sedangkan DINOv2 meningkat dari 0,841 menjadi 0,959. Pada test eksploratif, MobileNetV3 menghasilkan macro-F1 0,751 untuk raw dan 0,805 untuk PCD. DINOv2 menghasilkan 0,817 dan 0,873, dengan 41 dari 47 foto PCD dikenali benar. CLAHE sebelum Canny meningkatkan IoU lokalisasi, tetapi dampaknya terhadap klasifikasi tidak konsisten. Demo lokal menampilkan prediksi enam model dan kotak botol. Split per foto, identitas botol yang tidak dicatat, serta penggunaan ulang foto test membatasi klaim generalisasi ke botol baru.
 \end{abstract}
 
-\noindent\textbf{Keywords:} image processing, computer vision, quality inspection, MobileNetV3, DINOv2, primary dataset.
+\noindent\textbf{Keywords:} image processing, quality inspection, MobileNetV3, DINOv2, primary dataset.
 
 \section{Pendahuluan}
 Botol air minum dalam kemasan harus lolos pemeriksaan bentuk badan dan label sebelum didistribusikan. Cacat seperti badan penyok, label miring, dan label hilang mudah dikenali mata, tetapi pemeriksaan manual lambat dan tidak konsisten antarpemeriksa. Foto dari kamera telepon cukup untuk menilai cacat tersebut, sehingga pengolahan citra dan visi komputer relevan untuk membantu pemeriksaan di lingkungan kampus maupun lini produksi kecil.
 
-Metode yang dipakai dalam proyek ini merupakan teknik yang sudah mapan. Segmentasi warna dan deteksi tepi Canny~\cite{canny1986} dipakai untuk menemukan botol, CLAHE~\cite{zuiderveld1994} untuk menguji peningkatan kontras, fitur tekstur GLCM~\cite{haralick1973} bersama SVM~\cite{cortes1995} dan XGBoost~\cite{chen2016} untuk jalur machine learning klasik, serta MobileNetV3~\cite{howard2019} dan DINOv2~\cite{oquab2023} untuk jalur deep learning. \isian{tambahkan dua sampai tiga penelitian terkait inspeksi visual kemasan atau botol dan jelaskan celah yang diisi proyek ini}
+Metode yang dipakai dalam proyek ini merupakan teknik yang sudah mapan. Segmentasi warna dan deteksi tepi Canny~\cite{canny1986} dipakai untuk menemukan botol, CLAHE~\cite{zuiderveld1994} untuk menguji peningkatan kontras, fitur tekstur GLCM~\cite{haralick1973} bersama SVM~\cite{cortes1995} dan XGBoost~\cite{chen2016} untuk jalur machine learning klasik, serta MobileNetV3~\cite{howard2019} dan DINOv2~\cite{oquab2023} untuk jalur deep learning. Kazmi dkk.~\cite{kazmi2022} memakai pengolahan citra untuk menginspeksi tutup, penyok, dan kesejajaran label pada botol plastik dengan kamera serta pencahayaan terkontrol. Penelitian tersebut menunjukkan relevansi petunjuk tepi dan bentuk untuk inspeksi kemasan, tetapi kondisi akuisisinya berbeda dari foto telepon pada proyek ini. Howard dkk.~\cite{howard2019} mengembangkan MobileNetV3 untuk efisiensi arsitektur, sedangkan Oquab dkk.~\cite{oquab2023} mempelajari fitur visual umum tanpa supervisi yang dapat dipakai pada tugas hilir. Proyek ini membandingkan fitur manual, MobileNetV3, dan DINOv2 pada empat kelas kemasan dengan foto yang sama. Fokus analisisnya adalah pengaruh ROI hasil PCD terhadap klasifikasi, bukan perbandingan langsung accuracy dengan penelitian yang dataset dan protokolnya berbeda.
 
 Kontribusi proyek ini adalah (1) dataset primer 156 foto botol Aquviva yang diambil sendiri di UB, (2) pipeline PCD berbasis tutup botol yang menghasilkan ROI tegak, (3) perbandingan PCD+ML, Raw+DL, dan PCD+DL pada split yang sama, (4) uji CLAHE pada tahap lokalisasi, dan (5) demo web yang menampilkan hasil enam model.
 
 \section{Data Primer dan Akuisisi Data}
 \subsection{Objek dan Lokasi Akuisisi}
-Objek adalah botol PET Aquviva 700\,ml. Empat kelas dipakai: \texttt{normal}, \texttt{penyok}, \texttt{label\_miring}, dan \texttt{label\_hilang}. Botol dipotret satu per foto dengan latar polos. \isian{lokasi tepat di lingkungan UB, tanggal dan periode pengambilan, serta alasan objek dipilih}
+Objek adalah botol PET Aquviva 700\,ml. Empat kelas dipakai: \texttt{normal}, \texttt{penyok}, \texttt{label\_miring}, dan \texttt{label\_hilang}. Botol dipotret satu per foto dengan latar polos. Pengambilan dilakukan di lingkungan Universitas Brawijaya selama sekitar satu bulan, atau empat minggu. Ivan dan Alia mengerjakan keseluruhan dataset bersama, dengan pengambilan yang tersebar dalam sekitar empat tahap mingguan tanpa pembatas fase formal. Tanggal dan lokasi yang lebih spesifik belum dicatat di metadata.
 
 \subsection{Prosedur Akuisisi}
-Foto asli berukuran antara 2202$\times$2202 dan 4284$\times$5712 piksel. Selama pengolahan, foto dikoreksi orientasi EXIF dan diperkecil sehingga sisi terpanjang 1024 piksel. \isian{perangkat kamera, jarak, sudut, pencahayaan, latar, dan variasi kondisi yang sengaja dibuat}
+Foto asli berukuran antara 2202$\times$2202 dan 4284$\times$5712 piksel. Selama pengolahan, foto dikoreksi orientasi EXIF dan diperkecil sehingga sisi terpanjang 1024 piksel. Foto diambil menggunakan kamera iPhone pada jarak sekitar 40--70 cm dari objek. Sudut pengambilan bervariasi, meliputi frontal atau tegak lurus dan pengambilan miring sekitar $45^\circ$. Jarak dan sudut merupakan perkiraan pengambil data, bukan anotasi pengukuran per foto. Pencahayaan dan latar tidak dicatat secara terstruktur per sesi.
+
+Kondisi normal dipotret tanpa perubahan pada botol. Untuk label miring, label dilepas lalu dipasang kembali dengan posisi miring. Label hilang dipotret ketika label dilepas. Untuk kondisi penyok, label dipasang kembali sebelum badan botol ditekan hingga penyok. Prosedur ini dapat menimbulkan atribut visual yang bertumpang tindih, seperti label berkerut pada botol penyok. Bukti foto atau video proses akuisisi masih menunggu dokumentasi yang dimiliki kelompok.
 
 \begin{figure}[H]
 \centering
@@ -139,7 +151,7 @@ Ablasi tambahan: CLAHE sebelum Canny pada tahap lokalisasi dengan \textit{clip} 
 Pada 71 foto beranotasi, kotak komponen tepi tanpa CLAHE memiliki IoU rata-rata 0,792 dan 80\% foto berIoU $\ge0{,}75$. Sumbu botol ditemukan pada 93\% foto. Dengan CLAHE sebelum Canny (clip 2) IoU rata-rata menjadi 0,807 dan 90\% foto berIoU $\ge0{,}75$, tetapi sumbu ditemukan pada 87\% foto: tepi tambahan dari kontras yang diperkuat membuat sebagian foto jatuh ke kotak cadangan berbasis tutup. Clip 4 menurunkan IoU rata-rata menjadi 0,743. Pemilihan clip dilakukan pada anotasi yang sama, sehingga angka ini cenderung optimistis. CLAHE pada tahap deteksi tutup hampir tidak mengubah hasil (68 dari 71 foto sama).
 
 \subsection{Hasil Machine Learning dan Deep Learning}
-Tabel~\ref{tab:result} memuat hasil pada 47 foto validasi, dan Tabel~\ref{tab:test} hasil pada 47 foto uji. Pada validasi, setiap foto bernilai sekitar 2,1 poin accuracy, sehingga selisih kecil tidak bermakna.
+Tabel~\ref{tab:result} memuat hasil pada 47 foto validasi, dan Tabel~\ref{tab:test} hasil pada 47 foto uji. Pada validasi, setiap foto bernilai sekitar 2,1 poin accuracy, sehingga selisih beberapa foto belum cukup untuk mendukung klaim keunggulan yang kuat.
 
 \begin{table}[H]
 \centering
@@ -162,7 +174,7 @@ PCD+DL & DINOv2 & \textbf{0,957} & \textbf{0,962} & \textbf{0,958} & \textbf{0,9
 
 \begin{table}[H]
 \centering
-\caption{Data uji (47 foto), dievaluasi sekali setelah konfigurasi dikunci. DINOv2 belum diuji.}
+\caption{Data uji eksploratif (47 foto). Konfigurasi dibekukan sebelum evaluasi, tanpa refit atau seleksi ulang dari test.}
 \label{tab:test}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{llcccc}
@@ -173,8 +185,8 @@ PCD+ML & SVM & 0,617 & 0,650 & 0,628 & 0,619\\
 PCD+ML & XGBoost & 0,617 & 0,668 & 0,628 & 0,632\\
 Raw+DL & MobileNetV3 & 0,745 & 0,772 & 0,756 & 0,751\\
 PCD+DL & MobileNetV3 & 0,809 & 0,846 & 0,816 & 0,805\\
-Raw+DL & DINOv2 & -- & -- & -- & --\\
-PCD+DL & DINOv2 & -- & -- & -- & --\\
+Raw+DL & DINOv2 & 0,809 & 0,819 & 0,817 & 0,817\\
+PCD+DL & DINOv2 & 0,872 & 0,890 & 0,881 & 0,873\\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -189,9 +201,9 @@ Pada validasi silang 5-lipat di data latih, DINOv2 (\textit{class token} + regre
 \end{figure}
 
 \subsection{Analisis Pengaruh PCD}
-Pengaruh PCD dihitung sebagai $\Delta F1 = F1_{\mathrm{PCD+Model}} - F1_{\mathrm{Raw+Model}}$. Pada validasi, $\Delta F1=+0{,}130$ untuk MobileNetV3 dan $+0{,}118$ untuk DINOv2. Pada uji, $\Delta F1=+0{,}054$ untuk MobileNetV3. Arah dampaknya sama di kedua split dan kedua model, tetapi besarnya menyusut pada data uji.
+Pengaruh PCD dihitung sebagai $\Delta F1 = F1_{\mathrm{PCD+Model}} - F1_{\mathrm{Raw+Model}}$. Pada validasi, $\Delta F1=+0{,}129$ untuk MobileNetV3 dan $+0{,}117$ untuk DINOv2. Pada uji, $\Delta F1=+0{,}054$ untuk MobileNetV3 dan $+0{,}055$ untuk DINOv2. Arah dampaknya sama di kedua split dan kedua model, tetapi besarnya menyusut pada data uji.
 
-Penjelasan yang paling masuk akal berasal dari bentuk datanya. Pada foto utuh, botol hanya menempati sebagian kecil gambar dan posisinya berbeda-beda, sehingga fitur global terbagi antara botol dan latar. ROI membuat botol tegak dan memenuhi bingkai, sehingga perbedaan badan penyok atau letak label muncul pada posisi yang tetap. Kesalahan terbanyak pada foto utuh adalah normal yang terbaca label miring (7 dari 12 foto normal pada MobileNetV3), Penjelasan ini belum diuji dengan eksperimen yang mengisolasi tiap faktor, sehingga masih berupa dugaan.
+Penjelasan yang paling masuk akal berasal dari bentuk datanya. Pada foto utuh, botol hanya menempati sebagian kecil gambar dan posisinya berbeda-beda, sehingga fitur global terbagi antara botol dan latar. ROI membuat botol tegak dan memenuhi bingkai, sehingga perbedaan badan penyok atau letak label muncul pada posisi yang tetap. Kesalahan terbanyak pada foto utuh adalah normal yang terbaca label miring (7 dari 12 foto normal pada MobileNetV3). Penjelasan ini belum diuji dengan eksperimen yang mengisolasi tiap faktor, sehingga masih berupa dugaan.
 
 \paragraph{CLAHE.} CLAHE sebelum Canny tidak konsisten meningkatkan klasifikasi. Pada data uji, SVM naik dari 0,619 ke 0,630 dan XGBoost dari 0,632 ke 0,684, tetapi PCD+DL \textit{frozen} turun dari 0,805 ke 0,794, sementara PCD \textit{partial} naik dari 0,827 ke 0,848. Pada kepala native MobileNetV3 dengan \textit{learning rate} 0,003, macro-F1 uji turun dari 0,771 ke 0,745. Karena CLAHE tidak diberikan langsung ke classifier dan efeknya berbeda antarmodel, kami tidak menyimpulkan bahwa CLAHE memperbaiki sistem. Model final tidak memakai CLAHE.
 
@@ -211,16 +223,18 @@ Kegagalan pengolahan citra yang terdokumentasi adalah foto \texttt{normal01.jpg}
 \label{fig:cm}
 \end{figure}
 
+Pada test, DINOv2 PCD salah pada 6 dari 47 foto. Dua foto label miring terbaca penyok. Dari 13 foto normal, empat salah, yaitu dua menjadi penyok, satu label miring, dan satu label hilang. Sebelas foto label hilang dan sebelas foto penyok dikenali benar. Raw DINOv2 salah pada 9 foto. Hasil ini melengkapi analisis validation tanpa mengubah konfigurasi model atau ground truth setelah test.
+
 \subsection{Efisiensi dan Kelayakan Implementasi}
-Seluruh pelatihan dan inferensi berjalan di CPU. Backbone dibekukan sehingga pelatihan DINOv2 hanya melatih classifier kecil di atas fitur yang di-\textit{cache}. \isian{ukur dan tulis waktu inferensi per foto, ukuran model, dan kebutuhan memori dari demo}
+Seluruh pelatihan dan inferensi berjalan di CPU. Backbone dibekukan sehingga pelatihan DINOv2 hanya melatih classifier kecil di atas fitur yang di-\textit{cache}. Pengukuran lokal CPU dengan empat thread PyTorch pada 12 foto validation, tiga per kelas, setelah dua foto pemanasan menghasilkan median 0,321 detik dan persentil ke-95 0,425 detik per foto untuk enam model sekaligus. Pengukuran mencakup ROI, fitur, dan prediksi, serta mengecualikan upload, decoding, encoding preview, unduhan weights, dan cold start. RSS puncak proses sekitar 662,8 MiB. Checkpoint ML/MobileNet terpilih berukuran 12,60 MB, backbone DINOv2 88,25 MB, dan head DINO portabel sekitar 0,14 MB. Angka ini berasal dari lingkungan pengujian lokal dan tidak merepresentasikan latensi server publik.
 
 \section{Demo / Prototipe Sistem}
-Demo berupa aplikasi web. Pengguna mengunggah foto atau memilih foto contoh, lalu halaman menampilkan kotak botol dan kelas dari enam model: SVM, XGBoost, MobileNetV3 (raw dan PCD), dan DINOv2 (raw dan PCD), disertai probabilitas untuk model deep learning dan hasil suara terbanyak. Backend memakai FastAPI dengan satu endpoint \texttt{POST /predict}. Foto tidak disimpan. Hasil HTTP diverifikasi sama dengan inferensi CLI dan prediksi validasi tersimpan pada 47 foto untuk enam model (282 prediksi). Untuk menjalankan lokal, ikuti \texttt{demo/README.md} pada repositori. \isian{tautan demo publik setelah di-deploy}
+Demo berupa aplikasi web. Pengguna mengunggah foto atau memilih foto contoh, lalu halaman menampilkan kotak botol dan kelas dari enam model: SVM, XGBoost, MobileNetV3 (raw dan PCD), dan DINOv2 (raw dan PCD), disertai keluaran softmax untuk MobileNetV3, probabilitas regresi logistik untuk DINOv2, dan hasil suara terbanyak. Nilai tersebut belum dikalibrasi. Suara terbanyak belum dievaluasi sebagai model ensemble. Backend memakai FastAPI dengan satu endpoint \texttt{POST /predict}. Foto tidak disimpan. Hasil HTTP diverifikasi sama dengan inferensi CLI dan prediksi validasi tersimpan pada 47 foto untuk enam model (282 prediksi). Untuk menjalankan lokal, ikuti \texttt{demo/README.md} pada repositori. Demo lokal sudah diuji. Deployment publik ditunda sampai akun Hugging Face dan Vercel tersedia, sehingga tidak ada tautan layanan publik yang diklaim aktif.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\columnwidth]{figures/demo_screenshot.png}
-\caption{Antarmuka demo: foto contoh, area unggah, dan panel hasil.}
+\caption{Demo lokal setelah unggah foto, menampilkan kotak botol dan hasil enam model. Keputusan suara terbanyak hanya tampilan pembanding dan belum dievaluasi sebagai model ensemble.}
 \label{fig:demo}
 \end{figure}
 
@@ -234,24 +248,23 @@ Demo berupa aplikasi web. Pengguna mengunggah foto atau memilih foto contoh, lal
 \toprule
 Anggota & Kontribusi Utama\\
 \midrule
-Mahasiswa 1 & \isian{kontribusi aktual}\\
-Mahasiswa 2 & \isian{kontribusi aktual}\\
-Mahasiswa 3 & \isian{kontribusi aktual}\\
+Ivan & Pengerjaan seluruh dataset bersama Alia. Deep learning, MobileNetV3 dan DINOv2.\\
+Alia & Pengerjaan seluruh dataset bersama Ivan. Machine learning, SVM dan XGBoost.\\
 \bottomrule
 \end{tabular}}
 \end{table}
-\isian{tulis kontribusi aktual dan spesifik tiap anggota, termasuk keterlibatan dalam akuisisi data}
+Kelompok beranggotakan dua orang. Rincian kontribusi pengolahan citra di luar pengerjaan dataset belum disebutkan secara terpisah.
 
 \section{Kesimpulan}
-Pada dataset 156 foto botol Aquviva, ROI hasil pengolahan citra berbasis tutup meningkatkan macro-F1 model deep learning dibanding foto utuh: pada validasi dari 0,788 ke 0,918 (MobileNetV3) dan 0,841 ke 0,959 (DINOv2), dan pada uji dari 0,751 ke 0,805 (MobileNetV3). Model deep learning dengan backbone beku mengungguli SVM dan XGBoost dengan 64 fitur manual. DINOv2 dipilih sebagai model utama berdasarkan validasi silang dan validasi, dengan MobileNetV3 sebagai pembanding. CLAHE sebelum deteksi tepi menaikkan IoU kotak, tetapi tidak konsisten memperbaiki klasifikasi.
+Pada dataset 156 foto botol Aquviva, ROI hasil pengolahan citra berbasis tutup meningkatkan macro-F1 model deep learning dibanding foto utuh: pada validasi dari 0,788 ke 0,918 (MobileNetV3) dan 0,841 ke 0,959 (DINOv2), dan pada uji dari 0,751 ke 0,805 (MobileNetV3) serta 0,817 ke 0,873 (DINOv2). Model deep learning dengan backbone beku mengungguli SVM dan XGBoost dengan 64 fitur manual. DINOv2 dipilih sebagai model utama berdasarkan validasi silang dan validasi, dengan MobileNetV3 sebagai pembanding. CLAHE sebelum deteksi tepi menaikkan IoU kotak, tetapi tidak konsisten memperbaiki klasifikasi.
 
-Keterbatasannya: data hanya 156 foto, identitas botol tidak dicatat sehingga independensi antarsplit tidak terjamin, split uji sudah beberapa kali dianalisis pada tahap pengembangan, dan DINOv2 belum dievaluasi pada data uji. Arah pengembangan yang realistis adalah mengambil foto botol fisik baru sebagai uji akhir dan mengevaluasi DINOv2 sekali pada split uji setelah konfigurasinya dikunci.
+Keterbatasannya: data hanya 156 foto, identitas botol tidak dicatat sehingga independensi antarsplit tidak terjamin, split uji sudah beberapa kali dianalisis pada tahap pengembangan, serta perbandingan model memakai grid dan protokol CV yang berbeda. Arah pengembangan yang realistis adalah mengambil foto botol fisik baru sebagai uji akhir dengan kondisi pencahayaan, pose, dan cacat yang terdokumentasi, kemudian mengunci model sebelum evaluasi pada botol baru tersebut.
 
 \section*{Pernyataan Dataset Primer}
-Kami menyatakan bahwa dataset utama pada project ini merupakan \textbf{data primer yang dikumpulkan sendiri oleh kelompok di dalam lingkungan Universitas Brawijaya}. \isian{ringkasan lokasi dan periode akuisisi}
+Kami menyatakan bahwa dataset utama pada project ini merupakan \textbf{data primer yang dikumpulkan sendiri oleh kelompok di dalam lingkungan Universitas Brawijaya}. Akuisisi dilakukan bersama oleh Ivan dan Alia di lingkungan UB selama sekitar satu bulan. Identitas lengkap dan bukti proses dilengkapi oleh kelompok.
 
 \section*{Ketersediaan Kode dan Data}
-Kode: \url{https://github.com/edesiusjatyg/pet-bottle-quality-control}. Dataset v4 (156 foto, ukuran 1024 piksel) tersedia di folder \texttt{data/comvis\_dataset\_v4} pada repositori tersebut. \isian{tautan dataset publik beserta dokumentasi akuisisi, bila ditempatkan di luar repositori}
+Kode: \url{https://github.com/edesiusjatyg/pet-bottle-quality-control}. Dataset v4 (156 foto, ukuran 1024 piksel) tersedia di folder \texttt{data/comvis\_dataset\_v4} pada repositori tersebut. Folder berisi foto sebelum ROI dengan sisi panjang 1024 piksel, bukan seluruh berkas kamera resolusi penuh. Manifest menyediakan dimensi sumber dan checksum. Bukti proses akuisisi dan konfirmasi detail lapangan masih menunggu kelompok.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

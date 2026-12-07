@@ -1,0 +1,54 @@
+{
+  "dataset": {
+    "version": "v4_split40_30_30_156photos",
+    "files": {
+      "metadata.csv": "9ac5b8d80c64245d9887d2e5d75bc4602badd6b949bdce6275bafb7892427437",
+      "class_names.json": "23ef4f61928c6ed13ba6a9df45c67a01b2b2cd8fbc1687cac427bf23299c92e4",
+      "splits/train.csv": "b20cafc647fe030149d090e676609379a990e17bf8bbdeece5ecb3965208e02d",
+      "splits/val.csv": "e2c805469f7365d7c7b1b20b32ff6b1cb1c529d504dad7d8f2f30c1fe07c9e67",
+      "splits/test.csv": "b29957d7468bca73a45431f60b6b62c81656d3443f8d8eda433515ea5cb7e0c6"
+    },
+    "class_names": [
+      "label_hilang",
+      "label_miring",
+      "normal",
+      "penyok"
+    ]
+  },
+  "selected_config_sha256": "bdd9c2b4fb3b553802cf1654ad7a85ebb6c3c5e257d232c43004757b3600d3ae",
+  "source_sha256": {
+    "common.py": "bb92622cd029b9be654f5fc889f3ca6fe85bacd6d961a04b44c9f4a91e825a1d",
+    "vision.py": "c86ad7246386c7657eb206546acee1cfe14c3dd01873ca40e0186309aa0fe5e2",
+    "deep_learning.py": "c06690b48edb15ffb9b9e0cb041bc82f270a646e6682997e80f9ed7811dac6e2",
+    "dino_frozen.py": "2ed9f7da2060bbad880aa34ecd9cec21059530ffa0eeb00d34e930ce50b84bd1",
+    "dino_test.py": "593fa4307553553f0c1dda2639c6e154e993077b77546cf85038d73ec0343a33"
+  },
+  "primary_models": {
+    "dino_cls_logreg_raw": {
+      "feature_set": "cls",
+      "classifier": "logreg",
+      "branch": "raw",
+      "parameters": {
+        "C": 1.0
+      },
+      "model_path": "models/dino_cls_logreg_raw.joblib",
+      "sha256": "97c1d312f547d676c8d35d51719c76c7ffd3e62950f868b451862299190f07bd",
+      "train_cv_macro_f1_pair_mean": 0.8867724867724868
+    },
+    "dino_cls_logreg_pcd": {
+      "feature_set": "cls",
+      "classifier": "logreg",
+      "branch": "pcd",
+      "parameters": {
+        "C": 1.0
+      },
+      "model_path": "models/dino_cls_logreg_pcd.joblib",
+      "sha256": "e7fadb4dc96a03ad2e6158ee271786afddd87c6dddde06cc78c179729f14568c",
+      "train_cv_macro_f1_pair_mean": 0.8867724867724868
+    }
+  },
+  "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+  "selection": "existing predeclared cls + logistic regression; no refit or reselection",
+  "evaluation_status": "exploratory, reused v4 photographs; not an independent test",
+  "locked_at_utc": "2026-12-07T10:06:46.633432+00:00"
+}

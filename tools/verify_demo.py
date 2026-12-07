@@ -31,6 +31,8 @@ def main():
     dino = {n: c for n, c in (load_json(dino_dir/'selected_config.json')['models'].items() if (dino_dir/'selected_config.json').exists() else [])
             if (c['feature_set'], c['classifier']) == ('cls', 'logreg')}
     names = ['svm', 'xgboost', *config['selected_models']]
+    from dino_predict import load as load_dino_cli, predict as dino_cli_predict
+    dino_cli_session = load_dino_cli(dino_dir) if dino else None
     expected = {name: pd.read_csv(a.results/f'{name}_val_predictions.csv').set_index('image_id')
                 for name in names}
     expected.update({name: pd.read_csv(dino_dir/f'{name}_val_predictions.csv').set_index('image_id') for name in dino})
@@ -47,10 +49,15 @@ def main():
             cli = {}
             for name in names:
                 cli.update(cli_predict(path, a.results, name, 'cpu'))
+            if dino:
+                cli.update(dino_cli_predict(path, dino_dir, dino_cli_session))
             for name in [*names, *dino]:
                 actual = payload['models'][name]
                 label = expected[name].loc[photo['image_id'], 'predicted_label']
-                assert actual['label'] == label and (name in dino or cli[name]['label'] == label), (photo['image_id'], name)
+                assert actual['label'] == label and cli[name]['label'] == label, (photo['image_id'], name)
+                if name in dino:
+                    np.testing.assert_allclose(list(actual['probabilities'].values()),
+                                               list(cli[name]['probabilities'].values()), atol=1e-6)
                 if actual['probabilities'] is not None and name not in dino:
                     np.testing.assert_allclose(list(actual['probabilities'].values()),
                                                list(cli[name]['softmax'].values()), atol=1e-7)

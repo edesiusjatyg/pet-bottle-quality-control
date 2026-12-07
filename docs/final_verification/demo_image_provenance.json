@@ -1,0 +1,194 @@
+[
+  {
+    "demo_file": "normal-1.jpg",
+    "image_id": "img_1Hu-EgDV8yaF-lEOWY-NEE2gvqGDLGrfL",
+    "source_filename": "normal04.jpg",
+    "dataset_path": "images/train/normal/normal04.jpg",
+    "split": "train",
+    "class_name": "normal",
+    "public_source_url": "https://raw.githubusercontent.com/edesiusjatyg/pet-bottle-quality-control/e95e81804046bea5428341585f0626fef502437a/data/comvis_dataset_v4/images/train/normal/normal04.jpg",
+    "anonymous_status": 200,
+    "public_source_sha256": "6e3fd441addbc4af1894c07c8d88c4953810832f8ff7214dccd32ad800eadc6c",
+    "thumbnail_paths": [
+      "demo/frontend/img/m/normal-1.jpg",
+      "demo/frontend/img/s/normal-1.jpg"
+    ],
+    "transform": "Pillow RGB thumbnail only, quality 88, no added pixels, annotations or EXIF"
+  },
+  {
+    "demo_file": "normal-2.jpg",
+    "image_id": "img_1Ii03IhnAEo4jkQxXhSCllcD45tuKBPrS",
+    "source_filename": "normal4808.JPG",
+    "dataset_path": "images/train/normal/normal4808.jpg",
+    "split": "train",
+    "class_name": "normal",
+    "public_source_url": "https://raw.githubusercontent.com/edesiusjatyg/pet-bottle-quality-control/e95e81804046bea5428341585f0626fef502437a/data/comvis_dataset_v4/images/train/normal/normal4808.jpg",
+    "anonymous_status": 200,
+    "public_source_sha256": "f742a1d3244d57e65b36ec8dacabcb489a97e5e548a3d52822bd9b8aad148c15",
+    "thumbnail_paths": [
+      "demo/frontend/img/m/normal-2.jpg",
+      "demo/frontend/img/s/normal-2.jpg"
+    ],
+    "transform": "Pillow RGB thumbnail only, quality 88, no added pixels, annotations or EXIF"
+  },
+  {
+    "demo_file": "normal-3.jpg",
+    "image_id": "img_1KT-1a42c_r0vRr1flNk49yADNTeqQYTH",
+    "source_filename": "normal02.jpg",
+    "dataset_path": "images/train/normal/normal02.jpg",
+    "split": "train",
+    "class_name": "normal",
+    "public_source_url": "https://raw.githubusercontent.com/edesiusjatyg/pet-bottle-quality-control/e95e81804046bea5428341585f0626fef502437a/data/comvis_dataset_v4/images/train/normal/normal02.jpg",
+    "anonymous_status": 200,
+    "public_source_sha256": "aad4ad40c4ebe4b41c7030d2327876a5f3d83fc5e71fc715b0d249dcce458781",
+    "thumbnail_paths": [
+      "demo/frontend/img/m/normal-3.jpg",
+      "demo/frontend/img/s/normal-3.jpg"
+    ],
+    "transform": "Pillow RGB thumbnail only, quality 88, no added pixels, annotations or EXIF"
+  },
+  {
+    "demo_file": "penyok-1.jpg",
+    "image_id": "img_16oRDcI1ZkfzVhPx8iww781oC2w9Uu7gS",
+    "source_filename": "penyok4897.JPG",
+    "dataset_path": "images/train/penyok/penyok4897.jpg",
+    "split": "train",
+    "class_name": "penyok",
+    "public_source_url": "https://raw.githubusercontent.com/edesiusjatyg/pet-bottle-quality-control/e95e81804046bea5428341585f0626fef502437a/data/comvis_dataset_v4/images/train/penyok/penyok4897.jpg",
+    "anonymous_status": 200,
+    "public_source_sha256": "cf5bf64a4252656d193e8876ee8bf36660b97220746491d6ea30494427cfce36",
+    "thumbnail_paths": [
+      "demo/frontend/img/m/penyok-1.jpg",
+      "demo/frontend/img/s/penyok-1.jpg"
+    ],
+    "transform": "Pillow RGB thumbnail only, quality 88, no added pixels, annotations or EXIF"
+  },
+  {
+    "demo_file": "penyok-2.jpg",
+    "image_id": "img_1Equv4_hrJV_dwIGOsiwVDsh_xVi3VCFY",
+    "source_filename": "penyok4890.JPG",
+    "dataset_path": "images/train/penyok/penyok4890.jpg",
+    "split": "train",
+    "class_name": "penyok",
+    "public_source_url": "https://raw.githubusercontent.com/edesiusjatyg/pet-bottle-quality-control/e95e81804046bea5428341585f0626fef502437a/data/comvis_dataset_v4/images/train/penyok/penyok4890.jpg",
+    "anonymous_status": 200,
+    "public_source_sha256": "3f686265201435201d34bf1db1c647ebe5f1cb1a6035add559c2e40ce47af45d",
+    "thumbnail_paths": [
+      "demo/frontend/img/m/penyok-2.jpg",
+      "demo/frontend/img/s/penyok-2.jpg"
+    ],
+    "transform": "Pillow RGB thumbnail only, quality 88, no added pixels, annotations or EXIF"
+  },
+  {
+    "demo_file": "penyok-3.jpg",
+    "image_id": "img_1HzAUaJ68n_hEf7aLVXrlU2rnr42P1eDA",
+    "source_filename": "penyok4868.JPG",
+    "dataset_path": "images/train/penyok/penyok4868.jpg",
+    "split": "train",
+    "class_name": "penyok",
+    "public_source_url": "https://raw.githubusercontent.com/edesiusjatyg/pet-bottle-quality-control/e95e81804046bea5428341585f0626fef502437a/data/comvis_dataset_v4/images/train/penyok/penyok4868.jpg",
+    "anonymous_status": 200,
+    "public_source_sha256": "3a2bb644ce188bd5a5975ea768c00234c9c75cf1d5199eac489c5466fedc0a56",
+    "thumbnail_paths": [
+      "demo/frontend/img/m/penyok-3.jpg",
+      "demo/frontend/img/s/penyok-3.jpg"
+    ],
+    "transform": "Pillow RGB thumbnail only, quality 88, no added pixels, annotations or EXIF"
+  },
+  {
+    "demo_file": "labelmiring-1.jpg",
+    "image_id": "img_11KAaJD0UiFPkhbUYoXLIGVpQHHvE2x00",
+    "source_filename": "labelmiring01.jpg",
+    "dataset_path": "images/train/label_miring/labelmiring01.jpg",
+    "split": "train",
+    "class_name": "label_miring",
+    "public_source_url": "https://raw.githubusercontent.com/edesiusjatyg/pet-bottle-quality-control/e95e81804046bea5428341585f0626fef502437a/data/comvis_dataset_v4/images/train/label_miring/labelmiring01.jpg",
+    "anonymous_status": 200,
+    "public_source_sha256": "bcd6258750f21a70294fdd091954f615f175ba7e447b1a450f6166eb04bd25b4",
+    "thumbnail_paths": [
+      "demo/frontend/img/m/labelmiring-1.jpg",
+      "demo/frontend/img/s/labelmiring-1.jpg"
+    ],
+    "transform": "Pillow RGB thumbnail only, quality 88, no added pixels, annotations or EXIF"
+  },
+  {
+    "demo_file": "labelmiring-2.jpg",
+    "image_id": "img_14r1oUuydbNMLok2r-HkkCDSOZfbbRVJD",
+    "source_filename": "labelmiring4856.JPG",
+    "dataset_path": "images/train/label_miring/labelmiring4856.jpg",
+    "split": "train",
+    "class_name": "label_miring",
+    "public_source_url": "https://raw.githubusercontent.com/edesiusjatyg/pet-bottle-quality-control/e95e81804046bea5428341585f0626fef502437a/data/comvis_dataset_v4/images/train/label_miring/labelmiring4856.jpg",
+    "anonymous_status": 200,
+    "public_source_sha256": "c479099786f5379d033e4f404a7922886936f7dd144214bfa9fc7ba0a88ac6e6",
+    "thumbnail_paths": [
+      "demo/frontend/img/m/labelmiring-2.jpg",
+      "demo/frontend/img/s/labelmiring-2.jpg"
+    ],
+    "transform": "Pillow RGB thumbnail only, quality 88, no added pixels, annotations or EXIF"
+  },
+  {
+    "demo_file": "labelmiring-3.jpg",
+    "image_id": "img_17x58Rdqzs-S3EzWkV3j69z7rShkTb83Y",
+    "source_filename": "labelmiring04.jpg",
+    "dataset_path": "images/train/label_miring/labelmiring04.jpg",
+    "split": "train",
+    "class_name": "label_miring",
+    "public_source_url": "https://raw.githubusercontent.com/edesiusjatyg/pet-bottle-quality-control/e95e81804046bea5428341585f0626fef502437a/data/comvis_dataset_v4/images/train/label_miring/labelmiring04.jpg",
+    "anonymous_status": 200,
+    "public_source_sha256": "af765d1642d653c91eadeaa4746a6a989a720e46d827e65b11f6d766f6920b39",
+    "thumbnail_paths": [
+      "demo/frontend/img/m/labelmiring-3.jpg",
+      "demo/frontend/img/s/labelmiring-3.jpg"
+    ],
+    "transform": "Pillow RGB thumbnail only, quality 88, no added pixels, annotations or EXIF"
+  },
+  {
+    "demo_file": "labelhilang-1.jpg",
+    "image_id": "img_11Bm3JNAVU-Yg01BFGVg12wlTCksSAE6I",
+    "source_filename": "labelhilang4860.JPG",
+    "dataset_path": "images/train/label_hilang/labelhilang4860.jpg",
+    "split": "train",
+    "class_name": "label_hilang",
+    "public_source_url": "https://raw.githubusercontent.com/edesiusjatyg/pet-bottle-quality-control/e95e81804046bea5428341585f0626fef502437a/data/comvis_dataset_v4/images/train/label_hilang/labelhilang4860.jpg",
+    "anonymous_status": 200,
+    "public_source_sha256": "3ea581e37d14413318a3bf390c9f1367ad62553fc4b9318c5d4eea794d10c746",
+    "thumbnail_paths": [
+      "demo/frontend/img/m/labelhilang-1.jpg",
+      "demo/frontend/img/s/labelhilang-1.jpg"
+    ],
+    "transform": "Pillow RGB thumbnail only, quality 88, no added pixels, annotations or EXIF"
+  },
+  {
+    "demo_file": "labelhilang-2.jpg",
+    "image_id": "img_14jYywdRYLEvBRYmHx8W-6USyLI67p1BJ",
+    "source_filename": "labelhilang4825.JPG",
+    "dataset_path": "images/train/label_hilang/labelhilang4825.jpg",
+    "split": "train",
+    "class_name": "label_hilang",
+    "public_source_url": "https://raw.githubusercontent.com/edesiusjatyg/pet-bottle-quality-control/e95e81804046bea5428341585f0626fef502437a/data/comvis_dataset_v4/images/train/label_hilang/labelhilang4825.jpg",
+    "anonymous_status": 200,
+    "public_source_sha256": "e6b19bd65b64276f221a00a9f0fb0c8bb1ac63659922221c8fec30d1a8904cc5",
+    "thumbnail_paths": [
+      "demo/frontend/img/m/labelhilang-2.jpg",
+      "demo/frontend/img/s/labelhilang-2.jpg"
+    ],
+    "transform": "Pillow RGB thumbnail only, quality 88, no added pixels, annotations or EXIF"
+  },
+  {
+    "demo_file": "labelhilang-3.jpg",
+    "image_id": "img_18ZIQqd42wmlZSjl3hnbv39nC0CPG-bpc",
+    "source_filename": "labelhilang4850.JPG",
+    "dataset_path": "images/train/label_hilang/labelhilang4850.jpg",
+    "split": "train",
+    "class_name": "label_hilang",
+    "public_source_url": "https://raw.githubusercontent.com/edesiusjatyg/pet-bottle-quality-control/e95e81804046bea5428341585f0626fef502437a/data/comvis_dataset_v4/images/train/label_hilang/labelhilang4850.jpg",
+    "anonymous_status": 200,
+    "public_source_sha256": "5681855891a4c3602f7488cfa39fba1bf613c2c2a7d3a42701941ee0027edd1b",
+    "thumbnail_paths": [
+      "demo/frontend/img/m/labelhilang-3.jpg",
+      "demo/frontend/img/s/labelhilang-3.jpg"
+    ],
+    "transform": "Pillow RGB thumbnail only, quality 88, no added pixels, annotations or EXIF"
+  }
+]

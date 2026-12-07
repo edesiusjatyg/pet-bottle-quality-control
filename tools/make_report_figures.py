@@ -1,5 +1,5 @@
 """Figures for docs/laporan_final (pipeline, samples, PCD steps, F1 chart)."""
-import sys, shutil
+import sys, shutil, json
 from pathlib import Path
 import numpy as np, cv2, matplotlib
 matplotlib.use('Agg')
@@ -62,19 +62,20 @@ fig.tight_layout(); fig.savefig(OUT / 'pcd_steps.png', dpi=200); plt.close(fig)
 
 # 4 val macro-F1 chart
 names = ['SVM', 'XGBoost', 'MobileNetV3\nRaw', 'MobileNetV3\nPCD', 'DINOv2\nRaw', 'DINOv2\nPCD']
-vals = [.775, .571, .788, .918, .841, .959]
+measurements=json.loads((ROOT/'docs/final_verification/final_metrics.json').read_text())
+vals = [m['macro_f1'] for m in measurements if m['split']=='val']
 colors = ['#9aa5b1', '#9aa5b1', '#6baed6', '#2171b5', '#fdae6b', '#e6550d']
-fig, ax = plt.subplots(figsize=(3.4, 2.3)); b = ax.bar(range(6), vals, color=colors)
-for i, v in enumerate(vals): ax.text(i, v + .015, f'{v:.2f}', ha='center', fontsize=7)
-ax.set_xticks(range(6)); ax.set_xticklabels(names, fontsize=6); ax.set_ylim(0, 1.08); ax.set_ylabel('Macro-F1 validasi'); ax.spines[['top', 'right']].set_visible(False)
+fig, ax = plt.subplots(figsize=(3.4, 2.3)); b = ax.barh(range(6), vals, color=colors)
+for i, v in enumerate(vals): ax.text(v + .015, i, f'{v:.2f}', va='center', fontsize=7)
+ax.set_yticks(range(6)); ax.set_yticklabels([n.replace('\n',' ') for n in names], fontsize=7)
+ax.invert_yaxis(); ax.set_xlim(0,1.12); ax.set_xlabel('Macro-F1 validasi',fontsize=8); ax.spines[['top','right']].set_visible(False)
 fig.tight_layout(); fig.savefig(OUT / 'val_f1.png', dpi=220); plt.close(fig)
 
 # 5 copied artifacts
 R = ROOT / 'progress3_403030'
 shutil.copy2(R / 'results_v4_dino_v2s/dino_cls_logreg_pcd_val_confusion.png', OUT / 'cm_dino_pcd_val.png')
 shutil.copy2(R / 'results_v4_baseline/dl_pcd_frozen_lr003_val_confusion.png', OUT / 'cm_mobilenet_pcd_val.png')
-shot = ROOT / 'demo/frontend/shots/w1440.png'
-if shot.exists():
-    from PIL import Image
-    im = Image.open(shot); im.crop((0, 1000, 1440, 1700)).save(OUT / 'demo_screenshot.png')
+# The demo screenshot comes from a real upload to the running six-model API.
+# Do not overwrite it with the old screenshot of an empty results panel.
+shutil.copy2(R / 'results_v4_dino_v2s/final_test/dino_cls_logreg_pcd_test_confusion.png', OUT / 'cm_dino_pcd_test.png')
 print('ok', sorted(p.name for p in OUT.iterdir()))

@@ -1,0 +1,189 @@
+{
+  "finalSha256": "a96278b2c0c769593b6d92d122e2461008fa5c7c0c8a9d79fb8ac1ef1ace0ea2",
+  "byteCount": 1289637,
+  "packageIntegrity": {
+    "chart_count": 0,
+    "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
+    "finding_count": 0,
+    "findings": [],
+    "notes_parts_skipped": 15,
+    "relationship_part_count": 45,
+    "slide_count": 15,
+    "status": "pass",
+    "exitCode": 0,
+    "findingCount": 0,
+    "warnings": []
+  },
+  "presentationLayout": {
+    "finding_count": 0,
+    "findings": [],
+    "font_policy": {
+      "chart_workbook_text_uses": {},
+      "checked_text_script_count": 224,
+      "native_font_rendering_verified": false,
+      "observed_font_families": [
+        "Calibri"
+      ],
+      "observed_font_use_counts": {
+        "Calibri": 224
+      },
+      "passed": true,
+      "performed": true,
+      "primary_font_families": [
+        "Calibri"
+      ],
+      "size_grid": {
+        "increment_pt": 0.5,
+        "nonconforming_uses": 0,
+        "passed": true,
+        "preserved_source_uses": 0
+      }
+    },
+    "semantic_headings_checked_by_slide": {
+      "1": 0,
+      "2": 1,
+      "3": 2,
+      "4": 2,
+      "5": 1,
+      "6": 1,
+      "7": 2,
+      "8": 1,
+      "9": 2,
+      "10": 2,
+      "11": 2,
+      "12": 1,
+      "13": 2,
+      "14": 1,
+      "15": 1
+    },
+    "slide_count": 15,
+    "slide_size_in": [
+      13.333,
+      7.5
+    ],
+    "speaker_notes_slides_checked": 15,
+    "subtitle_rules": {
+      "checked_slides": 15,
+      "matched_rules": [],
+      "passed": true,
+      "performed": true,
+      "template_sha256": null
+    },
+    "warning_count": 0,
+    "warnings": [],
+    "exitCode": 0,
+    "findingCount": 0,
+    "fontPolicy": {
+      "chart_workbook_text_uses": {},
+      "checked_text_script_count": 224,
+      "native_font_rendering_verified": false,
+      "observed_font_families": [
+        "Calibri"
+      ],
+      "observed_font_use_counts": {
+        "Calibri": 224
+      },
+      "passed": true,
+      "performed": true,
+      "primary_font_families": [
+        "Calibri"
+      ],
+      "size_grid": {
+        "increment_pt": 0.5,
+        "nonconforming_uses": 0,
+        "passed": true,
+        "preserved_source_uses": 0
+      }
+    }
+  },
+  "firstPartyImport": {
+    "performed": true,
+    "passed": true,
+    "slideCount": 15,
+    "sha256": "a96278b2c0c769593b6d92d122e2461008fa5c7c0c8a9d79fb8ac1ef1ace0ea2",
+    "nodeExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node"
+  },
+  "nativeTableArithmetic": {
+    "performed": true,
+    "checked_column_count": 4,
+    "checks": [
+      {
+        "column": 1,
+        "comparison": "displayed_values_with_rounding_tolerance",
+        "component_count": 4,
+        "explicit_contract": false,
+        "passed": true,
+        "rounding_places": 0,
+        "slide": 3,
+        "table": 1
+      },
+      {
+        "column": 2,
+        "comparison": "displayed_values_with_rounding_tolerance",
+        "component_count": 4,
+        "explicit_contract": false,
+        "passed": true,
+        "rounding_places": 0,
+        "slide": 3,
+        "table": 1
+      },
+      {
+        "column": 3,
+        "comparison": "displayed_values_with_rounding_tolerance",
+        "component_count": 4,
+        "explicit_contract": false,
+        "passed": true,
+        "rounding_places": 0,
+        "slide": 3,
+        "table": 1
+      },
+      {
+        "column": 4,
+        "comparison": "displayed_values_with_rounding_tolerance",
+        "component_count": 4,
+        "explicit_contract": false,
+        "passed": true,
+        "rounding_places": 0,
+        "slide": 3,
+        "table": 1
+      }
+    ],
+    "claim_boundary": "Displayed-value arithmetic with rounding tolerance; not source-data verification.",
+    "eligible_table_count": 1,
+    "finding_count": 0,
+    "findings": [],
+    "native_table_count": 6,
+    "passed": true,
+    "schema_version": "presentation-native-table-arithmetic.v1",
+    "skipped_tables": [
+      {
+        "reason": "no_unambiguous_bottom_total",
+        "slide": 8,
+        "table": 1
+      },
+      {
+        "reason": "no_unambiguous_bottom_total",
+        "slide": 9,
+        "table": 1
+      },
+      {
+        "reason": "no_unambiguous_bottom_total",
+        "slide": 10,
+        "table": 1
+      },
+      {
+        "reason": "no_unambiguous_bottom_total",
+        "slide": 11,
+        "table": 1
+      },
+      {
+        "reason": "no_numeric_amounts",
+        "slide": 14,
+        "table": 1
+      }
+    ],
+    "slide_count": 15,
+    "warning_count": 0,
+    "warnings": []
+  }
+}

@@ -72,7 +72,7 @@
         $('again').hidden = false;
         const maj = majority(d.models);
         let html = '';
-        if (!d.detection.found) html += '<p class="res__warn">Botol tidak terdeteksi dengan pasti (tutup biru tidak ditemukan). Prediksi memakai seluruh foto dan kurang bisa diandalkan.</p>';
+        if (!d.detection.found) html += '<p class="res__warn">ROI botol belum dapat dipastikan. Tiap model tetap memakai preprocessing masing-masing, sehingga hasil perlu diperiksa.</p>';
         else if (d.detection.approximate) html += '<p class="res__warn">Kotak botol hanya perkiraan dari posisi tutup, bukan hasil pengukuran kontur.</p>';
         html += '<p class="res__verdict"><span class="res__big" style="color:' + COLOR(maj.label) + '">' + NAMES[maj.label] + '</span>' +
                 '<span class="res__note">' + maj.votes + ' dari ' + maj.total + ' model sepakat' + (maj.tie ? ' (seri)' : '') + '</span></p>';
@@ -88,7 +88,7 @@
           } else html += '<p class="m__plain">Model klasik, tanpa skor probabilitas.</p>';
           html += '</div>';
         }
-        html += '<p class="res__note">Persentase adalah keluaran softmax, bukan peluang terkalibrasi.</p>';
+        html += '<p class="res__note">Persentase adalah keluaran classifier dan belum dikalibrasi. Suara terbanyak hanya pembanding antarmodel.</p>';
         $('empty').hidden = true; $('out').hidden = false; $('out').innerHTML = html;
         resolve();
       };

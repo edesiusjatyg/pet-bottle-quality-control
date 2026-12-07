@@ -1,0 +1,12 @@
+{
+  "predictions_checked": 188,
+  "labels_exact": true,
+  "probability_atol": 1e-06,
+  "max_probability_difference": 1.1920928955078125e-07,
+  "refit": false,
+  "original_pickle_sklearn_versions": [
+    "1.9.1"
+  ],
+  "reason": "Avoid loading sklearn 1.9.1 DINO pickles in the sklearn 1.8 ML runtime",
+  "portable_sha256": "ed9f80594d06bad9f6e45886490d2859c9ee39871da3aaeb7090017842fd749f"
+}

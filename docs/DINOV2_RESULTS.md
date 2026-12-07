@@ -14,7 +14,7 @@ CLAHE off). Fitur diekstrak dengan `eval()` dan `inference_mode()` di CPU dan di
 dengan identitas dataset, SHA-256 weights, preprocessing dan SHA kode.
 Konfigurasi utama dideklarasikan sebelum menjalankan: **class token + logistic
 regression**. Class+mean-patch dan RBF-SVM adalah ablation. Hyperparameter dipilih dari
-train CV (rata-rata raw+pcd). **Test tidak disentuh**: modul ini menolak `test`.
+train CV (rata-rata raw+pcd). Modul training tetap menolak `test`. Evaluasi final kini dilakukan terpisah melalui `dino_test.py`, setelah konfigurasi dikunci, tanpa refit atau seleksi ulang.
 
 ## Hasil
 
@@ -43,10 +43,28 @@ validation yang identik dengan yang tersimpan (0 mismatch).
 - Selisih CV lebih meyakinkan (0.887 vs 0.787), tetapi CV bukan nested dan perbandingan
   MobileNet memakai grid dan keluarga model yang berbeda.
 - Test v4 sudah berulang kali dianalisis oleh eksperimen lain, dan dataset ini adalah
-  resplit foto lama. Test tidak dijalankan di sini. Konfirmasi final tetap perlu foto
+  resplit foto lama. Evaluasi final di bawah tetap eksploratif. Konfirmasi final perlu foto
   botol fisik baru (`docs/CAPTURE_PAIRS.md`).
-- Belum diintegrasikan ke demo web. Pembanding DINOv3 belum dijalankan (butuh akses
+- Sudah diintegrasikan ke demo web bersama empat model pembanding. Pembanding DINOv3 belum dijalankan (butuh akses
   weights Meta/Hugging Face). Mengganti ke DINOv3 cukup lewat `--model`, selama
   `patch_size` membagi 224 (ViT-S/16 membagi).
 - Jalankan ulang: `python dino_frozen.py train --data ../data/comvis_dataset_v4 --out <folder baru> --device cpu`
   lalu `verify`.
+
+## Evaluasi final terkunci
+
+`dino_test.py` mengunci konfigurasi, checksum checkpoint, identitas dataset, dan kode
+sebelum membaca test. Hanya dua model utama cls+logreg dievaluasi, tanpa training
+ulang. Lock dan receipt tersimpan pada folder hasil DINO.
+
+| Cabang | Benar/47 | Accuracy | Macro-F1 |
+|---|---:|---:|---:|
+| Raw | 38 | 0.8085 | 0.8173 |
+| PCD | 41 | 0.8723 | 0.8726 |
+
+Delta PCD dari nilai penuh adalah +0.0553 pada test dan +0.1175 pada validation.
+PCD test salah pada enam foto, empat normal dan dua label miring. Semua sebelas
+label hilang dan sebelas penyok dikenali benar. Hasil tetap eksploratif dan tidak
+dipakai mengganti pilihan konfigurasi. Classifier DINO juga diekspor sebagai
+`portable_linear_heads.json`, dengan parity 188 prediksi fitur validation/test.
+Ini menghindari pemuatan pickle sklearn 1.9.1 pada runtime ML sklearn 1.8.

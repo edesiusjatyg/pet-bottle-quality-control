@@ -1,0 +1,14 @@
+{
+  "progress3_403030/results_v4_baseline/svm_val_metrics.json": "901b4662877c6e844ec9d36b932b522d3414339e1a51f7bcb99f9b350f2d0c74",
+  "progress3_403030/results_v4_baseline/xgboost_val_metrics.json": "2ad998fcf84881d2c071d2d74a1f527ee8638eaf2944572b31c1140b7251b89e",
+  "progress3_403030/results_v4_baseline/dl_raw_frozen_lr003_val_metrics.json": "13a311d21cec57a5cfe41195bf46fd882de2b6cd16350635e9c1c38fa4480af8",
+  "progress3_403030/results_v4_baseline/dl_pcd_frozen_lr003_val_metrics.json": "d070b777fdfd75b54839ad8b12785838a3d2b9e5efb857ce43c984ca6a0bc28f",
+  "progress3_403030/results_v4_dino_v2s/dino_cls_logreg_raw_val_metrics.json": "80d95581b6621c3464f05defe56ffe450099cb0c29f7d9fd355684487a37a367",
+  "progress3_403030/results_v4_dino_v2s/dino_cls_logreg_pcd_val_metrics.json": "43279d53a55223be57c1a555c9080dc0cb8168e93148fbe9c4982787e98be3c4",
+  "progress3_403030/results_v4_baseline/svm_test_metrics.json": "199d6c9f3c0ede0b8f23efabf0f3e4ecbe40d8c9e164ad0676fe5952daa31b25",
+  "progress3_403030/results_v4_baseline/xgboost_test_metrics.json": "2b54ad6c3226ce4dcbdfa9d8ce9264941f4bf846331e2f9ec76d1165dc09dfc2",
+  "progress3_403030/results_v4_baseline/dl_raw_frozen_lr003_test_metrics.json": "e73d91bebd71813d77d5422435c2740f701cb5e84a217f49e76eef5a9d020433",
+  "progress3_403030/results_v4_baseline/dl_pcd_frozen_lr003_test_metrics.json": "8fbfa6820393d4addf5a6a7391a98f4cd4cc28b6d424d5155b811fe84d873fd6",
+  "progress3_403030/results_v4_dino_v2s/final_test/dino_cls_logreg_raw_test_metrics.json": "1ae8590d2a656059a49ed8e0980d381e6b5f27859bca1ef550e784caf5f4d3b4",
+  "progress3_403030/results_v4_dino_v2s/final_test/dino_cls_logreg_pcd_test_metrics.json": "19d6f49b78959ec18cb781b3350aebcaa397b40e948909bf401e446c7ca047dd"
+}

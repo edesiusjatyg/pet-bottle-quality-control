@@ -1,0 +1,134 @@
+[
+  {
+    "split": "val",
+    "experiment": "PCD+ML",
+    "model": "SVM",
+    "key": "svm",
+    "accuracy": 0.7659574468085106,
+    "precision": 0.7837912087912088,
+    "recall": 0.7696678321678322,
+    "macro_f1": 0.7747252747252747,
+    "n": 47
+  },
+  {
+    "split": "val",
+    "experiment": "PCD+ML",
+    "model": "XGBoost",
+    "key": "xgboost",
+    "accuracy": 0.5531914893617021,
+    "precision": 0.594417735042735,
+    "recall": 0.5569638694638694,
+    "macro_f1": 0.5706896551724139,
+    "n": 47
+  },
+  {
+    "split": "val",
+    "experiment": "Raw+DL",
+    "model": "MobileNetV3",
+    "key": "dl_raw_frozen_lr003",
+    "accuracy": 0.7872340425531915,
+    "precision": 0.8285714285714285,
+    "recall": 0.789481351981352,
+    "macro_f1": 0.7883971291866029,
+    "n": 47
+  },
+  {
+    "split": "val",
+    "experiment": "PCD+DL",
+    "model": "MobileNetV3",
+    "key": "dl_pcd_frozen_lr003",
+    "accuracy": 0.9148936170212766,
+    "precision": 0.925,
+    "recall": 0.9144813519813519,
+    "macro_f1": 0.9177018633540374,
+    "n": 47
+  },
+  {
+    "split": "val",
+    "experiment": "Raw+DL",
+    "model": "DINOv2",
+    "key": "dino_cls_logreg_raw",
+    "accuracy": 0.8297872340425532,
+    "precision": 0.8516483516483516,
+    "recall": 0.8343531468531469,
+    "macro_f1": 0.8413756613756613,
+    "n": 47
+  },
+  {
+    "split": "val",
+    "experiment": "PCD+DL",
+    "model": "DINOv2",
+    "key": "dino_cls_logreg_pcd",
+    "accuracy": 0.9574468085106383,
+    "precision": 0.9615384615384616,
+    "recall": 0.958041958041958,
+    "macro_f1": 0.958864468864469,
+    "n": 47
+  },
+  {
+    "split": "test",
+    "experiment": "PCD+ML",
+    "model": "SVM",
+    "key": "svm",
+    "accuracy": 0.6170212765957447,
+    "precision": 0.6501670843776106,
+    "recall": 0.6280594405594406,
+    "macro_f1": 0.6190743338008415,
+    "n": 47
+  },
+  {
+    "split": "test",
+    "experiment": "PCD+ML",
+    "model": "XGBoost",
+    "key": "xgboost",
+    "accuracy": 0.6170212765957447,
+    "precision": 0.6680555555555555,
+    "recall": 0.6280594405594406,
+    "macro_f1": 0.631534090909091,
+    "n": 47
+  },
+  {
+    "split": "test",
+    "experiment": "Raw+DL",
+    "model": "MobileNetV3",
+    "key": "dl_raw_frozen_lr003",
+    "accuracy": 0.7446808510638298,
+    "precision": 0.7723214285714286,
+    "recall": 0.7558275058275058,
+    "macro_f1": 0.7505128205128204,
+    "n": 47
+  },
+  {
+    "split": "test",
+    "experiment": "PCD+DL",
+    "model": "MobileNetV3",
+    "key": "dl_pcd_frozen_lr003",
+    "accuracy": 0.8085106382978723,
+    "precision": 0.8458333333333333,
+    "recall": 0.8164335664335665,
+    "macro_f1": 0.8046066252587991,
+    "n": 47
+  },
+  {
+    "split": "test",
+    "experiment": "Raw+DL",
+    "model": "DINOv2",
+    "key": "dino_cls_logreg_raw",
+    "accuracy": 0.8085106382978723,
+    "precision": 0.8186188811188811,
+    "recall": 0.8170163170163169,
+    "macro_f1": 0.8172727272727274,
+    "n": 47
+  },
+  {
+    "split": "test",
+    "experiment": "PCD+DL",
+    "model": "DINOv2",
+    "key": "dino_cls_logreg_pcd",
+    "accuracy": 0.8723404255319149,
+    "precision": 0.8897727272727273,
+    "recall": 0.8814102564102564,
+    "macro_f1": 0.872605655214351,
+    "n": 47
+  }
+]

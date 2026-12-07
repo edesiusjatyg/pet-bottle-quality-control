@@ -47,7 +47,7 @@ def build(results, output, dino=None):
     try:
         target = stage/'progress3_403030'
         (target/'results').mkdir(parents=True)
-        for module in ['common', 'features', 'ml', 'vision', 'deep_learning', *(['dino_frozen'] if dino else [])]:
+        for module in ['common', 'features', 'ml', 'vision', 'deep_learning', *(['dino_frozen', 'dino_linear'] if dino else [])]:
             shutil.copy2(CODE/f'{module}.py', target/f'{module}.py')
         for rel in ['ml_selected_config.json', 'dl_selected_config.json', *artifacts]:
             dest = target/'results'/rel
@@ -56,14 +56,27 @@ def build(results, output, dino=None):
         dino_models = []
         if dino:
             dino = Path(dino).resolve(); dc = json.loads((dino/'selected_config.json').read_text())
+            if dc['dataset'] != ml['dataset'] or preprocessing_config(dc.get('preprocessing')) != prep:
+                raise ValueError('DINO and ML/DL dataset and preprocessing must match')
             keep = {n: c for n, c in dc['models'].items() if (c['feature_set'], c['classifier']) == tuple(dc['primary'])}
+            if len(keep) != 2 or {c['branch'] for c in keep.values()} != {'raw', 'pcd'}:
+                raise ValueError('Exactly one raw and one PCD primary DINO classifier are required')
             for n, c in keep.items():
                 if hashlib.sha256((dino/c['model_path']).read_bytes()).hexdigest() != c['sha256']:
                     raise ValueError(f'DINO checkpoint checksum mismatch: {n}')
-                dest = target/dino.name/c['model_path']; dest.parent.mkdir(parents=True, exist_ok=True)
+                dest = target/'results_v4_dino_v2s'/c['model_path']; dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(dino/c['model_path'], dest)
             dc['models'] = keep
-            (target/dino.name/'selected_config.json').write_text(json.dumps(dc, indent=2)+'\n')
+            (target/'results_v4_dino_v2s'/'selected_config.json').write_text(json.dumps(dc, indent=2)+'\n')
+            portable = dino/'portable_linear_heads.json'
+            if portable.exists():
+                payload = json.loads(portable.read_text())
+                if payload['selected_config_sha256'] != hashlib.sha256((dino/'selected_config.json').read_bytes()).hexdigest():
+                    raise ValueError('Portable DINO configuration mismatch')
+                # The bundle contains only primary heads, so bind the portable
+                # payload to the deliberately reduced deployment configuration.
+                payload['selected_config_sha256'] = hashlib.sha256((target/'results_v4_dino_v2s'/'selected_config.json').read_bytes()).hexdigest()
+                (target/'results_v4_dino_v2s'/'portable_linear_heads.json').write_text(json.dumps(payload,indent=2)+'\n')
             dino_models = list(keep)
         (stage/'demo/backend').mkdir(parents=True)
         shutil.copy2(ROOT/'demo/backend/app.py', stage/'demo/backend/app.py')
@@ -92,7 +105,7 @@ def build(results, output, dino=None):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--results', type=Path, default=CODE/'results')
+    p.add_argument('--results', type=Path, default=CODE/'results_v4_baseline')
     p.add_argument('--out', type=Path, default=ROOT/'build/hf_space')
     p.add_argument('--dino', type=Path, default=None, help='dino_frozen.py output folder to include')
     a = p.parse_args()

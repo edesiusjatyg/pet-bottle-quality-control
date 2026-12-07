@@ -29,7 +29,7 @@ except ImportError:  # pragma: no cover
 
 ROOT = Path(__file__).resolve().parents[2]
 CODE_DIR = Path(os.environ.get("CODE_DIR", ROOT / "progress3_403030"))
-MODEL_DIR = Path(os.environ.get("MODEL_DIR", CODE_DIR / "results"))
+MODEL_DIR = Path(os.environ.get("MODEL_DIR", CODE_DIR / "results_v4_baseline"))
 DINO_DIR = Path(os.environ.get("DINO_DIR", CODE_DIR / "results_v4_dino_v2s"))
 MAX_BYTES = int(os.environ.get("MAX_UPLOAD_MB", "15")) * 1024 * 1024
 ORIGINS = [o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "*").split(",") if o.strip()]
@@ -58,6 +58,7 @@ class Predictor:
         self.device = choose_device("auto")
         self.lock = threading.Lock()  # torch/xgboost models are not guaranteed thread-safe
         ml_cfg = load_json(model_dir / "ml_selected_config.json")
+        self.dataset = ml_cfg['dataset']
         dl_cfg = load_json(model_dir / "dl_selected_config.json")
         if ml_cfg['dataset'] != dl_cfg['dataset']:
             raise ValueError('ML and DL checkpoints use different datasets')
@@ -89,9 +90,15 @@ class Predictor:
         from dino_frozen import embed, load_backbone, select
 
         cfg = load_json(d / "selected_config.json")
+        if cfg['dataset'] != self.dataset or preprocessing_config(cfg.get('preprocessing')) != self.preprocessing:
+            raise ValueError('DINO and ML/DL checkpoints use different datasets or preprocessing')
         backbone, weights, _ = load_backbone(cfg["model_id"], self.torch.device("cpu"))
         if weights != cfg["weights_sha256"]:
             raise ValueError("DINO backbone weights changed")
+        portable_path = d / 'portable_linear_heads.json'
+        portable = load_json(portable_path) if portable_path.exists() else None
+        if portable and portable['selected_config_sha256'] != digest(d / 'selected_config.json'):
+            raise ValueError('Portable DINO heads were exported from a different configuration')
         heads = {}
         for name, c in cfg["models"].items():
             if (c["feature_set"], c["classifier"]) != tuple(cfg["primary"]):
@@ -99,7 +106,16 @@ class Predictor:
             path = d / c["model_path"]
             if digest(path) != c["sha256"]:
                 raise ValueError(f"{name}: checksum mismatch")
-            heads[name] = (joblib.load(path), c)
+            if portable:
+                from dino_linear import LinearHead
+                state = portable['models'][name]
+                if state['source_checkpoint_sha256'] != c['sha256']:
+                    raise ValueError('Portable DINO checkpoint identity mismatch')
+                heads[name] = (LinearHead(state), c)
+            else:
+                heads[name] = (joblib.load(path), c)
+        if len(heads) != 2 or {c['branch'] for _, c in heads.values()} != {'raw', 'pcd'}:
+            raise ValueError('DINO must provide exactly one raw and one PCD primary classifier')
         return {"cfg": cfg, "backbone": backbone, "heads": heads, "embed": embed, "select": select}
 
     def predict(self, rgb: np.ndarray) -> dict:

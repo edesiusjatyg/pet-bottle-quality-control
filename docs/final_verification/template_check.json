@@ -1,0 +1,27 @@
+{
+  "source_url": "https://drive.google.com/file/d/1b2jIp4cuQdtsHtUPedVt_B-KfT5-Mt_f/view",
+  "template_main_sha256": "cc86a6d68e5feb776486888d01b3b147369ee975bd3252c2b9a873ed9fc4dec8",
+  "required_sections": [
+    "Pendahuluan",
+    "Data Primer dan Akuisisi Data",
+    "Metodologi",
+    "Hasil dan Pembahasan",
+    "Demo / Prototipe Sistem",
+    "Pembagian Kontribusi Anggota",
+    "Kesimpulan",
+    "Pernyataan Dataset Primer",
+    "Ketersediaan Kode dan Data"
+  ],
+  "section_order_matches": true,
+  "document_class_matches": true,
+  "geometry_matches": true,
+  "abstract_words": 194,
+  "abstract_150_to_250_words": true,
+  "keywords": 5,
+  "group_members": [
+    "Ivan",
+    "Alia"
+  ],
+  "group_size_exception": "Owner explicitly confirmed two members; no fictional third member added",
+  "font_engine_extension": "pdfLaTeX keeps times, XeLaTeX/Tectonic uses bundled Times-compatible Nimbus Roman"
+}

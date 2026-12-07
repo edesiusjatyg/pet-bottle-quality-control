@@ -1,0 +1,33 @@
+{
+  "public_photo_sources": [
+    {
+      "path": "data/comvis_dataset_v4/images/val/normal/normal4809.jpg",
+      "url": "https://raw.githubusercontent.com/edesiusjatyg/pet-bottle-quality-control/e95e81804046bea5428341585f0626fef502437a/data/comvis_dataset_v4/images/val/normal/normal4809.jpg",
+      "anonymous_http": 200
+    },
+    {
+      "path": "data/comvis_dataset_v4/images/val/label_hilang/labelhilang4848.jpg",
+      "url": "https://raw.githubusercontent.com/edesiusjatyg/pet-bottle-quality-control/e95e81804046bea5428341585f0626fef502437a/data/comvis_dataset_v4/images/val/label_hilang/labelhilang4848.jpg",
+      "anonymous_http": 200
+    },
+    {
+      "path": "data/comvis_dataset_v4/images/val/label_miring/labelmiring4823.jpg",
+      "url": "https://raw.githubusercontent.com/edesiusjatyg/pet-bottle-quality-control/e95e81804046bea5428341585f0626fef502437a/data/comvis_dataset_v4/images/val/label_miring/labelmiring4823.jpg",
+      "anonymous_http": 200
+    },
+    {
+      "path": "data/comvis_dataset_v4/images/val/normal/normal01_light.jpg",
+      "url": "https://raw.githubusercontent.com/edesiusjatyg/pet-bottle-quality-control/e95e81804046bea5428341585f0626fef502437a/data/comvis_dataset_v4/images/val/normal/normal01_light.jpg",
+      "anonymous_http": 200
+    },
+    {
+      "path": "data/comvis_dataset_v4/images/val/penyok/penyok04.jpg",
+      "url": "https://raw.githubusercontent.com/edesiusjatyg/pet-bottle-quality-control/e95e81804046bea5428341585f0626fef502437a/data/comvis_dataset_v4/images/val/penyok/penyok04.jpg",
+      "anonymous_http": 200
+    }
+  ],
+  "confusion_matrices": "Aggregate 4 by 4 class counts, generated from saved metrics; contains no photographs or personal data",
+  "pipeline": "Algorithm diagram, no photographs or personal data",
+  "val_f1": "Aggregate six-model macro-F1 chart, no photographs or personal data",
+  "screenshot": "Local demo inference for the already-public normal01_light.jpg; no account or private data shown"
+}

@@ -1,0 +1,17 @@
+{
+  "split": "val",
+  "photos": 47,
+  "models": [
+    "svm",
+    "xgboost",
+    "dl_raw_frozen_lr003",
+    "dl_pcd_frozen_lr003",
+    "dino_cls_logreg_raw",
+    "dino_cls_logreg_pcd"
+  ],
+  "predictions_checked": 282,
+  "http_cli_saved_exact_labels": true,
+  "http_cli_softmax_atol": 1e-07,
+  "invalid_upload_rejected": true,
+  "test_used": false
+}

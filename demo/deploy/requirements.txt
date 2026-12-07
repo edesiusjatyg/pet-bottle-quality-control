@@ -14,5 +14,5 @@ torchvision==0.25.0
 fastapi
 uvicorn[standard]
 python-multipart
-transformers
-huggingface_hub
+transformers==4.57.3
+huggingface_hub==0.36.0

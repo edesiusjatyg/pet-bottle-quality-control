@@ -1,0 +1,98 @@
+[
+  {
+    "demo_file": "normal-1.jpg",
+    "image_id": "img_1Hu-EgDV8yaF-lEOWY-NEE2gvqGDLGrfL",
+    "source_filename": "normal04.jpg",
+    "dataset_path": "images/train/normal/normal04.jpg",
+    "split": "train",
+    "class_name": "normal"
+  },
+  {
+    "demo_file": "normal-2.jpg",
+    "image_id": "img_1Ii03IhnAEo4jkQxXhSCllcD45tuKBPrS",
+    "source_filename": "normal4808.JPG",
+    "dataset_path": "images/train/normal/normal4808.jpg",
+    "split": "train",
+    "class_name": "normal"
+  },
+  {
+    "demo_file": "normal-3.jpg",
+    "image_id": "img_1KT-1a42c_r0vRr1flNk49yADNTeqQYTH",
+    "source_filename": "normal02.jpg",
+    "dataset_path": "images/train/normal/normal02.jpg",
+    "split": "train",
+    "class_name": "normal"
+  },
+  {
+    "demo_file": "penyok-1.jpg",
+    "image_id": "img_16oRDcI1ZkfzVhPx8iww781oC2w9Uu7gS",
+    "source_filename": "penyok4897.JPG",
+    "dataset_path": "images/train/penyok/penyok4897.jpg",
+    "split": "train",
+    "class_name": "penyok"
+  },
+  {
+    "demo_file": "penyok-2.jpg",
+    "image_id": "img_1Equv4_hrJV_dwIGOsiwVDsh_xVi3VCFY",
+    "source_filename": "penyok4890.JPG",
+    "dataset_path": "images/train/penyok/penyok4890.jpg",
+    "split": "train",
+    "class_name": "penyok"
+  },
+  {
+    "demo_file": "penyok-3.jpg",
+    "image_id": "img_1HzAUaJ68n_hEf7aLVXrlU2rnr42P1eDA",
+    "source_filename": "penyok4868.JPG",
+    "dataset_path": "images/train/penyok/penyok4868.jpg",
+    "split": "train",
+    "class_name": "penyok"
+  },
+  {
+    "demo_file": "labelmiring-1.jpg",
+    "image_id": "img_11KAaJD0UiFPkhbUYoXLIGVpQHHvE2x00",
+    "source_filename": "labelmiring01.jpg",
+    "dataset_path": "images/train/label_miring/labelmiring01.jpg",
+    "split": "train",
+    "class_name": "label_miring"
+  },
+  {
+    "demo_file": "labelmiring-2.jpg",
+    "image_id": "img_14r1oUuydbNMLok2r-HkkCDSOZfbbRVJD",
+    "source_filename": "labelmiring4856.JPG",
+    "dataset_path": "images/train/label_miring/labelmiring4856.jpg",
+    "split": "train",
+    "class_name": "label_miring"
+  },
+  {
+    "demo_file": "labelmiring-3.jpg",
+    "image_id": "img_17x58Rdqzs-S3EzWkV3j69z7rShkTb83Y",
+    "source_filename": "labelmiring04.jpg",
+    "dataset_path": "images/train/label_miring/labelmiring04.jpg",
+    "split": "train",
+    "class_name": "label_miring"
+  },
+  {
+    "demo_file": "labelhilang-1.jpg",
+    "image_id": "img_11Bm3JNAVU-Yg01BFGVg12wlTCksSAE6I",
+    "source_filename": "labelhilang4860.JPG",
+    "dataset_path": "images/train/label_hilang/labelhilang4860.jpg",
+    "split": "train",
+    "class_name": "label_hilang"
+  },
+  {
+    "demo_file": "labelhilang-2.jpg",
+    "image_id": "img_14jYywdRYLEvBRYmHx8W-6USyLI67p1BJ",
+    "source_filename": "labelhilang4825.JPG",
+    "dataset_path": "images/train/label_hilang/labelhilang4825.jpg",
+    "split": "train",
+    "class_name": "label_hilang"
+  },
+  {
+    "demo_file": "labelhilang-3.jpg",
+    "image_id": "img_18ZIQqd42wmlZSjl3hnbv39nC0CPG-bpc",
+    "source_filename": "labelhilang4850.JPG",
+    "dataset_path": "images/train/label_hilang/labelhilang4850.jpg",
+    "split": "train",
+    "class_name": "label_hilang"
+  }
+]

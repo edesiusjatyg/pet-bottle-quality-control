@@ -1,0 +1,15 @@
+{
+  "models": [
+    "svm",
+    "xgboost",
+    "dl_raw_frozen_lr003",
+    "dl_pcd_frozen_lr003",
+    "dino_cls_logreg_raw",
+    "dino_cls_logreg_pcd"
+  ],
+  "health_ok": true,
+  "isolated_bundle_backend": "/workspace/scratch/db7d4f6e3417/pet-bottle-quality-control/build/hf_space_verified/demo/backend/app.py",
+  "upload_status": 200,
+  "docker_built": false,
+  "scope": "Bundle modules and model loading tested in Python, Docker runtime unavailable"
+}

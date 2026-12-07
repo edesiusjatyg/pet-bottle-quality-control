@@ -1,0 +1,41 @@
+test_augments_are_reproducible_and_paired (test_augmentation_403030.AugmentationTests.test_augments_are_reproducible_and_paired) ... ok
+test_original_views_and_holdouts_have_no_noise_or_blur (test_augmentation_403030.AugmentationTests.test_original_views_and_holdouts_have_no_noise_or_blur) ... ok
+test_split_counts_disjoint_and_all_classes (test_augmentation_403030.AugmentationTests.test_split_counts_disjoint_and_all_classes) ... ok
+test_changed_checkpoint_is_rejected (test_final_protocol.FinalProtocolTests.test_changed_checkpoint_is_rejected) ... ok
+test_changed_configuration_is_rejected (test_final_protocol.FinalProtocolTests.test_changed_configuration_is_rejected) ... ok
+test_lock_cannot_be_silently_replaced (test_final_protocol.FinalProtocolTests.test_lock_cannot_be_silently_replaced) ... ok
+test_locked_primary_configuration_is_stable (test_final_protocol.FinalProtocolTests.test_locked_primary_configuration_is_stable) ... ok
+test_portable_head_preserves_class_mapping_and_softmax (test_final_protocol.FinalProtocolTests.test_portable_head_preserves_class_mapping_and_softmax) ... ok
+test_repeat_evaluation_stops_before_backbone_or_test_access (test_final_protocol.FinalProtocolTests.test_repeat_evaluation_stops_before_backbone_or_test_access) ... ok
+test_bundled_projection_is_frozen_with_expected_dimensions (test_head_comparison.HeadTests.test_bundled_projection_is_frozen_with_expected_dimensions) ... ok
+test_head_fit_is_reproducible (test_head_comparison.HeadTests.test_head_fit_is_reproducible) ... ok
+test_identical_cv_covers_originals_once_per_seed (test_head_comparison.HeadTests.test_identical_cv_covers_originals_once_per_seed) ... ok
+test_linear_has_only_3844_trainable_parameters (test_head_comparison.HeadTests.test_linear_has_only_3844_trainable_parameters) ... ok
+test_native_has_only_5124_trainable_output_parameters (test_head_comparison.HeadTests.test_native_has_only_5124_trainable_output_parameters) ... ok
+test_parent_views_never_enter_heldout (test_head_comparison.HeadTests.test_parent_views_never_enter_heldout) ... ok
+test_rbf_scores_match_prediction_and_scaler_is_fit_only_on_fit (test_head_comparison.HeadTests.test_rbf_scores_match_prediction_and_scaler_is_fit_only_on_fit) ... ok
+test_clahe_does_not_change_raw_input_or_augmentation_lineage (test_preprocessing.PreprocessingTests.test_clahe_does_not_change_raw_input_or_augmentation_lineage) ... ok
+test_continuing_run_inherits_and_rejects_changes (test_preprocessing.PreprocessingTests.test_continuing_run_inherits_and_rejects_changes) ... ok
+test_invalid_saved_settings_fail (test_preprocessing.PreprocessingTests.test_invalid_saved_settings_fail) ... ok
+test_legacy_and_explicit_default_are_identical (test_preprocessing.PreprocessingTests.test_legacy_and_explicit_default_are_identical) ... ok
+test_development_loader_never_requests_test (test_region_experiment.RegionTests.test_development_loader_never_requests_test) ... ok
+test_label_crop_preserves_full_width_and_local_geometry (test_region_experiment.RegionTests.test_label_crop_preserves_full_width_and_local_geometry) ... ok
+test_legacy_bottle_augmentation_pixels_are_identical (test_region_experiment.RegionTests.test_legacy_bottle_augmentation_pixels_are_identical) ... ok
+test_same_resolution_regions_have_paired_augmentation (test_region_experiment.RegionTests.test_same_resolution_regions_have_paired_augmentation) ... ok
+test_unknown_axis_uses_full_photo_in_guarded_variants (test_region_experiment.RegionTests.test_unknown_axis_uses_full_photo_in_guarded_variants) ... ok
+test_known_unlabeled_reflection_is_not_print (test_regressions.DatasetTests.test_known_unlabeled_reflection_is_not_print) ... ok
+test_real_label_measurement_is_available (test_regressions.DatasetTests.test_real_label_measurement_is_available) ... ok
+test_rotation_preserves_bottle_coverage (test_regressions.DatasetTests.test_rotation_preserves_bottle_coverage) ... ok
+test_background_not_label (test_regressions.NumericalTests.test_background_not_label) ... ok
+test_distance_changes_spatial_measurement (test_regressions.NumericalTests.test_distance_changes_spatial_measurement) ... ok
+test_glcm_probability_definitions (test_regressions.NumericalTests.test_glcm_probability_definitions) ... ok
+test_missing_deviation_is_not_normal (test_regressions.NumericalTests.test_missing_deviation_is_not_normal) ... ok
+test_only_requested_backbone_blocks_unfrozen (test_regressions.NumericalTests.test_only_requested_backbone_blocks_unfrozen) ... ok
+test_real_backbone_update_keeps_early_blocks_frozen (test_regressions.NumericalTests.test_real_backbone_update_keeps_early_blocks_frozen) ...   partial epoch 1/1: loss=1.3354
+ok
+test_reference_uses_only_normal_fit_rows (test_regressions.NumericalTests.test_reference_uses_only_normal_fit_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 1.629s
+
+OK

@@ -1,0 +1,25 @@
+{
+  "photos": 12,
+  "class_counts": {
+    "label_hilang": 3,
+    "label_miring": 3,
+    "normal": 3,
+    "penyok": 3
+  },
+  "warmup_photos": 2,
+  "models_per_request": 6,
+  "device": "cpu",
+  "torch_threads": 4,
+  "cpu": "",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "startup_seconds_cached_weights": 7.808513683000001,
+  "median_seconds": 0.3209376405000057,
+  "p95_seconds": 0.42468713535003527,
+  "max_rss_mib": 662.7890625,
+  "selected_ml_mobile_checkpoint_bytes": 12596106,
+  "dino_backbone_bytes": 88249960,
+  "portable_dino_heads_bytes": 142147,
+  "scope": "12 validation originals, 3/class, sequential in-process warm inference for all six models, includes ROI and features; excludes upload, decode, preview encoding, frontend, download and cold start",
+  "test_used": false
+}

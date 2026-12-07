@@ -1,0 +1,19 @@
+{
+  "dataset_originals_verified": 156,
+  "prepared_files_verified": 312,
+  "selected_metric_rows": 12,
+  "report_table_rows_matched": 12,
+  "ppt_table_rows_matched": 12,
+  "slides": 15,
+  "demo_models": 6,
+  "test_exploratory": true,
+  "all_checks_passed": true,
+  "not_ready_for_submission_until": [
+    "Complete identities, NIM, program and emails filled by the group",
+    "Genuine acquisition-process photo/video evidence added if required"
+  ],
+  "deferred_by_user": [
+    "Hugging Face and Vercel public deployment"
+  ],
+  "docker_runtime_tested": false
+}

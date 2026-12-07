@@ -1,0 +1,31 @@
+{
+  "completed_at_utc": "2026-12-07T10:07:16.801619+00:00",
+  "lock_sha256": "99a8bb7cdd0df6640c51f70b3a360f8d3dc8f2a7ba6bfcf1e4bfe672293ab6b9",
+  "photos": 47,
+  "models": [
+    "dino_cls_logreg_raw",
+    "dino_cls_logreg_pcd"
+  ],
+  "predictions": 94,
+  "refit": false,
+  "test_used_for_selection": false,
+  "ablations_scored": false,
+  "checkpoint_reload_exact": true,
+  "device": "cpu",
+  "python": "3.12.16",
+  "scope": "exploratory, reused v4 photographs; not an independent test",
+  "output_sha256": {
+    "comparison_test.csv": "9323ac663b989b280f3930487add4c198672e7c6ab0c4b35db5106acfec3b075",
+    "dino_cls_logreg_pcd_test_confusion.png": "759d8d7572c888aa6e805b1f7d00cb444fbbcc2e2232e7d598aaa288c5c28a08",
+    "dino_cls_logreg_pcd_test_features.npz": "441904ffcc05c3dca5dfa54aa971e3e9c6e8e9dcdc0608e44ccc9a9dd26ac3ff",
+    "dino_cls_logreg_pcd_test_lineage.csv": "7a5438f183f74e45e2a8c2981143bcba2cd4f2f16fa3ae84c23e71291ff8b6ff",
+    "dino_cls_logreg_pcd_test_metrics.json": "19d6f49b78959ec18cb781b3350aebcaa397b40e948909bf401e446c7ca047dd",
+    "dino_cls_logreg_pcd_test_predictions.csv": "27e1fdc7bff00eac78ff5234ff7f1fa54023a27dcbc647813025d80145ce2c47",
+    "dino_cls_logreg_raw_test_confusion.png": "e3e0a35aa16f872f1bab8ca1494741c797182ef5f2eaed5b415498293f03fd04",
+    "dino_cls_logreg_raw_test_features.npz": "51514ce4d2d08f7059a66664d4fb7003b09057e90d3a88b0af47a3b0e4c3a711",
+    "dino_cls_logreg_raw_test_lineage.csv": "7a5438f183f74e45e2a8c2981143bcba2cd4f2f16fa3ae84c23e71291ff8b6ff",
+    "dino_cls_logreg_raw_test_metrics.json": "1ae8590d2a656059a49ed8e0980d381e6b5f27859bca1ef550e784caf5f4d3b4",
+    "dino_cls_logreg_raw_test_predictions.csv": "dabb5c85becdfcd23d9966ef993e7b4441adf12a42dde0cbff476b950879386b",
+    "started.json": "3cac9dd3eb79056fa8e830392118e452639750bc4e2b69cb93fbc0bf86bdced2"
+  }
+}
