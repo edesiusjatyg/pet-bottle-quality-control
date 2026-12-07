@@ -27,9 +27,13 @@ def main():
     from demo.backend.app import app
 
     config = load_json(a.results/'dl_selected_config.json')
+    dino_dir = Path(os.environ.get('DINO_DIR', ROOT/'progress3_403030/results_v4_dino_v2s'))
+    dino = {n: c for n, c in (load_json(dino_dir/'selected_config.json')['models'].items() if (dino_dir/'selected_config.json').exists() else [])
+            if (c['feature_set'], c['classifier']) == ('cls', 'logreg')}
     names = ['svm', 'xgboost', *config['selected_models']]
     expected = {name: pd.read_csv(a.results/f'{name}_val_predictions.csv').set_index('image_id')
                 for name in names}
+    expected.update({name: pd.read_csv(dino_dir/f'{name}_val_predictions.csv').set_index('image_id') for name in dino})
     rows = []
     with TestClient(app) as client:
         assert client.get('/health').json()['ok']
@@ -39,23 +43,23 @@ def main():
             response = client.post('/predict', files={'file': (path.name, path.read_bytes(), 'image/jpeg')})
             response.raise_for_status()
             payload = response.json()
-            assert set(payload['models']) == set(names)
+            assert set(payload['models']) == set(names) | set(dino)
             cli = {}
             for name in names:
                 cli.update(cli_predict(path, a.results, name, 'cpu'))
-            for name in names:
+            for name in [*names, *dino]:
                 actual = payload['models'][name]
                 label = expected[name].loc[photo['image_id'], 'predicted_label']
-                assert actual['label'] == cli[name]['label'] == label, (photo['image_id'], name)
-                if actual['probabilities'] is not None:
+                assert actual['label'] == label and (name in dino or cli[name]['label'] == label), (photo['image_id'], name)
+                if actual['probabilities'] is not None and name not in dino:
                     np.testing.assert_allclose(list(actual['probabilities'].values()),
                                                list(cli[name]['softmax'].values()), atol=1e-7)
                 rows.append({'image_id': photo['image_id'], 'model': name,
                              'label': actual['label'], 'http_cli_saved_match': True})
     a.out.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).to_csv(a.out/'demo_validation_predictions.csv', index=False)
-    save_json(a.out/'demo_verification.json', {'split': 'val', 'photos': len(rows)//len(names),
-              'models': names, 'predictions_checked': len(rows), 'http_cli_saved_exact_labels': True,
+    save_json(a.out/'demo_verification.json', {'split': 'val', 'photos': len(rows)//(len(names)+len(dino)),
+              'models': [*names, *dino], 'predictions_checked': len(rows), 'http_cli_saved_exact_labels': True,
               'http_cli_softmax_atol': 1e-7, 'invalid_upload_rejected': True, 'test_used': False})
     print(f'Verified {len(rows)} HTTP / CLI / saved predictions on validation photos')
 

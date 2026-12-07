@@ -15,6 +15,9 @@ WORKDIR /app
 COPY --chown=user requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
+# DINOv2 weights are fetched at build time so the Space does not download them on every start.
+RUN python -c "from transformers import AutoModel; AutoModel.from_pretrained('facebook/dinov2-small')"
+
 COPY --chown=user progress3_403030 ./progress3_403030
 COPY --chown=user demo ./demo
 

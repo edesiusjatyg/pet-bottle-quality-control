@@ -30,6 +30,7 @@ except ImportError:  # pragma: no cover
 ROOT = Path(__file__).resolve().parents[2]
 CODE_DIR = Path(os.environ.get("CODE_DIR", ROOT / "progress3_403030"))
 MODEL_DIR = Path(os.environ.get("MODEL_DIR", CODE_DIR / "results"))
+DINO_DIR = Path(os.environ.get("DINO_DIR", CODE_DIR / "results_v4_dino_v2s"))
 MAX_BYTES = int(os.environ.get("MAX_UPLOAD_MB", "15")) * 1024 * 1024
 ORIGINS = [o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "*").split(",") if o.strip()]
 PREVIEW_SIDE = 1024
@@ -78,6 +79,28 @@ class Predictor:
             model, c, _ = load_model(model_dir, name, self.device)
             self.dl[name] = (model, c)
         self.dl_selected = set(dl_cfg["selected_models"])
+        self.dino = self._load_dino(DINO_DIR)
+
+    def _load_dino(self, d: Path):
+        """DINOv2 frozen backbone + class-token logistic regression (primary config of dino_frozen.py)."""
+        if not (d / "selected_config.json").exists():
+            return None
+        import joblib
+        from dino_frozen import embed, load_backbone, select
+
+        cfg = load_json(d / "selected_config.json")
+        backbone, weights, _ = load_backbone(cfg["model_id"], self.torch.device("cpu"))
+        if weights != cfg["weights_sha256"]:
+            raise ValueError("DINO backbone weights changed")
+        heads = {}
+        for name, c in cfg["models"].items():
+            if (c["feature_set"], c["classifier"]) != tuple(cfg["primary"]):
+                continue
+            path = d / c["model_path"]
+            if digest(path) != c["sha256"]:
+                raise ValueError(f"{name}: checksum mismatch")
+            heads[name] = (joblib.load(path), c)
+        return {"cfg": cfg, "backbone": backbone, "heads": heads, "embed": embed, "select": select}
 
     def predict(self, rgb: np.ndarray) -> dict:
         h, w = rgb.shape[:2]
@@ -117,6 +140,23 @@ class Predictor:
                     "probabilities": dict(zip(CLASSES, map(float, prob))),
                     "selected": name in self.dl_selected,
                 }
+            if self.dino:
+                dn, cfg = self.dino, self.dino["cfg"]
+                pre = preprocessing_config(cfg.get("preprocessing"))
+                feats = {}
+                for name, (clf, c) in dn["heads"].items():
+                    b = c["branch"]
+                    if b not in feats:
+                        im = prepare(rgb, "roi", pre)[0] if b == "pcd" else rgb
+                        tensor = self.normalize(np.stack([letterbox(im, cfg["size"])]))
+                        feats[b] = dn["embed"](dn["backbone"], tensor, self.torch.device("cpu"), 1)
+                    prob = clf.predict_proba(dn["select"](feats[b], c["feature_set"]))[0]
+                    models[name] = {
+                        "title": "DINOv2, foto hasil PCD" if b == "pcd" else "DINOv2, foto mentah", "kind": "dl",
+                        "label": CLASSES[int(clf.classes_[int(prob.argmax())])],
+                        "probabilities": {CLASSES[int(k)]: float(v) for k, v in zip(clf.classes_, prob)},
+                        "selected": True,
+                    }
         return {"image": {"width": w, "height": h}, "detection": detection, "models": models, "classes": CLASSES}
 
 

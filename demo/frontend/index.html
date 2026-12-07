@@ -8,10 +8,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cek Botol: inspeksi visual botol PET Aquviva dari satu foto</title>
-<meta name="description" content="Unggah satu foto botol Aquviva 700 ml. Empat model memberi kelasnya, dan satu kotak menandai letak botol di foto.">
+<meta name="description" content="Unggah satu foto botol Aquviva 700 ml. Enam model memberi kelasnya, dan satu kotak menandai letak botol di foto.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cek Botol: inspeksi visual botol PET Aquviva dari satu foto">
-<meta property="og:description" content="Empat model membaca satu foto botol: normal, penyok, label miring atau label hilang.">
+<meta property="og:description" content="Enam model membaca satu foto botol: normal, penyok, label miring atau label hilang.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -135,7 +135,7 @@
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="span-3">
         <h1 id="hero-h">Inspeksi botol PET dari satu foto</h1>
-        <p class="hero__lead">Unggah foto botol Aquviva 700 ml. Empat model menyebut kondisinya, dan satu kotak menandai letak botol.</p>
+        <p class="hero__lead">Unggah foto botol Aquviva 700 ml. Enam model menyebut kondisinya, dan satu kotak menandai letak botol.</p>
       </div>
       <div class="ly-collage span-6 start-4" role="img" aria-label="Foto botol Aquviva: normal, penyok, label miring dan label hilang">
         <div class="ly-collage__set is-on">
@@ -161,7 +161,7 @@
   <section class="section" id="demo" aria-labelledby="demo-h" style="--hm: 2">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="demo-h">Unggah foto, terima empat prediksi.</h2>
+        <h2 id="demo-h">Unggah foto, terima enam prediksi.</h2>
       </div>
       <div class="app">
         <div class="app__view">
@@ -224,7 +224,7 @@
           <li><span class="rows__name">Cari botol</span><p>Tutup biru jadi jangkar, tepi botol menyusul. Hasilnya kotak hijau di foto.</p><span class="rows__value">1</span></li>
           <li><span class="rows__name">Luruskan dan potong</span><p>Sumbu badan diluruskan, lalu botol dipotong setinggi 512 piksel.</p><span class="rows__value">2</span></li>
           <li><span class="rows__name">Ukur ciri</span><p>Lebar badan, sudut label dan tekstur menjadi masukan SVM dan XGBoost.</p><span class="rows__value">3</span></li>
-          <li><span class="rows__name">Baca dengan MobileNetV3</span><p>Dua model membaca foto mentah dan hasil potongan, lalu dibandingkan.</p><span class="rows__value">4</span></li>
+          <li><span class="rows__name">Baca dengan MobileNetV3</span><p>Dua model membaca foto mentah dan hasil potongan, lalu dibandingkan. DINOv2 membaca keduanya juga, tanpa dilatih ulang.</p><span class="rows__value">4</span></li>
         </ul>
         <div class="frame frame--photo frame--fill span-6 start-7">
           <img width="675" height="900" class="frame__img" src="img/m/labelmiring-2.jpg" alt="Foto botol Aquviva dengan label miring, bahan uji sistem" loading="lazy">
