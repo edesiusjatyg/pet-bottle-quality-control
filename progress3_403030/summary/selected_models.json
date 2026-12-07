@@ -1,0 +1,13 @@
+{
+  "primary_dl_strategy": "partial",
+  "primary_dl_models": [
+    "dl_raw_partial",
+    "dl_pcd_partial"
+  ],
+  "classifier_family": "native",
+  "classifier_models": [
+    "head_native_raw",
+    "head_native_pcd"
+  ],
+  "selection_changed_after_test": false
+}

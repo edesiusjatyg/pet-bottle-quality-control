@@ -1,0 +1,12 @@
+{
+  "split": "val",
+  "n": 31,
+  "models_refit": false,
+  "test_used": false,
+  "repeats": 10,
+  "caveats": [
+    "Permutation is conditional on correlated features and this tiny validation set.",
+    "Channels are latent dimensions, not named physical bottle characteristics.",
+    "Grad-CAM is spatially coarse and does not establish causal background reliance."
+  ]
+}

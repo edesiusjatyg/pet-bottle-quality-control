@@ -1,0 +1,25 @@
+test_augments_are_reproducible_and_paired (test_augmentation_403030.AugmentationTests.test_augments_are_reproducible_and_paired) ... ok
+test_original_views_and_holdouts_have_no_noise_or_blur (test_augmentation_403030.AugmentationTests.test_original_views_and_holdouts_have_no_noise_or_blur) ... ok
+test_split_counts_disjoint_and_all_classes (test_augmentation_403030.AugmentationTests.test_split_counts_disjoint_and_all_classes) ... ok
+test_bundled_projection_is_frozen_with_expected_dimensions (test_head_comparison.HeadTests.test_bundled_projection_is_frozen_with_expected_dimensions) ... ok
+test_head_fit_is_reproducible (test_head_comparison.HeadTests.test_head_fit_is_reproducible) ... ok
+test_identical_cv_covers_originals_once_per_seed (test_head_comparison.HeadTests.test_identical_cv_covers_originals_once_per_seed) ... ok
+test_linear_has_only_3844_trainable_parameters (test_head_comparison.HeadTests.test_linear_has_only_3844_trainable_parameters) ... ok
+test_native_has_only_5124_trainable_output_parameters (test_head_comparison.HeadTests.test_native_has_only_5124_trainable_output_parameters) ... ok
+test_parent_views_never_enter_heldout (test_head_comparison.HeadTests.test_parent_views_never_enter_heldout) ... ok
+test_rbf_scores_match_prediction_and_scaler_is_fit_only_on_fit (test_head_comparison.HeadTests.test_rbf_scores_match_prediction_and_scaler_is_fit_only_on_fit) ... ok
+test_known_unlabeled_reflection_is_not_print (test_regressions.DatasetTests.test_known_unlabeled_reflection_is_not_print) ... ok
+test_real_label_measurement_is_available (test_regressions.DatasetTests.test_real_label_measurement_is_available) ... ok
+test_rotation_preserves_bottle_coverage (test_regressions.DatasetTests.test_rotation_preserves_bottle_coverage) ... skipped 'Known regression photo is outside the new train split'
+test_background_not_label (test_regressions.NumericalTests.test_background_not_label) ... ok
+test_distance_changes_spatial_measurement (test_regressions.NumericalTests.test_distance_changes_spatial_measurement) ... ok
+test_glcm_probability_definitions (test_regressions.NumericalTests.test_glcm_probability_definitions) ... ok
+test_missing_deviation_is_not_normal (test_regressions.NumericalTests.test_missing_deviation_is_not_normal) ... ok
+test_only_requested_backbone_blocks_unfrozen (test_regressions.NumericalTests.test_only_requested_backbone_blocks_unfrozen) ... ok
+test_real_backbone_update_keeps_early_blocks_frozen (test_regressions.NumericalTests.test_real_backbone_update_keeps_early_blocks_frozen) ... ok
+test_reference_uses_only_normal_fit_rows (test_regressions.NumericalTests.test_reference_uses_only_normal_fit_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.185s
+
+OK (skipped=1)

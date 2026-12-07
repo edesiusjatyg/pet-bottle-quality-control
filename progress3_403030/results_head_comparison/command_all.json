@@ -1,0 +1,46 @@
+{
+  "argv": [
+    "progress3_split403030/head_comparison.py",
+    "all",
+    "--data",
+    "progress3_split403030/data/comvis_dataset_403030",
+    "--output",
+    "progress3_split403030/results_head_comparison",
+    "--device",
+    "cpu",
+    "--folds",
+    "5",
+    "--cv-seeds",
+    "2026",
+    "42",
+    "7",
+    "--epochs",
+    "20",
+    "--augmentation-copies",
+    "5",
+    "--evaluate-test"
+  ],
+  "options": {
+    "stage": "all",
+    "data": "progress3_split403030/data/comvis_dataset_403030",
+    "output": "progress3_split403030/results_head_comparison",
+    "device": "cpu",
+    "folds": 5,
+    "cv_seeds": [
+      2026,
+      42,
+      7
+    ],
+    "epochs": 20,
+    "batch_size": 16,
+    "size": 224,
+    "augmentation_copies": 5,
+    "augmentation_seed": 2026,
+    "backbone": "/workspace/scratch/e4ed7346e896/progress3_split403030/models/backbone_imagenet_v2.pt",
+    "projection": "/workspace/scratch/e4ed7346e896/progress3_split403030/models/native_projection.pt",
+    "importance_repeats": 10,
+    "evaluate_test": true,
+    "image": null,
+    "model": "all"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "evaluated_utc": "2026-11-24T16:09:13.883297+00:00",
+  "selection_lock_sha256": "828d42a2388c3ad16c546706fe3be79000b6d9712989cd855f76e35588bc548e",
+  "models": 8,
+  "scope": "exploratory, previously inspected test; not an independent improvement estimate"
+}

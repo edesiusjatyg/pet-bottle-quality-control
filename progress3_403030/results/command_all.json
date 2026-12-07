@@ -1,0 +1,43 @@
+{
+  "argv": [
+    "progress3_split403030/run.py",
+    "all",
+    "--data",
+    "progress3_split403030/data/comvis_dataset_403030",
+    "--output",
+    "progress3_split403030/results",
+    "--device",
+    "cpu",
+    "--augmentation-copies",
+    "5",
+    "--head-epochs",
+    "20",
+    "--fine-epochs",
+    "8",
+    "--evaluate-test"
+  ],
+  "args": {
+    "stage": "all",
+    "data": "progress3_split403030/data/comvis_dataset_403030",
+    "output": "progress3_split403030/results",
+    "device": "cpu",
+    "seed": 2026,
+    "glcm_distances": [
+      1,
+      2,
+      4
+    ],
+    "ml_folds": 5,
+    "dl_folds": 3,
+    "size": 224,
+    "head_epochs": 20,
+    "fine_epochs": 8,
+    "unfreeze_blocks": 2,
+    "batch_size": 16,
+    "augmentation_copies": 5,
+    "backbone": "/workspace/scratch/e4ed7346e896/progress3_split403030/models/backbone_imagenet_v2.pt",
+    "importance_repeats": 10,
+    "evaluate_test": true
+  },
+  "dataset": "/workspace/scratch/e4ed7346e896/progress3_split403030/data/comvis_dataset_403030"
+}

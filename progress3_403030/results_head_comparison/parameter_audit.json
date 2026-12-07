@@ -1,0 +1,64 @@
+{
+  "models": [
+    {
+      "model": "head_linear_raw",
+      "trainable_cnn_parameters": 0,
+      "trainable_projection_parameters": 0,
+      "trainable_output_parameters": 3844,
+      "new_mlp_trained": false
+    },
+    {
+      "model": "head_linear_pcd",
+      "trainable_cnn_parameters": 0,
+      "trainable_projection_parameters": 0,
+      "trainable_output_parameters": 3844,
+      "new_mlp_trained": false
+    },
+    {
+      "model": "head_native_raw",
+      "trainable_cnn_parameters": 0,
+      "trainable_projection_parameters": 0,
+      "trainable_output_parameters": 5124,
+      "new_mlp_trained": false
+    },
+    {
+      "model": "head_native_pcd",
+      "trainable_cnn_parameters": 0,
+      "trainable_projection_parameters": 0,
+      "trainable_output_parameters": 5124,
+      "new_mlp_trained": false
+    },
+    {
+      "model": "head_rbf_raw",
+      "trainable_cnn_parameters": 0,
+      "trainable_projection_parameters": 0,
+      "trainable_output_parameters": null,
+      "new_mlp_trained": false
+    },
+    {
+      "model": "head_rbf_pcd",
+      "trainable_cnn_parameters": 0,
+      "trainable_projection_parameters": 0,
+      "trainable_output_parameters": null,
+      "new_mlp_trained": false
+    }
+  ],
+  "projection_tensor_sha256": "225f1e17a7991cab976fe091ddb554104caa484faf6dd78b9429085863d88674",
+  "backbone_tensor_sha256": "9f1caeb85a67c7e26c1b93b0ce9bf78668d9b3e60dab32d7df498b52948dcca9",
+  "projection_source": {
+    "weights": "MobileNet_V3_Large_Weights.IMAGENET1K_V2",
+    "source_url": "https://download.pytorch.org/models/mobilenet_v3_large-5c1a4163.pth",
+    "tensors": [
+      "classifier.0.weight",
+      "classifier.0.bias"
+    ],
+    "backbone_exactly_matches_v3_1": true,
+    "projection_shape": [
+      960,
+      1280
+    ],
+    "random_initialization_used": false,
+    "projection_tensor_sha256": "225f1e17a7991cab976fe091ddb554104caa484faf6dd78b9429085863d88674",
+    "projection_sha256": "bac9896f4e068b0e069dd4c912b6058e12e4eb1e3654631a8185d7e444843a4e"
+  }
+}

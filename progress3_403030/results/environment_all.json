@@ -1,0 +1,20 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "logical_cpus": 9,
+  "torch_threads": 9,
+  "cuda_available": false,
+  "gpu_name": null,
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "Pillow": "13.0.0",
+    "opencv-python-headless": "5.1.0.95",
+    "scikit-learn": "1.8.0",
+    "xgboost": "2.1.4",
+    "torch": "2.10.0+cpu",
+    "torchvision": "0.25.0+cpu",
+    "matplotlib": "3.10.8",
+    "joblib": "1.5.3"
+  }
+}

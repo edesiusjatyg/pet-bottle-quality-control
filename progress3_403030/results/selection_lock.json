@@ -1,0 +1,33 @@
+{
+  "dataset": {
+    "version": "v3.3_split40_30_30",
+    "files": {
+      "metadata.csv": "17cdef2ad75cb7c331df67bf232f3f058223a61b4f30bef3ea1c5fcc5fd55a9f",
+      "class_names.json": "23ef4f61928c6ed13ba6a9df45c67a01b2b2cd8fbc1687cac427bf23299c92e4",
+      "splits/train.csv": "1e8426b357e597609e335fd6445503c5fa241b429d59a614b2323dec291176ac",
+      "splits/val.csv": "8a27dd0d873d0438d92ed4be30684a280270f2db140ef3b424c6afc9430cab1b",
+      "splits/test.csv": "791b034ebf39b3a4986303715dad590d3ed3b0a2605ec2d27f07f26228cf7e7e"
+    },
+    "class_names": [
+      "label_hilang",
+      "label_miring",
+      "normal",
+      "penyok"
+    ]
+  },
+  "core_sha256": {
+    "common.py": "bb92622cd029b9be654f5fc889f3ca6fe85bacd6d961a04b44c9f4a91e825a1d",
+    "vision.py": "fd56e63178ab675d529745a09d33db2b41b346250c0a2f1ffd8a67cc59f613a4",
+    "features.py": "2e06f209165e217fd8d24fd5ff00768e31b87b56a2aced189e227cd928d0f76b",
+    "ml.py": "1b0edaeccec4e62c415b9b250055e80450179875d914d4197f2e61ea7fcbe5c1",
+    "deep_learning.py": "a96cf7ffe54e3648cd1679bbf085480766bb426576bc578a221686338c4e1309"
+  },
+  "config_sha256": {
+    "ml_selected_config.json": "dd79dd9f48e252e397ed6c0207ddbe9a4fb6baf0920bf3e35f7c4b47f4ffe5a3",
+    "dl_selected_config.json": "2a1a4520cf7494aa6e28160a6365657fce85c50334a3ebaa2f17be63e53c5dbe"
+  },
+  "locked_utc": "2026-11-24T16:09:08.347084+00:00",
+  "test_not_used_by_selection_code": true,
+  "test_independent_of_research_hypotheses": false,
+  "evaluation_scope": "exploratory follow-up on previously inspected test set"
+}

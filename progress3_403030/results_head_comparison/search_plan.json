@@ -1,0 +1,115 @@
+{
+  "dataset": {
+    "version": "v3.3_split40_30_30",
+    "files": {
+      "metadata.csv": "17cdef2ad75cb7c331df67bf232f3f058223a61b4f30bef3ea1c5fcc5fd55a9f",
+      "class_names.json": "23ef4f61928c6ed13ba6a9df45c67a01b2b2cd8fbc1687cac427bf23299c92e4",
+      "splits/train.csv": "1e8426b357e597609e335fd6445503c5fa241b429d59a614b2323dec291176ac",
+      "splits/val.csv": "8a27dd0d873d0438d92ed4be30684a280270f2db140ef3b424c6afc9430cab1b",
+      "splits/test.csv": "791b034ebf39b3a4986303715dad590d3ed3b0a2605ec2d27f07f26228cf7e7e"
+    },
+    "class_names": [
+      "label_hilang",
+      "label_miring",
+      "normal",
+      "penyok"
+    ]
+  },
+  "families": [
+    "linear",
+    "native",
+    "rbf"
+  ],
+  "branches": [
+    "raw",
+    "pcd"
+  ],
+  "grids": {
+    "linear": [
+      {
+        "lr": 0.001
+      },
+      {
+        "lr": 0.003
+      }
+    ],
+    "native": [
+      {
+        "lr": 0.001
+      },
+      {
+        "lr": 0.003
+      }
+    ],
+    "rbf": [
+      {
+        "C": 0.1,
+        "gamma": "scale"
+      },
+      {
+        "C": 0.1,
+        "gamma": 0.0001
+      },
+      {
+        "C": 0.1,
+        "gamma": 0.01
+      },
+      {
+        "C": 1.0,
+        "gamma": "scale"
+      },
+      {
+        "C": 1.0,
+        "gamma": 0.0001
+      },
+      {
+        "C": 1.0,
+        "gamma": 0.01
+      },
+      {
+        "C": 10.0,
+        "gamma": "scale"
+      },
+      {
+        "C": 10.0,
+        "gamma": 0.0001
+      },
+      {
+        "C": 10.0,
+        "gamma": 0.01
+      }
+    ]
+  },
+  "folds": 5,
+  "cv_seeds": [
+    2026,
+    42,
+    7
+  ],
+  "epochs": 20,
+  "batch_size": 16,
+  "augmentation_copies": 5,
+  "augmentation_seed": 2026,
+  "size": 224,
+  "optimizer": "AdamW",
+  "weight_decay": 0.001,
+  "dropout": 0.2,
+  "backbone_frozen": true,
+  "native_projection_frozen": true,
+  "new_mlp_trained": false,
+  "validation_used_for_selection": false,
+  "test_used_for_selection": false,
+  "selection": "Shared hyperparameters per family maximize mean TRAIN-CV macro-F1 across raw/pcd and every seed/fold; accuracy then declaration order on ties.",
+  "family_selection": "Highest paired mean TRAIN-CV macro-F1; declaration order on exact ties.",
+  "cv_is_nested": false,
+  "overlapping_repeats_are_not_independent_samples": true,
+  "final_refit_seed": 2026,
+  "same_augmented_parent_set_for_all_classifiers": true,
+  "source_sha256": {
+    "head_comparison.py": "34bc7d5f3826939663894e68549051dafbfcd603a894e82d5b0b28c55e75450b",
+    "common.py": "bb92622cd029b9be654f5fc889f3ca6fe85bacd6d961a04b44c9f4a91e825a1d",
+    "deep_learning.py": "a96cf7ffe54e3648cd1679bbf085480766bb426576bc578a221686338c4e1309",
+    "vision.py": "fd56e63178ab675d529745a09d33db2b41b346250c0a2f1ffd8a67cc59f613a4"
+  },
+  "device": "cpu"
+}

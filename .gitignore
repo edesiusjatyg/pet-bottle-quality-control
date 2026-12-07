@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+node_modules/
+# local-only: data, exports, scratch notes
+gd/
+img/
+data/
+runs/
+*.zip
+*.heic
+*.HEIC

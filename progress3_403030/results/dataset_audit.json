@@ -1,0 +1,48 @@
+{
+  "dataset": {
+    "version": "v3.3_split40_30_30",
+    "files": {
+      "metadata.csv": "17cdef2ad75cb7c331df67bf232f3f058223a61b4f30bef3ea1c5fcc5fd55a9f",
+      "class_names.json": "23ef4f61928c6ed13ba6a9df45c67a01b2b2cd8fbc1687cac427bf23299c92e4",
+      "splits/train.csv": "1e8426b357e597609e335fd6445503c5fa241b429d59a614b2323dec291176ac",
+      "splits/val.csv": "8a27dd0d873d0438d92ed4be30684a280270f2db140ef3b424c6afc9430cab1b",
+      "splits/test.csv": "791b034ebf39b3a4986303715dad590d3ed3b0a2605ec2d27f07f26228cf7e7e"
+    },
+    "class_names": [
+      "label_hilang",
+      "label_miring",
+      "normal",
+      "penyok"
+    ]
+  },
+  "counts": {
+    "train": 40,
+    "val": 31,
+    "test": 31
+  },
+  "class_counts": {
+    "train": {
+      "label_miring": 11,
+      "normal": 11,
+      "label_hilang": 9,
+      "penyok": 9
+    },
+    "val": {
+      "label_hilang": 8,
+      "label_miring": 8,
+      "normal": 8,
+      "penyok": 7
+    },
+    "test": {
+      "label_miring": 9,
+      "normal": 8,
+      "label_hilang": 7,
+      "penyok": 7
+    }
+  },
+  "images_verified": 102,
+  "split_method": "random_stratified_per_photo",
+  "split_seed": 2026,
+  "no_exact_pixel_duplicates": true,
+  "physical_bottle_independence_guaranteed": false
+}

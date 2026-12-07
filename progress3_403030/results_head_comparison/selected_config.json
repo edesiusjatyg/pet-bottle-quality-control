@@ -1,0 +1,118 @@
+{
+  "dataset": {
+    "version": "v3.3_split40_30_30",
+    "files": {
+      "metadata.csv": "17cdef2ad75cb7c331df67bf232f3f058223a61b4f30bef3ea1c5fcc5fd55a9f",
+      "class_names.json": "23ef4f61928c6ed13ba6a9df45c67a01b2b2cd8fbc1687cac427bf23299c92e4",
+      "splits/train.csv": "1e8426b357e597609e335fd6445503c5fa241b429d59a614b2323dec291176ac",
+      "splits/val.csv": "8a27dd0d873d0438d92ed4be30684a280270f2db140ef3b424c6afc9430cab1b",
+      "splits/test.csv": "791b034ebf39b3a4986303715dad590d3ed3b0a2605ec2d27f07f26228cf7e7e"
+    },
+    "class_names": [
+      "label_hilang",
+      "label_miring",
+      "normal",
+      "penyok"
+    ]
+  },
+  "models": {
+    "head_linear_raw": {
+      "family": "linear",
+      "branch": "raw",
+      "parameters": {
+        "lr": 0.003
+      },
+      "input_features": 960,
+      "model_path": "models/head_linear_raw.pt",
+      "sha256": "bc8c2ff2af7feb7fe1addbdad5794259ab00085239105a4e27c9b68c04cdbd3d",
+      "paired_cv_macro_f1": 0.6973412698412698,
+      "trainable_output_parameters": 3844
+    },
+    "head_linear_pcd": {
+      "family": "linear",
+      "branch": "pcd",
+      "parameters": {
+        "lr": 0.003
+      },
+      "input_features": 960,
+      "model_path": "models/head_linear_pcd.pt",
+      "sha256": "156807591d045d1d72aa39f3d533170e0d2b260f1a3d01b75469891ce5ced674",
+      "paired_cv_macro_f1": 0.6973412698412698,
+      "trainable_output_parameters": 3844
+    },
+    "head_native_raw": {
+      "family": "native",
+      "branch": "raw",
+      "parameters": {
+        "lr": 0.003
+      },
+      "input_features": 1280,
+      "model_path": "models/head_native_raw.pt",
+      "sha256": "4f4f52cf16011b46a3a9aa1a2acceedc49e94cc224d504f210f4b7c11cd1f620",
+      "paired_cv_macro_f1": 0.7035714285714285,
+      "trainable_output_parameters": 5124
+    },
+    "head_native_pcd": {
+      "family": "native",
+      "branch": "pcd",
+      "parameters": {
+        "lr": 0.003
+      },
+      "input_features": 1280,
+      "model_path": "models/head_native_pcd.pt",
+      "sha256": "cbeda5930982c167fe6cd55076ed0bdde60856a0d9db99bdf12b8e4fc6468664",
+      "paired_cv_macro_f1": 0.7035714285714285,
+      "trainable_output_parameters": 5124
+    },
+    "head_rbf_raw": {
+      "family": "rbf",
+      "branch": "raw",
+      "parameters": {
+        "C": 10.0,
+        "gamma": 0.0001
+      },
+      "input_features": 960,
+      "model_path": "models/head_rbf_raw.joblib",
+      "sha256": "3e9c69b28e7113aa02f5e870abef47f8e0b55bfc8511fa42bfd9e966ae7b3fe8",
+      "paired_cv_macro_f1": 0.6542460317460318,
+      "trainable_output_parameters": null
+    },
+    "head_rbf_pcd": {
+      "family": "rbf",
+      "branch": "pcd",
+      "parameters": {
+        "C": 10.0,
+        "gamma": 0.0001
+      },
+      "input_features": 960,
+      "model_path": "models/head_rbf_pcd.joblib",
+      "sha256": "032863acf69aa9ac88da625a3da6bb3422542ae4a15f88cbea1844f9412757df",
+      "paired_cv_macro_f1": 0.6542460317460318,
+      "trainable_output_parameters": null
+    }
+  },
+  "size": 224,
+  "augmentation_seed": 2026,
+  "backbone_path": "models/backbone_imagenet_v2.pt",
+  "backbone_sha256": "b7a7efa64ea61003526939d928dda076f0e46d79e7fdfc4e956c4aab9031b483",
+  "projection_path": "models/native_projection.pt",
+  "projection_sha256": "bac9896f4e068b0e069dd4c912b6058e12e4eb1e3654631a8185d7e444843a4e",
+  "source_sha256": {
+    "head_comparison.py": "34bc7d5f3826939663894e68549051dafbfcd603a894e82d5b0b28c55e75450b",
+    "common.py": "bb92622cd029b9be654f5fc889f3ca6fe85bacd6d961a04b44c9f4a91e825a1d",
+    "deep_learning.py": "a96cf7ffe54e3648cd1679bbf085480766bb426576bc578a221686338c4e1309",
+    "vision.py": "fd56e63178ab675d529745a09d33db2b41b346250c0a2f1ffd8a67cc59f613a4"
+  },
+  "new_mlp_trained": false,
+  "selection": "matched_repeated_train_only_cv",
+  "selected_family": "native",
+  "paired_family_scores": {
+    "linear": 0.6973412698412698,
+    "native": 0.7035714285714285,
+    "rbf": 0.6542460317460318
+  },
+  "selected_models": [
+    "head_native_raw",
+    "head_native_pcd"
+  ]
+}

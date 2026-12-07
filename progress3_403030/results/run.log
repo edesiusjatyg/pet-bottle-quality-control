@@ -1,0 +1,120 @@
+              roi_found  axis_found  label_found  label_angle_valid
+class_name                                                         
+label_hilang        1.0    1.000000     0.000000           0.000000
+label_miring        1.0    1.000000     0.818182           0.818182
+normal              1.0    0.818182     1.000000           0.818182
+penyok              1.0    1.000000     1.000000           1.000000
+              roi_found  axis_found  label_found  label_angle_valid
+class_name                                                         
+label_hilang      1.000       1.000        0.000              0.000
+label_miring      0.875       0.750        0.750              0.625
+normal            1.000       0.875        0.875              0.875
+penyok            1.000       1.000        1.000              1.000
+ML training CV completed d=1
+ML training CV completed d=2
+ML training CV completed d=4
+svm selected d=2; train-CV macroF1=0.500; validation=0.442
+xgboost selected d=2; train-CV macroF1=0.513; validation=0.561
+Preparing raw image views on cpu
+raw CV fold 1/3: partial fine-tuning
+  partial epoch 1/8: loss=0.0193
+  partial epoch 2/8: loss=0.0133
+  partial epoch 3/8: loss=0.0090
+  partial epoch 4/8: loss=0.0067
+  partial epoch 5/8: loss=0.0066
+  partial epoch 6/8: loss=0.0045
+  partial epoch 7/8: loss=0.0056
+  partial epoch 8/8: loss=0.0042
+raw CV fold 2/3: partial fine-tuning
+  partial epoch 1/8: loss=0.0464
+  partial epoch 2/8: loss=0.0340
+  partial epoch 3/8: loss=0.0256
+  partial epoch 4/8: loss=0.0227
+  partial epoch 5/8: loss=0.0172
+  partial epoch 6/8: loss=0.0188
+  partial epoch 7/8: loss=0.0162
+  partial epoch 8/8: loss=0.0139
+raw CV fold 3/3: partial fine-tuning
+  partial epoch 1/8: loss=0.0321
+  partial epoch 2/8: loss=0.0243
+  partial epoch 3/8: loss=0.0210
+  partial epoch 4/8: loss=0.0116
+  partial epoch 5/8: loss=0.0096
+  partial epoch 6/8: loss=0.0077
+  partial epoch 7/8: loss=0.0068
+  partial epoch 8/8: loss=0.0091
+raw: final partial fine-tuning on all TRAIN photos
+  partial epoch 1/8: loss=0.0394
+  partial epoch 2/8: loss=0.0275
+  partial epoch 3/8: loss=0.0183
+  partial epoch 4/8: loss=0.0161
+  partial epoch 5/8: loss=0.0167
+  partial epoch 6/8: loss=0.0107
+  partial epoch 7/8: loss=0.0093
+  partial epoch 8/8: loss=0.0081
+Preparing pcd image views on cpu
+pcd CV fold 1/3: partial fine-tuning
+  partial epoch 1/8: loss=0.0649
+  partial epoch 2/8: loss=0.0533
+  partial epoch 3/8: loss=0.0437
+  partial epoch 4/8: loss=0.0358
+  partial epoch 5/8: loss=0.0344
+  partial epoch 6/8: loss=0.0281
+  partial epoch 7/8: loss=0.0235
+  partial epoch 8/8: loss=0.0278
+pcd CV fold 2/3: partial fine-tuning
+  partial epoch 1/8: loss=0.0957
+  partial epoch 2/8: loss=0.0888
+  partial epoch 3/8: loss=0.0724
+  partial epoch 4/8: loss=0.0639
+  partial epoch 5/8: loss=0.0586
+  partial epoch 6/8: loss=0.0513
+  partial epoch 7/8: loss=0.0393
+  partial epoch 8/8: loss=0.0364
+pcd CV fold 3/3: partial fine-tuning
+  partial epoch 1/8: loss=0.0717
+  partial epoch 2/8: loss=0.0591
+  partial epoch 3/8: loss=0.0541
+  partial epoch 4/8: loss=0.0414
+  partial epoch 5/8: loss=0.0305
+  partial epoch 6/8: loss=0.0341
+  partial epoch 7/8: loss=0.0237
+  partial epoch 8/8: loss=0.0262
+pcd: final partial fine-tuning on all TRAIN photos
+  partial epoch 1/8: loss=0.0818
+  partial epoch 2/8: loss=0.0619
+  partial epoch 3/8: loss=0.0549
+  partial epoch 4/8: loss=0.0450
+  partial epoch 5/8: loss=0.0463
+  partial epoch 6/8: loss=0.0345
+  partial epoch 7/8: loss=0.0362
+  partial epoch 8/8: loss=0.0284
+Selected DL strategy from TRAIN CV: partial {'frozen_lr001': 0.6176587301587301, 'frozen_lr003': 0.6797799422799423, 'partial': 0.7155753968253968}
+Verified all saved validation predictions: 248
+Importance and Grad-CAM completed: dl_raw_partial
+Importance and Grad-CAM completed: dl_pcd_partial
+              model split  n  accuracy  macro_f1
+dl_pcd_frozen_lr001  test 31  0.741935  0.733333
+dl_pcd_frozen_lr001 train 40  1.000000  1.000000
+dl_pcd_frozen_lr001   val 31  0.709677  0.707692
+dl_pcd_frozen_lr003  test 31  0.774194  0.775000
+dl_pcd_frozen_lr003 train 40  1.000000  1.000000
+dl_pcd_frozen_lr003   val 31  0.741935  0.737535
+     dl_pcd_partial  test 31  0.774194  0.775000
+     dl_pcd_partial train 40  1.000000  1.000000
+     dl_pcd_partial   val 31  0.741935  0.737535
+dl_raw_frozen_lr001  test 31  0.741935  0.746154
+dl_raw_frozen_lr001 train 40  1.000000  1.000000
+dl_raw_frozen_lr001   val 31  0.870968  0.870168
+dl_raw_frozen_lr003  test 31  0.806452  0.814980
+dl_raw_frozen_lr003 train 40  1.000000  1.000000
+dl_raw_frozen_lr003   val 31  0.838710  0.842063
+     dl_raw_partial  test 31  0.774194  0.781960
+     dl_raw_partial train 40  1.000000  1.000000
+     dl_raw_partial   val 31  0.838710  0.837500
+                svm  test 31  0.548387  0.557143
+                svm train 40  1.000000  1.000000
+                svm   val 31  0.451613  0.441622
+            xgboost  test 31  0.580645  0.567467
+            xgboost train 40  0.975000  0.974937
+            xgboost   val 31  0.580645  0.561052

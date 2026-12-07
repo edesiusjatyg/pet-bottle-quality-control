@@ -1,0 +1,11 @@
+{
+  "split": "val",
+  "n": 31,
+  "repeats": 10,
+  "channel_block_size": 32,
+  "models_refit": false,
+  "test_used": false,
+  "same_channel_permutation_for_all_families": true,
+  "rbf_visualization": "input occlusion, not Grad-CAM",
+  "channel_groups_are_physical_parts": false
+}

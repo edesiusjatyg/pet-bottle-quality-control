@@ -1,0 +1,9 @@
+family,branch,split,n,linear_correct,candidate_correct,fixed_linear_errors,introduced_errors,prediction_disagreements
+native,raw,val,31,26,27,1,0,1
+rbf,raw,val,31,26,22,1,5,7
+native,pcd,val,31,23,23,1,1,2
+rbf,pcd,val,31,23,23,1,1,2
+native,raw,test,31,25,22,0,3,4
+rbf,raw,test,31,25,26,1,0,1
+native,pcd,test,31,24,26,2,0,3
+rbf,pcd,test,31,24,23,1,2,3

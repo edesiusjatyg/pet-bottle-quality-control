@@ -1,0 +1,76 @@
+{
+  "dataset": {
+    "version": "v3.3_split40_30_30",
+    "files": {
+      "metadata.csv": "17cdef2ad75cb7c331df67bf232f3f058223a61b4f30bef3ea1c5fcc5fd55a9f",
+      "class_names.json": "23ef4f61928c6ed13ba6a9df45c67a01b2b2cd8fbc1687cac427bf23299c92e4",
+      "splits/train.csv": "1e8426b357e597609e335fd6445503c5fa241b429d59a614b2323dec291176ac",
+      "splits/val.csv": "8a27dd0d873d0438d92ed4be30684a280270f2db140ef3b424c6afc9430cab1b",
+      "splits/test.csv": "791b034ebf39b3a4986303715dad590d3ed3b0a2605ec2d27f07f26228cf7e7e"
+    },
+    "class_names": [
+      "label_hilang",
+      "label_miring",
+      "normal",
+      "penyok"
+    ]
+  },
+  "models": {
+    "dl_raw_frozen_lr001": {
+      "branch": "raw",
+      "strategy": "frozen_lr001",
+      "model_path": "models/dl_raw_frozen_lr001.pt",
+      "sha256": "ffb6543bd0846bfa50fa088f3639bf88fdb527167ed1874294f88619c8d1155a",
+      "full_state": false
+    },
+    "dl_raw_frozen_lr003": {
+      "branch": "raw",
+      "strategy": "frozen_lr003",
+      "model_path": "models/dl_raw_frozen_lr003.pt",
+      "sha256": "ccb648cdf57d034a7d26d8600537b50acc36b2d9bd890019a9a138729fcca1a4",
+      "full_state": false
+    },
+    "dl_raw_partial": {
+      "branch": "raw",
+      "strategy": "partial",
+      "model_path": "models/dl_raw_partial.pt",
+      "sha256": "6eac5a23f438b50d785c561ec14cf7342ff4a2ed27ffad780300c18878dfba30",
+      "full_state": true
+    },
+    "dl_pcd_frozen_lr001": {
+      "branch": "pcd",
+      "strategy": "frozen_lr001",
+      "model_path": "models/dl_pcd_frozen_lr001.pt",
+      "sha256": "94ff3396226d9a530e0ccf76097edb2cd015b0e5b1230e0057aa7fdd04088297",
+      "full_state": false
+    },
+    "dl_pcd_frozen_lr003": {
+      "branch": "pcd",
+      "strategy": "frozen_lr003",
+      "model_path": "models/dl_pcd_frozen_lr003.pt",
+      "sha256": "0f49c8802d36216733a09ba157a5f6a6b51af794987ea4336d7766c589549e0c",
+      "full_state": false
+    },
+    "dl_pcd_partial": {
+      "branch": "pcd",
+      "strategy": "partial",
+      "model_path": "models/dl_pcd_partial.pt",
+      "sha256": "f007b3f132c4b9262825645004c2a0ad1dd882232e80cc7903de1a6114a1b68b",
+      "full_state": true
+    }
+  },
+  "size": 224,
+  "seed": 2026,
+  "backbone_path": "models/backbone_imagenet_v2.pt",
+  "backbone_sha256": "accc255bbb59fc8d6e920953d2aa078b71fb43dd76bf359c7026b81164059abb",
+  "selected_strategy": "partial",
+  "paired_cv_scores": {
+    "frozen_lr001": 0.6176587301587301,
+    "frozen_lr003": 0.6797799422799423,
+    "partial": 0.7155753968253968
+  },
+  "selected_models": [
+    "dl_raw_partial",
+    "dl_pcd_partial"
+  ]
+}

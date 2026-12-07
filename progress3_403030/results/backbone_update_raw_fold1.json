@@ -1,0 +1,7 @@
+{
+  "tensor_checked": "features.15.block.0.0.weight",
+  "max_abs_update": 0.0006587579846382141,
+  "bn_running_statistics_unchanged": true,
+  "trainable_backbone_parameters": 952880,
+  "trainable_head_parameters": 3844
+}

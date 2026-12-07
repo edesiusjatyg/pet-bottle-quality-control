@@ -1,0 +1,59 @@
+Caching identical frozen CNN features: raw
+raw: matched CV seed=2026 fold=1/5 complete
+raw: matched CV seed=2026 fold=2/5 complete
+raw: matched CV seed=2026 fold=3/5 complete
+raw: matched CV seed=2026 fold=4/5 complete
+raw: matched CV seed=2026 fold=5/5 complete
+raw: matched CV seed=42 fold=1/5 complete
+raw: matched CV seed=42 fold=2/5 complete
+raw: matched CV seed=42 fold=3/5 complete
+raw: matched CV seed=42 fold=4/5 complete
+raw: matched CV seed=42 fold=5/5 complete
+raw: matched CV seed=7 fold=1/5 complete
+raw: matched CV seed=7 fold=2/5 complete
+raw: matched CV seed=7 fold=3/5 complete
+raw: matched CV seed=7 fold=4/5 complete
+raw: matched CV seed=7 fold=5/5 complete
+Caching identical frozen CNN features: pcd
+pcd: matched CV seed=2026 fold=1/5 complete
+pcd: matched CV seed=2026 fold=2/5 complete
+pcd: matched CV seed=2026 fold=3/5 complete
+pcd: matched CV seed=2026 fold=4/5 complete
+pcd: matched CV seed=2026 fold=5/5 complete
+pcd: matched CV seed=42 fold=1/5 complete
+pcd: matched CV seed=42 fold=2/5 complete
+pcd: matched CV seed=42 fold=3/5 complete
+pcd: matched CV seed=42 fold=4/5 complete
+pcd: matched CV seed=42 fold=5/5 complete
+pcd: matched CV seed=7 fold=1/5 complete
+pcd: matched CV seed=7 fold=2/5 complete
+pcd: matched CV seed=7 fold=3/5 complete
+pcd: matched CV seed=7 fold=4/5 complete
+pcd: matched CV seed=7 fold=5/5 complete
+TRAIN-CV selected family: native {'linear': 0.6973412698412698, 'native': 0.7035714285714285, 'rbf': 0.6542460317460318}
+Verification passed: 186 validation predictions
+Validation explanations complete: head_linear_raw
+Validation explanations complete: head_native_raw
+Validation explanations complete: head_rbf_raw
+Validation explanations complete: head_linear_pcd
+Validation explanations complete: head_native_pcd
+Validation explanations complete: head_rbf_pcd
+          model split  n  accuracy  macro_f1
+head_linear_pcd  test 31  0.774194  0.775000
+head_linear_pcd train 40  1.000000  1.000000
+head_linear_pcd   val 31  0.741935  0.737535
+head_linear_raw  test 31  0.806452  0.814980
+head_linear_raw train 40  1.000000  1.000000
+head_linear_raw   val 31  0.838710  0.842063
+head_native_pcd  test 31  0.838710  0.850877
+head_native_pcd train 40  1.000000  1.000000
+head_native_pcd   val 31  0.741935  0.745536
+head_native_raw  test 31  0.709677  0.728205
+head_native_raw train 40  1.000000  1.000000
+head_native_raw   val 31  0.870968  0.870168
+   head_rbf_pcd  test 31  0.741935  0.743062
+   head_rbf_pcd train 40  1.000000  1.000000
+   head_rbf_pcd   val 31  0.741935  0.735417
+   head_rbf_raw  test 31  0.838710  0.842674
+   head_rbf_raw train 40  1.000000  1.000000
+   head_rbf_raw   val 31  0.709677  0.714286

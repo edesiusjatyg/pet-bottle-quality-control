@@ -1,0 +1,10 @@
+{
+  "train_originals": 40,
+  "total_train_views": 240,
+  "additional_augmented_views": 200,
+  "views_with_noise": 117,
+  "views_with_blur": 106,
+  "max_noise_std_0_255": 5.94945291600599,
+  "max_blur_radius": 0.6861261173032042,
+  "validation_test_augmented": false
+}

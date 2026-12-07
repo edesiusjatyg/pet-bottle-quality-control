@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anotasi kotak botol</title>
+<style>
+  :root{--bg:#14171c;--panel:#1d222a;--line:#2e3540;--fg:#e8ebef;--mute:#8b95a3;--acc:#4cc38a;--warn:#e5a84b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,sans-serif;display:grid;grid-template-columns:280px 1fr;height:100vh}
+  aside{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+  aside header{padding:14px;border-bottom:1px solid var(--line)}
+  aside h1{font-size:15px;margin:0 0 8px}
+  button,label.btn{background:#2a313c;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;cursor:pointer;font:inherit;display:inline-block}
+  button:hover,label.btn:hover{background:#343c49}
+  button.primary{background:var(--acc);color:#0b1a12;border-color:var(--acc);font-weight:600}
+  .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  #stats{color:var(--mute);font-size:12px;margin-top:8px}
+  #list{overflow:auto;flex:1;padding:6px}
+  .item{padding:5px 8px;border-radius:5px;cursor:pointer;display:flex;justify-content:space-between;gap:6px;font-size:13px}
+  .item:hover{background:#262d37}.item.cur{background:#31404a}
+  .item .tag{font-size:11px;color:var(--mute)}
+  .item.done .tag{color:var(--acc)}.item.skip .tag{color:var(--warn)}
+  main{display:flex;flex-direction:column;min-width:0;min-height:0}
+  #bar{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  #name{font-weight:600;margin-right:auto}
+  #stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px;position:relative}
+  canvas{max-width:100%;max-height:100%;cursor:crosshair;background:#000;touch-action:none}
+  #empty{color:var(--mute);text-align:center;max-width:460px}
+  kbd{background:#2a313c;border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
+  #help{padding:8px 14px;border-top:1px solid var(--line);color:var(--mute);font-size:12px}
+</style>
+</head>
+<body>
+<aside>
+  <header>
+    <h1>Anotasi kotak botol</h1>
+    <div class="row" style="margin-top:0">
+      <label class="btn primary">Pilih folder dataset<input id="files" type="file" webkitdirectory hidden></label>
+      <button id="pick30" title="Pilih sekitar 8 foto per kelas dari train+val, tersebar rata">Pilih ±32 otomatis</button>
+    </div>
+    <div class="row">
+      <button id="export">Ekspor CSV</button><button id="exportjson">Ekspor JSON</button>
+      <label class="btn">Impor JSON<input id="import" type="file" accept="application/json" hidden></label>
+    </div>
+    <div id="stats"></div>
+  </header>
+  <div id="list"></div>
+</aside>
+<main>
+  <div id="bar">
+    <span id="name">—</span>
+    <button id="prev">◀ Sebelumnya</button>
+    <button id="next">Berikutnya ▶</button>
+    <button id="clear">Hapus kotak</button>
+    <button id="skip">Tidak ada botol / skip</button>
+  </div>
+  <div id="stage">
+    <div id="empty">Klik <b>Pilih folder dataset</b> lalu pilih folder <code>comvis_dataset_403030</code> (yang berisi <code>metadata.csv</code> dan <code>images/</code>). Hanya foto train dan val yang dimuat; test sengaja dikecualikan.<br><br>
+    Foto yang diberi kotak tersimpan otomatis di browser. Setelah selesai, klik <b>Ekspor CSV</b> dan simpan file hasilnya di folder proyek.</div>
+    <canvas id="cv" hidden></canvas>
+  </div>
+  <div id="help">
+    Seret mouse untuk membuat kotak pas mengelilingi <b>seluruh botol</b> (tutup sampai dasar). Seret ulang untuk mengganti.
+    <kbd>→</kbd>/<kbd>D</kbd> berikutnya · <kbd>←</kbd>/<kbd>A</kbd> sebelumnya · <kbd>Backspace</kbd> hapus kotak · <kbd>S</kbd> skip.
+    Koordinat kotak mengikuti foto di folder <code>images/</code> (sisi terpanjang 1024 px), sama seperti yang dibaca <code>evaluate_annotations.py</code>.
+  </div>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  const KEY = 'bottle_bbox_v1';
+  // state: images [{file,name,url,img}] ; ann {name:{bbox:[x0,y0,x1,y1],w,h} | {skip:true,w,h}}
+  let images = [], cur = -1, ann = {}, drag = null, scale = 1, meta = {}, header = [];
+  try { ann = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { ann = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ann)); } catch (e) { /* storage blocked: export still works */ } };
+  const cls = n => (meta[n] && meta[n].class_name) || (/labelhilang/i.test(n) ? 'label_hilang' : /labelmiring/i.test(n) ? 'label_miring' : /penyok/i.test(n) ? 'penyok' : /normal/i.test(n) ? 'normal' : '?');
+  const natural = (a, b) => a.name.localeCompare(b.name, undefined, {numeric: true});
+
+  function parseCSV(text) {
+    const rows = []; let row = [], f = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"') { if (text[i+1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+      else if (c !== '\r') f += c;
+    }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+  async function setImages(files) {
+    files = [...files];
+    const mf = files.find(f => /(^|\/)metadata\.csv$/.test(f.webkitRelativePath));
+    if (!mf) return alert('metadata.csv tidak ditemukan. Pilih folder comvis_dataset_403030.');
+    const rows = parseCSV(await mf.text()); header = rows[0]; meta = {};
+    const ix = k => header.indexOf(k);
+    rows.slice(1).filter(r => r.length > ix('image_path')).forEach(r => {
+      const o = {}; header.forEach((h, i) => o[h] = r[i]);
+      const base = o.image_path.split('/').pop();
+      meta[base] = o;           // key: stored file name, e.g. labelhilang4820.jpg
+    });
+    images.forEach(i => URL.revokeObjectURL(i.url));
+    const wanted = files.filter(f => /\/images\/(train|val)\//.test('/' + f.webkitRelativePath) && /\.jpe?g$/i.test(f.name));
+    images = wanted.sort(natural).map(f => ({file: f, name: f.name, url: URL.createObjectURL(f), img: null}));
+    cur = images.length ? 0 : -1; renderList(); show();
+    if (!images.length) alert('Tidak ada foto train/val ditemukan di images/.');
+  }
+  function renderList() {
+    $('list').innerHTML = '';
+    images.forEach((it, i) => {
+      const a = ann[it.name], d = document.createElement('div');
+      d.className = 'item' + (i === cur ? ' cur' : '') + (a && a.bbox ? ' done' : '') + (a && a.skip ? ' skip' : '');
+      d.innerHTML = `<span>${it.name}</span><span class="tag">${a ? (a.skip ? 'skip' : '✓') : cls(it.name)}</span>`;
+      d.onclick = () => { cur = i; show(); renderList(); };
+      $('list').appendChild(d);
+    });
+    const done = Object.values(ann).filter(a => a.bbox).length, sk = Object.values(ann).filter(a => a.skip).length;
+    $('stats').textContent = `${images.length} foto dimuat · ${done} berkotak · ${sk} skip`;
+    const c = $('list').querySelector('.cur'); if (c) c.scrollIntoView({block: 'nearest'});
+  }
+  function loadImg(it) {
+    return new Promise(res => {
+      if (it.img) return res(it.img);
+      const im = new Image(); im.onload = () => { it.img = im; res(im); }; im.src = it.url;
+    });
+  }
+  async function show() {
+    if (cur < 0) { cv.hidden = true; $('empty').hidden = false; $('name').textContent = '—'; return; }
+    const it = images[cur], im = await loadImg(it);
+    $('empty').hidden = true; cv.hidden = false;
+    // naturalWidth/Height already reflect EXIF rotation in current browsers (image-orientation: from-image).
+    cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+    $('name').textContent = `${it.name}  (${cls(it.name)}, ${cv.width}×${cv.height})`;
+    draw();
+  }
+  function draw(tmp) {
+    const it = images[cur]; if (!it || !it.img) return;
+    ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(it.img, 0, 0);
+    const a = ann[it.name], box = tmp || (a && a.bbox);
+    const lw = Math.max(2, cv.width / 400);
+    if (box) {
+      const [x0, y0, x1, y1] = box;
+      ctx.lineWidth = lw; ctx.strokeStyle = '#4cc38a'; ctx.fillStyle = 'rgba(76,195,138,.12)';
+      ctx.fillRect(x0, y0, x1 - x0, y1 - y0); ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+    }
+    if (a && a.skip) {
+      ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = '#e5a84b'; ctx.font = `${cv.width / 14}px system-ui`; ctx.textAlign = 'center';
+      ctx.fillText('SKIP', cv.width / 2, cv.height / 2);
+    }
+  }
+  const pos = e => {
+    const r = cv.getBoundingClientRect();
+    return [Math.min(cv.width, Math.max(0, (e.clientX - r.left) * cv.width / r.width)),
+            Math.min(cv.height, Math.max(0, (e.clientY - r.top) * cv.height / r.height))];
+  };
+  cv.addEventListener('pointerdown', e => { if (cur < 0) return; cv.setPointerCapture(e.pointerId); drag = pos(e); });
+  cv.addEventListener('pointermove', e => {
+    if (!drag) return; const p = pos(e);
+    draw([Math.min(drag[0], p[0]), Math.min(drag[1], p[1]), Math.max(drag[0], p[0]), Math.max(drag[1], p[1])]);
+  });
+  cv.addEventListener('pointerup', e => {
+    if (!drag) return; const p = pos(e);
+    const box = [Math.min(drag[0], p[0]), Math.min(drag[1], p[1]), Math.max(drag[0], p[0]), Math.max(drag[1], p[1])].map(Math.round);
+    drag = null;
+    if (box[2] - box[0] < 10 || box[3] - box[1] < 10) { draw(); return; }  // ignore stray clicks
+    ann[images[cur].name] = {bbox: box, w: cv.width, h: cv.height}; save(); draw(); renderList();
+  });
+  const go = d => { if (!images.length) return; cur = Math.min(images.length - 1, Math.max(0, cur + d)); show(); renderList(); };
+  $('next').onclick = () => go(1); $('prev').onclick = () => go(-1);
+  $('clear').onclick = () => { if (cur < 0) return; delete ann[images[cur].name]; save(); draw(); renderList(); };
+  $('skip').onclick = () => { if (cur < 0) return; ann[images[cur].name] = {skip: true, w: cv.width, h: cv.height}; save(); draw(); renderList(); };
+  addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowRight' || e.key === 'd') go(1);
+    else if (e.key === 'ArrowLeft' || e.key === 'a') go(-1);
+    else if (e.key === 'Backspace') $('clear').click();
+    else if (e.key === 's') $('skip').click();
+  });
+  $('files').onchange = e => setImages(e.target.files);
+  $('pick30').onclick = () => {
+    if (!images.length) return alert('Muat foto dulu.');
+    const groups = {}; images.forEach(i => (groups[cls(i.name)] ||= []).push(i));
+    const per = 8, chosen = [];
+    for (const g of Object.values(groups)) {
+      const n = Math.min(per, g.length);
+      for (let k = 0; k < n; k++) chosen.push(g[Math.floor(k * g.length / n)]);
+    }
+    images = chosen.sort(natural); cur = 0; renderList(); show();
+  };
+  const COLS = ['image_id','source_filename','split','image_path','class_name','bottle_x0','bottle_y0','bottle_x1','bottle_y1',
+    'cap_x','cap_y','base_x','base_y','label_left_x','label_left_y','label_right_x','label_right_y'];
+  const dl = (name, blob) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); };
+  $('export').onclick = () => {
+    const esc = v => { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    const lines = [COLS.join(',')];
+    images.forEach(it => {
+      const a = ann[it.name], m = meta[it.name]; if (!m || !a || !a.bbox) return;   // only boxed photos
+      const r = {image_id: m.image_id, source_filename: m.source_filename, split: m.split, image_path: m.image_path, class_name: m.class_name,
+                 bottle_x0: a.bbox[0], bottle_y0: a.bbox[1], bottle_x1: a.bbox[2], bottle_y1: a.bbox[3]};
+      lines.push(COLS.map(c => esc(r[c])).join(','));
+    });
+    if (lines.length === 1) return alert('Belum ada foto yang diberi kotak.');
+    dl('manual_geometry_annotations.csv', new Blob([lines.join('\n') + '\n'], {type: 'text/csv'}));
+  };
+  $('exportjson').onclick = () => dl('bottle_bbox_annotations.json',
+    new Blob([JSON.stringify({format: 'bbox_xyxy_pixels_prepared_image', annotations: ann}, null, 2)], {type: 'application/json'}));
+  $('import').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { const j = JSON.parse(await f.text()); ann = Object.assign(ann, j.annotations || j); save(); renderList(); draw(); }
+    catch { alert('JSON tidak valid.'); }
+  };
+  renderList();
+})();
+</script>
+</body>
+</html>

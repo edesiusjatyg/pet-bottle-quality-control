@@ -1,0 +1,38 @@
+{
+  "selected_family": "native",
+  "selection_not_changed_after_test": true,
+  "models_refit": false,
+  "cv_gain_is_not_proof_of_independent_improvement": true,
+  "new_custom_mlp_trained": false,
+  "observed_differences": [
+    {
+      "family": "native",
+      "branch": "raw",
+      "cv_macro_f1_delta": 0.032222222222222215,
+      "test_accuracy_delta": -0.09677419354838701,
+      "test_macro_f1_delta": -0.08677462887989185
+    },
+    {
+      "family": "rbf",
+      "branch": "raw",
+      "cv_macro_f1_delta": -0.026428571428571412,
+      "test_accuracy_delta": 0.032258064516129115,
+      "test_macro_f1_delta": 0.02769423558897266
+    },
+    {
+      "family": "native",
+      "branch": "pcd",
+      "cv_macro_f1_delta": -0.01976190476190476,
+      "test_accuracy_delta": 0.06451612903225812,
+      "test_macro_f1_delta": 0.07587719298245621
+    },
+    {
+      "family": "rbf",
+      "branch": "pcd",
+      "cv_macro_f1_delta": -0.059761904761904766,
+      "test_accuracy_delta": -0.032258064516129004,
+      "test_macro_f1_delta": -0.031938159879336236
+    }
+  ],
+  "interpretation": "Descriptive differences on this split only. Selection is not changed after test. No causal claim that classifier capacity is the main bottleneck."
+}

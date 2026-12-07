@@ -1,0 +1,15 @@
+{
+  "tests_run": 20,
+  "passed": 19,
+  "skipped": 1,
+  "failures": 0,
+  "errors": 0,
+  "skip_reasons": [
+    "Known regression photo is outside the new train split"
+  ],
+  "primary_validation_predictions_matched": 248,
+  "heads_validation_predictions_matched": 186,
+  "linear_control_predictions_matched": 204,
+  "cuda_executed": false,
+  "notebook_cells_compile": true
+}
