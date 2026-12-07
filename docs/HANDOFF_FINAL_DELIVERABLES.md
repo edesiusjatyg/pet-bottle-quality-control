@@ -1,21 +1,20 @@
 # Status final deliverables, 7 Desember 2026
 
-Branch kerja: `deliverables/final-report`. Perubahan hanya dipush ke branch ini.
-Tidak ada merge ke `main` dan tidak ada deployment publik.
+Branch final: `deliverables/final-report`. Tidak ada merge ke `main`.
 
-Ketentuan diperiksa dari tab **TIMELINE Pengerjaan**, baris 10–17, dan
-**Job desk tiap kelompok**, pada spreadsheet proyek:
-https://docs.google.com/spreadsheets/d/1XkvqfSqw5inH_kSkLVVVOnWBFcaxmOA4ijSBJxT6ves/edit
+Identitas lengkap, NIM, Teknik Informatika, dan email Edesius Jaty Giovanni (Ivan)
+serta Alia Atikah Sana (Alia) sudah diisi di PDF, PPT, dan notebook.
+Dataset lengkap adalah seluruh 156 foto. Subset 54 foto pada riwayat eksperimen
+sudah termasuk di dalamnya, bukan berkas tambahan yang belum diserahkan.
+Bukti proses akuisisi terpisah tidak diminta pemilik.
 
-| Luaran | Yang sudah selesai | Yang masih perlu kelompok |
-|---|---|---|
-| Laporan PDF dari LaTeX | `docs/laporan_final/main.pdf`, 5 halaman. Test DINO, analisis, referensi terkait, benchmark dan screenshot hidup sudah terisi. | Identitas lengkap, prodi/email dan bukti proses akuisisi. Kontribusi Ivan/Alia sudah diisi sesuai arahan. Template asli dari tautan pengganti sudah diperiksa, struktur dan format utama cocok. |
-| PPT final | `docs/PPT_Final_Kelompok15.pptx`, 15 slide. Angka test dan delta dari nilai penuh sudah disinkronkan. Seluruh slide dirender dan diperiksa. | Identitas lengkap dan bukti akuisisi. Kontribusi Ivan/Alia sudah terisi. |
-| Source IPYNB tunggal | `Aquviva_Final_Full_Pipeline.ipynb` memuat seluruh source, download dataset, PCD, fitur, enam model, evaluasi dan inference. | Identitas lengkap tetap placeholder. |
-| Source GitHub | PCD, ML, MobileNet, DINOv2, evaluasi terkunci, inference CLI dan demo ada dalam satu repo. | Kelompok memutuskan merge ke main nanti, bila diperlukan. Branch final langsung dapat dipakai. |
-| Link repo di laporan | URL repo dan URL branch dataset sudah tercantum. | Cek akses dari akun penilai sebelum pengumpulan. |
-| Dataset primer | 156 foto prepared RGB sebelum ROI, split tetap 62/47/47, dokumentasi `data/comvis_dataset_v4/README.md`, checksum diverifikasi. | File kamera penuh 54 foto baru dan bukti proses akuisisi belum disertakan. Lokasi UB, periode empat minggu, kamera iPhone, jarak 40–70 cm, sudut bervariasi dan keterlibatan bersama sudah dikonfirmasi. |
-| Demo/inference | Enam model lolos 282 pemeriksaan HTTP/CLI/hasil validation tersimpan. Aset contoh dari train sudah disertakan. Paket backend Python terpisah lolos upload. | Akun HF/Vercel, Docker build dan deployment publik ditunda. Demo merupakan luaran opsional menurut tab Timeline, lokal sudah tersedia. |
+Daftar lokasi setiap deliverable: [FINAL_DELIVERABLES.md](FINAL_DELIVERABLES.md).
+
+Laporan LaTeX/PDF, PPT 15 slide, IPYNB standalone, dataset, kode pipeline, dan demo
+lokal sudah disiapkan. Template asli sudah diverifikasi dari tautan pemilik.
+Frontend Vercel sudah aktif di https://pet-bottle-quality-control.vercel.app/,
+masih mengarah ke API localhost. Presentasi akan memakai frontend dan backend
+localhost. Tidak diperlukan deployment Hugging Face atau backend publik.
 
 ## Hasil DINOv2 test yang dikunci
 
@@ -56,14 +55,15 @@ tetap default untuk pengguna. Hasil sanity tidak menggantikan metrik laporan.
 Bukti terstruktur: `docs/final_verification/`. Mulai pemeriksaan ulang dengan
 `python tools/verify_final_deliverables.py`.
 
-## Langkah yang masih menunggu pemilik
+## Persiapan presentasi di laptop pemilik
 
-1. Lengkapi identitas lengkap dan prodi/email. Nama panggilan Ivan/Alia serta kontribusi dataset bersama, ML Alia, dan DL Ivan sudah dikonfirmasi.
-2. Rincian akuisisi sudah diisi sesuai keterangan pemilik. Tambahkan bukti proses sebenarnya di UB. Metadata waktu file
-   bukan pengganti waktu pengambilan. Jangan membuat foto bukti atau kontribusi rekaan.
-3. Template dari tautan pengganti sudah tersedia dan diperiksa. Abstrak 194 kata, lima keywords, urutan bagian, A4 dua kolom, margin dan columnsep sudah sesuai.
-4. Konfirmasi tenggat yang berlaku. Sheet masih mencantumkan final 2–3 Desember 2026.
-5. Saat akun tersedia, ikuti `demo/README.md`, uji Docker, deploy HF dan Vercel, lalu
-   tambahkan URL yang sudah berfungsi. Tidak ada akun atau layanan yang dibuat sekarang.
-6. Sebelum mengumpulkan, buka laporan/PPT dan dataset melalui sesi tanpa login,
-   pastikan semua penanda **Konfirmasi kelompok** sudah diselesaikan.
+1. Clone branch final dan ikuti `demo/README.md` untuk instalasi serta pemulihan checkpoint.
+2. Jalankan backend dan frontend, cek `/health`, lalu unggah satu foto.
+3. Unduhan awal backbone membutuhkan internet. Setelah cache tersedia, inferensi lokal
+   dapat dijalankan tanpa backend cloud. Kedua terminal harus tetap menyala saat demo.
+4. Buka PDF, PPT dan notebook sebelum mengumpulkan, lalu sesuaikan nama berkas/arsip
+   dengan instruksi pengumpulan dosen yang berlaku.
+
+Tidak ada data identitas, bukti proses, atau tambahan foto yang masih diminta.
+Pengujian di laptop presentasi tetap perlu dilakukan oleh pemilik karena lingkungan
+hardware dan sistem operasi berbeda dari lingkungan verifikasi.

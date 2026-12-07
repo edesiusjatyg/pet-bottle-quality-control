@@ -1,16 +1,16 @@
 # Laporan LaTeX Kelompok 15
 
 `main.pdf` sudah dikompilasi dan diperiksa tampilannya, 5 halaman. Angka DINOv2 test
-sudah terisi. Identitas lengkap, email, dan bukti akuisisi
-masih ditandai **Konfirmasi kelompok**. Dokumen belum siap dikumpulkan sebelum bagian
-tersebut selesai.
+sudah terisi. Identitas lengkap, NIM, program studi dan email kedua anggota sudah diisi.
+Seluruh 156 foto merupakan dataset lengkap. Bukti proses terpisah tidak diminta kelompok.
+Demo presentasi menggunakan frontend dan backend localhost.
 
 Template asli berhasil dibaca dari tautan pengganti yang diberikan pemilik:
 https://drive.google.com/file/d/1b2jIp4cuQdtsHtUPedVt_B-KfT5-Mt_f/view
 
 Document class, A4 dua kolom, margin 1.7 cm, jarak kolom 0.65 cm dan urutan
 bagian cocok. Abstrak 194 kata dan keywords lima, sesuai rentang template.
-Nama panggilan Ivan/Alia dan kontribusi telah diisi, identitas lengkap tetap placeholder.
+Identitas Edesius Jaty Giovanni dan Alia Atikah Sana serta kontribusi sudah diisi.
 Kelompok dua anggota mengikuti konfirmasi eksplisit pemilik, tanpa anggota rekaan.
 
 ## Memperbarui dan kompilasi

@@ -8,12 +8,12 @@
   "demo_models": 6,
   "test_exploratory": true,
   "all_checks_passed": true,
-  "not_ready_for_submission_until": [
-    "Complete identities, NIM, program and emails filled by the group",
-    "Genuine acquisition-process photo/video evidence added if required"
-  ],
+  "not_ready_for_submission_until": [],
+  "identity_complete": true,
+  "dataset_complete": true,
+  "presentation_mode": "localhost frontend and backend",
   "deferred_by_user": [
-    "Hugging Face and Vercel public deployment"
+    "Public backend deployment, local demo chosen by owner"
   ],
   "docker_runtime_tested": false
 }

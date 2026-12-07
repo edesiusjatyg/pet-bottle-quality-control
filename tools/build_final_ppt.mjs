@@ -26,9 +26,9 @@ for(const i of [8,9]){
  const t=table(i);const metrics=rows.filter(r=>r.split===(i===8?'val':'test'));
  for(const [r,m] of metrics.entries())for(const [c,k] of ['accuracy','precision','recall','macro_f1'].entries())t.cells.set(r+1,c+2,fmt(m[k]));
 }
-text(1,record(1).elements.filter(e=>e.kind==='textbox').at(-1).text,'Kelompok 15, Pengolahan Citra Digital dan Visi Komputer\nIvan dan Alia, identitas lengkap diisi kemudian\nKelompok dua anggota, identitas lengkap diisi kemudian',18,'#ffffff');
+text(1,record(1).elements.filter(e=>e.kind==='textbox').at(-1).text,'Kelompok 15, Teknik Informatika, FILKOM Universitas Brawijaya\nEdesius Jaty Giovanni (Ivan), 245150200111021\nedesiusjatyg@student.ub.ac.id\nAlia Atikah Sana (Alia), 245150207111053\naliaatikah12@student.ub.ac.id',14,'#ffffff').position={left:86.4,top:495,width:1104,height:180};
 text(1,record(1).elements.find(e=>e.kind==='textbox').text,'Inspeksi Visual Botol PET\nAquviva 700 ml',44,'#ffffff');
-body(3,'Split acak per foto, berstratifikasi, 40:30:30, seed 2026.\nTanpa ID botol, independensi antarsplit belum terjamin.\niPhone, jarak sekitar 40–70 cm, frontal/miring sekitar 45°.\nAkuisisi di UB sekitar empat minggu, bukti proses menyusul.',15);
+body(3,'Split acak per foto, berstratifikasi, 40:30:30, seed 2026.\nTanpa ID botol, independensi antarsplit belum terjamin.\niPhone, jarak sekitar 40–70 cm, frontal/miring sekitar 45°.\nAkuisisi di UB sekitar empat minggu. Total lengkap: 156 foto.',15);
 text(9,record(9).elements.filter(e=>e.kind==='textbox')[1].text,'Konfigurasi dikunci sebelum evaluasi, hasil bersifat eksploratif',16,'#5a5a5a');
 body(9,'DINOv2 PCD: 41/47 benar, macro-F1 0,873. Raw: 38/47 benar, F1 0,817.\nKonfigurasi dan checkpoint tetap, tanpa refit atau seleksi ulang dari test.\nFoto test telah dipakai dalam pengembangan, sehingga hasil bukan evaluasi independen.',18);
 table(10).cells.set(2,4,delta('DINOv2','test'));
@@ -36,10 +36,10 @@ table(10).cells.set(1,3,delta('MobileNetV3','val'));
 table(10).cells.set(2,3,delta('DINOv2','val'));
 body(10,'ROI meningkatkan F1 pada kedua backbone dalam validation dan test v4.\nDugaan: framing botol yang lebih konsisten membantu pengenalan bentuk dan label. Faktor pose, framing, dan latar belum diisolasi.\nPada 54 foto sebelumnya, arah efek ROI berbeda. Konfirmasi perlu botol fisik baru.',18);
 body(12,'Validation DINOv2 PCD: 2 error.\nTest PCD: 6 error, termasuk 4 normal dan 2 label miring.\nKotak normal01 jatuh di dasar botol. ROI utuh juga dapat salah.',16);
-body(13,'Enam model berjalan lokal.\nMedian '+fmt(benchmark.median_seconds)+' detik/foto di CPU setelah warm-up, tanpa transfer jaringan.\nHTTP, CLI, dan hasil tersimpan cocok pada 282 prediksi validation.\nDeployment HF/Vercel menunggu akun.',16);
+body(13,'Enam model berjalan lokal.\nMedian '+fmt(benchmark.median_seconds)+' detik/foto di CPU setelah warm-up, tanpa transfer jaringan.\nHTTP, CLI, dan hasil tersimpan cocok pada 282 prediksi validation.\nPresentasi memakai frontend dan backend localhost.',16);
 const contribution=table(14);
 contribution.deleteRows({index:3,count:1});
-for(let r=1;r<3;r++){contribution.cells.set(r,0,['Ivan','Alia'][r-1]);contribution.cells.set(r,1,['Dataset bersama Alia. Deep learning, MobileNetV3 dan DINOv2.','Dataset bersama Ivan. Machine learning, SVM dan XGBoost.','Identitas dan kontribusi menunggu konfirmasi kelompok'][r-1]);}
+for(let r=1;r<3;r++){contribution.cells.set(r,0,['Ivan','Alia'][r-1]);contribution.cells.set(r,1,['Dataset bersama Alia. Deep learning, MobileNetV3 dan DINOv2.','Dataset bersama Ivan. Machine learning, SVM dan XGBoost.'][r-1]);}
 body(15,'DINOv2 PCD: F1 validation 0,959 dan test eksploratif 0,873.\nROI meningkatkan F1 DINOv2 dari 0,817 ke 0,873 pada test. MobileNetV3 naik dari 0,751 ke 0,805.\nCLAHE menaikkan IoU kotak, tetapi tidak konsisten memperbaiki klasifikasi.\nKeterbatasan: 156 foto, tanpa ID botol dan test yang telah diamati. Evaluasi akhir memerlukan botol fisik baru.',19);
 const pictures={3:['samples.png'],4:['pipeline.png'],5:['pcd_steps.png'],8:['val_f1.png'],12:['cm_mobilenet_pcd_val.png','cm_dino_pcd_val.png'],13:['demo_screenshot.png']};
 for(const [number,names] of Object.entries(pictures)){
@@ -51,7 +51,7 @@ for(const [number,names] of Object.entries(pictures)){
 }
 for(const s of snapshot.records){
  if(s.index>0){const heads=s.elements.filter(e=>e.kind==='textbox');const title=p.resolve(heads[0].id);title.name='Title';title.position={...heads[0].position,height:60};if(heads[1]&&heads[1].position.top<160)p.resolve(heads[1].id).name='Subtitle';}
- p.resolve(s.id).speakerNotes.text=[{runs:[{run:'Notes',style:{bold:true}}]},{runs:[{run:s.index===0?'Presentasikan perbandingan PCD+ML, Raw+DL, dan PCD+DL. Identitas lengkap dan bukti akuisisi perlu dilengkapi sebelum pengumpulan. Kelompok beranggotakan dua orang, Ivan dan Alia.':'Bedakan validation dari test eksploratif. Jangan menyimpulkan generalisasi pada botol baru dari split per foto ini.'}]},{runs:[]},{runs:[]},{runs:[{run:'Sources',style:{bold:true}}]},{runs:[{run:'docs/final_verification/final_metrics.csv, progress3_403030/results_v4_dino_v2s/final_test/receipt.json, docs/laporan_final/main.tex'}]},{runs:[{run:'https://github.com/edesiusjatyg/pet-bottle-quality-control/tree/deliverables/final-report'}]}];
+ p.resolve(s.id).speakerNotes.text=[{runs:[{run:'Notes',style:{bold:true}}]},{runs:[{run:s.index===0?'Presentasikan perbandingan PCD+ML, Raw+DL, dan PCD+DL. Kelompok beranggotakan Edesius Jaty Giovanni (Ivan) dan Alia Atikah Sana (Alia), Teknik Informatika. Seluruh dataset lengkap berjumlah 156 foto.':'Bedakan validation dari test eksploratif. Jangan menyimpulkan generalisasi pada botol baru dari split per foto ini.'}]},{runs:[]},{runs:[]},{runs:[{run:'Sources',style:{bold:true}}]},{runs:[{run:'docs/final_verification/final_metrics.csv, progress3_403030/results_v4_dino_v2s/final_test/receipt.json, docs/laporan_final/main.tex'}]},{runs:[{run:'https://github.com/edesiusjatyg/pet-bottle-quality-control/tree/deliverables/final-report'}]}];
 }
 const dest=path.join(ROOT,'build/presentation');await fs.mkdir(dest,{recursive:true});
 await (await PresentationFile.exportPptx(p)).save(path.join(dest,'candidate.pptx'));

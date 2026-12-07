@@ -12,5 +12,4 @@
 - `presentation_check.json`: struktur, tabel native dan geometri PPT.
 - `deliverables_check.json`: pemeriksaan dataset dan konsistensi luaran, beserta blocker manusia.
 
-Pemeriksaan tidak memverifikasi kebenaran identitas atau kontribusi anggota, bukti
-lapangan yang belum tersedia, Template dosen sudah dapat diakses dan diperiksa. Metrik test bersifat eksploratif. Dataset dan model tidak diubah.
+Identitas dan kontribusi mengikuti konfirmasi pemilik. Dataset lengkap berjumlah 156 foto. Bukti proses terpisah tidak diminta. Template dosen sudah dapat diakses dan diperiksa. Metrik test bersifat eksploratif. Dataset dan model tidak diubah.

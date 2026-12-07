@@ -1,6 +1,6 @@
 {
-  "finalSha256": "a96278b2c0c769593b6d92d122e2461008fa5c7c0c8a9d79fb8ac1ef1ace0ea2",
-  "byteCount": 1289637,
+  "finalSha256": "43db8ffed5011ab3c92cd4289fa635239bc1200933c8a98f671fa1a2e19f6cec",
+  "byteCount": 1289743,
   "packageIntegrity": {
     "chart_count": 0,
     "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
@@ -19,13 +19,13 @@
     "findings": [],
     "font_policy": {
       "chart_workbook_text_uses": {},
-      "checked_text_script_count": 224,
+      "checked_text_script_count": 226,
       "native_font_rendering_verified": false,
       "observed_font_families": [
         "Calibri"
       ],
       "observed_font_use_counts": {
-        "Calibri": 224
+        "Calibri": 226
       },
       "passed": true,
       "performed": true,
@@ -75,13 +75,13 @@
     "findingCount": 0,
     "fontPolicy": {
       "chart_workbook_text_uses": {},
-      "checked_text_script_count": 224,
+      "checked_text_script_count": 226,
       "native_font_rendering_verified": false,
       "observed_font_families": [
         "Calibri"
       ],
       "observed_font_use_counts": {
-        "Calibri": 224
+        "Calibri": 226
       },
       "passed": true,
       "performed": true,
@@ -100,7 +100,7 @@
     "performed": true,
     "passed": true,
     "slideCount": 15,
-    "sha256": "a96278b2c0c769593b6d92d122e2461008fa5c7c0c8a9d79fb8ac1ef1ace0ea2",
+    "sha256": "43db8ffed5011ab3c92cd4289fa635239bc1200933c8a98f671fa1a2e19f6cec",
     "nodeExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node"
   },
   "nativeTableArithmetic": {

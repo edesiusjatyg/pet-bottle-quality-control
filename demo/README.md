@@ -68,14 +68,15 @@ docker build -t aquviva-final build/hf_space
 docker run --rm -p 7860:7860 aquviva-final
 ```
 
-Deploy publik ditunda atas permintaan pemilik. Saat akun siap:
+## Pilihan presentasi: localhost
 
-1. Buat Hugging Face Space dengan SDK Docker, lalu upload isi `build/hf_space`.
-2. Tunggu build dan cek `<URL-Space>/health` serta upload satu foto.
-3. Ganti `window.API_URL` di `demo/frontend/config.js` ke URL Space. Impor repo di Vercel,
-   Root Directory `demo/frontend`, tanpa build command.
-4. Set `ALLOWED_ORIGINS` di backend ke URL frontend. Perbarui tautan publik pada laporan/PPT
-   setelah layanan benar-benar lolos uji. Jangan mengisi URL perkiraan sebagai layanan aktif.
+Pemilik memilih frontend dan backend lokal untuk presentasi. Tidak perlu membuat
+Space, API token, environment variable Vercel atau deployment backend publik.
+Frontend Vercel sudah aktif, tetapi API pada `config.js` tetap localhost.
+
+Docker/Gradio Spaces pada Hugging Face saat ini memerlukan paket berbayar untuk
+membuat Space compute. Panduan bundle di atas bersifat opsional dan bukan syarat
+menjalankan demo lokal. Jangan membeli paket hanya untuk mengikuti panduan lokal.
 
 ## Catatan Mac
 

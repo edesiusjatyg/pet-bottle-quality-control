@@ -11,7 +11,7 @@ empat kelas (normal, penyok, label miring, label hilang) dan letak botol ditanda
 | Demo web (FastAPI + frontend statis) | `demo/` (lihat `demo/README.md`) |
 | Laporan LaTeX dan PDF | [PDF](docs/laporan_final/main.pdf), [source](docs/laporan_final/) |
 | PPT final | [PPT 15 slide](docs/PPT_Final_Kelompok15.pptx) |
-| Catatan yang belum selesai | `docs/HANDOFF_FINAL_DELIVERABLES.md` |
+| Status final deliverables | `docs/HANDOFF_FINAL_DELIVERABLES.md` |
 
 ## Satu notebook untuk source code
 
@@ -29,7 +29,7 @@ macro-F1 0.8173 pada raw dan 0.8726 pada PCD (41/47 benar). Konfigurasi dikunci
 sebelum evaluasi, tanpa refit atau tuning test. Foto test telah digunakan dalam
 pengembangan, jadi hasil bukan estimasi independen. Model dan dataset tetap v4.
 
-Laporan 6 halaman dan PPT 15 slide sudah dikompilasi/dirender. Identitas lengkap serta bukti akuisisi masih menunggu kelompok. Template dosen sudah diverifikasi. Deployment HF/Vercel ditunda atas permintaan pemilik.
+Laporan PDF dan PPT 15 slide sudah dikompilasi/dirender. Identitas lengkap kedua anggota sudah diisi. Seluruh dataset lengkap berjumlah 156 foto. Template dosen sudah diverifikasi. Presentasi menggunakan frontend dan backend localhost. Frontend Vercel sudah aktif, backend publik tidak digunakan.
 
 Dokumentasi dataset: [dataset v4](data/comvis_dataset_v4/README.md).
 Pemeriksaan: `python tools/verify_final_deliverables.py`.

@@ -6,7 +6,12 @@ cells=[]
 def md(s):cells.append({'cell_type':'markdown','metadata':{},'source':textwrap.dedent(s).strip().splitlines(keepends=True)})
 def code(s):cells.append({'cell_type':'code','metadata':{},'source':textwrap.dedent(s).strip().splitlines(keepends=True),'execution_count':None,'outputs':[]})
 md('''# Aquviva, full pipeline dalam satu notebook
-**Kelompok 15, Ivan dan Alia. Kelompok terdiri atas dua anggota. Identitas lengkap: diisi kelompok.**
+**Kelompok 15, Teknik Informatika, Fakultas Ilmu Komputer, Universitas Brawijaya.**
+
+| Anggota | NIM | Email |
+|---|---|---|
+| Edesius Jaty Giovanni (Ivan) | 245150200111021 | edesiusjatyg@student.ub.ac.id |
+| Alia Atikah Sana (Alia) | 245150207111053 | aliaatikah12@student.ub.ac.id |
 
 Notebook ini memuat seluruh source PCD, fitur manual, SVM, XGBoost, MobileNetV3,
 DINOv2, evaluasi dan inferensi. Tidak mengunduh file Python atau clone repository.
@@ -22,7 +27,7 @@ weights tetap diperlukan. Koneksi awal diperlukan untuk mengunduhnya.
 4. Simpan/download notebook dan folder output setelah selesai.
 
 Kontribusi: seluruh dataset dikerjakan bersama Ivan dan Alia, ML oleh Alia,
-deep learning oleh Ivan. Akuisisi di UB sekitar empat minggu, memakai iPhone pada jarak sekitar 40–70 cm, sudut frontal dan miring sekitar 45°. Label miring dibuat dengan melepas dan memasang ulang label secara miring. Label hilang dipotret saat label dilepas. Penyok dibuat setelah label dipasang kembali. Angka jarak/sudut adalah perkiraan, bukan anotasi per foto. Bukti proses dan identitas lengkap menyusul.
+deep learning oleh Ivan. Akuisisi di UB sekitar empat minggu, memakai iPhone pada jarak sekitar 40–70 cm, sudut frontal dan miring sekitar 45°. Label miring dibuat dengan melepas dan memasang ulang label secara miring. Label hilang dipotret saat label dilepas. Penyok dibuat setelah label dipasang kembali. Angka jarak/sudut adalah perkiraan, bukan anotasi per foto. Seluruh dataset lengkap berjumlah 156 foto. Tidak ada foto tambahan yang masih menunggu pengumpulan.
 
 **Batasan evaluasi:** 156 foto, 62 train, 47 validation, 47 test. Split per foto,
 bukan per botol. Test adalah resplit foto lama yang sudah dipakai dalam penelitian.
@@ -278,7 +283,7 @@ with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as bundle:
 print('Output tersimpan:',archive)
 print('Profil:', 'SANITY, bukan hasil final' if FAST_SANITY else 'FULL')
 ''')
-notebook={'cells':cells,'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},'language_info':{'name':'python','version':'3.12'},'aquviva':{'standalone_source':True,'source_fetch_required':False,'dataset_commit':'e95e81804046bea5428341585f0626fef502437a','default_profile':'full','members':['Ivan','Alia'],'identity_complete':False}},'nbformat':4,'nbformat_minor':5}
+notebook={'cells':cells,'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},'language_info':{'name':'python','version':'3.12'},'aquviva':{'standalone_source':True,'source_fetch_required':False,'dataset_commit':'e95e81804046bea5428341585f0626fef502437a','default_profile':'full','members':['Edesius Jaty Giovanni','Alia Atikah Sana'],'identity_complete':True,'program':'Teknik Informatika','student_ids':['245150200111021','245150207111053'],'emails':['edesiusjatyg@student.ub.ac.id','aliaatikah12@student.ub.ac.id']}},'nbformat':4,'nbformat_minor':5}
 for i,cell in enumerate(cells):cell['id']=f'aquviva-{i:03d}'
 path=ROOT/'Aquviva_Final_Full_Pipeline.ipynb';path.write_text(json.dumps(notebook,ensure_ascii=False,indent=1)+'\n')
 print(path,'cells',len(cells),'bytes',path.stat().st_size)

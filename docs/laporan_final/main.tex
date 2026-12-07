@@ -27,16 +27,14 @@
 \usepackage{cite}
 
 \definecolor{notegray}{RGB}{90,90,90}
-% Bagian yang belum diketahui penulis draf ini ditandai dengan \isian dan harus diisi kelompok.
-\newcommand{\isian}[1]{\textcolor{notegray}{\textit{[Konfirmasi kelompok: #1]}}}
 \newcommand{\projecttitle}{Inspeksi Visual Botol PET Aquviva 700\,ml dengan Pengolahan Citra Digital, Machine Learning, dan Deep Learning (MobileNetV3 dan DINOv2)}
 
 \title{\bfseries \projecttitle}
 \author{
-Ivan$^{1}$, Alia$^{1}$\\[-1mm]
-\small $^{1}$\isian{Program Studi}, Fakultas Ilmu Komputer, Universitas Brawijaya\\
-\small Email: \isian{email Ivan dan Alia}\\
-\small \isian{identitas lengkap dan NIM anggota}
+Edesius Jaty Giovanni$^{1}$, Alia Atikah Sana$^{1}$\\[-1mm]
+\small $^{1}$Teknik Informatika, Fakultas Ilmu Komputer, Universitas Brawijaya\\
+\small NIM: 245150200111021 (Ivan), 245150207111053 (Alia)\\
+\small Email: edesiusjatyg@student.ub.ac.id, aliaatikah12@student.ub.ac.id
 }
 \date{}
 
@@ -229,7 +227,7 @@ Pada test, DINOv2 PCD salah pada 6 dari 47 foto. Dua foto label miring terbaca p
 Seluruh pelatihan dan inferensi berjalan di CPU. Backbone dibekukan sehingga pelatihan DINOv2 hanya melatih classifier kecil di atas fitur yang di-\textit{cache}. Pengukuran lokal CPU dengan empat thread PyTorch pada 12 foto validation, tiga per kelas, setelah dua foto pemanasan menghasilkan median 0,321 detik dan persentil ke-95 0,425 detik per foto untuk enam model sekaligus. Pengukuran mencakup ROI, fitur, dan prediksi, serta mengecualikan upload, decoding, encoding preview, unduhan weights, dan cold start. RSS puncak proses sekitar 662,8 MiB. Checkpoint ML/MobileNet terpilih berukuran 12,60 MB, backbone DINOv2 88,25 MB, dan head DINO portabel sekitar 0,14 MB. Angka ini berasal dari lingkungan pengujian lokal dan tidak merepresentasikan latensi server publik.
 
 \section{Demo / Prototipe Sistem}
-Demo berupa aplikasi web. Pengguna mengunggah foto atau memilih foto contoh, lalu halaman menampilkan kotak botol dan kelas dari enam model: SVM, XGBoost, MobileNetV3 (raw dan PCD), dan DINOv2 (raw dan PCD), disertai keluaran softmax untuk MobileNetV3, probabilitas regresi logistik untuk DINOv2, dan hasil suara terbanyak. Nilai tersebut belum dikalibrasi. Suara terbanyak belum dievaluasi sebagai model ensemble. Backend memakai FastAPI dengan satu endpoint \texttt{POST /predict}. Foto tidak disimpan. Hasil HTTP diverifikasi sama dengan inferensi CLI dan prediksi validasi tersimpan pada 47 foto untuk enam model (282 prediksi). Untuk menjalankan lokal, ikuti \texttt{demo/README.md} pada repositori. Demo lokal sudah diuji. Deployment publik ditunda sampai akun Hugging Face dan Vercel tersedia, sehingga tidak ada tautan layanan publik yang diklaim aktif.
+Demo berupa aplikasi web. Pengguna mengunggah foto atau memilih foto contoh, lalu halaman menampilkan kotak botol dan kelas dari enam model: SVM, XGBoost, MobileNetV3 (raw dan PCD), dan DINOv2 (raw dan PCD), disertai keluaran softmax untuk MobileNetV3, probabilitas regresi logistik untuk DINOv2, dan hasil suara terbanyak. Nilai tersebut belum dikalibrasi. Suara terbanyak belum dievaluasi sebagai model ensemble. Backend memakai FastAPI dengan satu endpoint \texttt{POST /predict}. Foto tidak disimpan. Hasil HTTP diverifikasi sama dengan inferensi CLI dan prediksi validasi tersimpan pada 47 foto untuk enam model (282 prediksi). Untuk menjalankan lokal, ikuti \texttt{demo/README.md} pada repositori. Demo lokal sudah diuji. Untuk presentasi, frontend dan backend dijalankan di localhost. Frontend juga tersedia di \url{https://pet-bottle-quality-control.vercel.app/}, tetapi belum terhubung ke backend publik.
 
 \begin{figure}[H]
 \centering
@@ -253,7 +251,7 @@ Alia & Pengerjaan seluruh dataset bersama Ivan. Machine learning, SVM dan XGBoos
 \bottomrule
 \end{tabular}}
 \end{table}
-Kelompok beranggotakan dua orang. Rincian kontribusi pengolahan citra di luar pengerjaan dataset belum disebutkan secara terpisah.
+Kelompok beranggotakan dua orang dengan pengerjaan dataset bersama.
 
 \section{Kesimpulan}
 Pada dataset 156 foto botol Aquviva, ROI hasil pengolahan citra berbasis tutup meningkatkan macro-F1 model deep learning dibanding foto utuh: pada validasi dari 0,788 ke 0,918 (MobileNetV3) dan 0,841 ke 0,959 (DINOv2), dan pada uji dari 0,751 ke 0,805 (MobileNetV3) serta 0,817 ke 0,873 (DINOv2). Model deep learning dengan backbone beku mengungguli SVM dan XGBoost dengan 64 fitur manual. DINOv2 dipilih sebagai model utama berdasarkan validasi silang dan validasi, dengan MobileNetV3 sebagai pembanding. CLAHE sebelum deteksi tepi menaikkan IoU kotak, tetapi tidak konsisten memperbaiki klasifikasi.
@@ -261,10 +259,10 @@ Pada dataset 156 foto botol Aquviva, ROI hasil pengolahan citra berbasis tutup m
 Keterbatasannya: data hanya 156 foto, identitas botol tidak dicatat sehingga independensi antarsplit tidak terjamin, split uji sudah beberapa kali dianalisis pada tahap pengembangan, serta perbandingan model memakai grid dan protokol CV yang berbeda. Arah pengembangan yang realistis adalah mengambil foto botol fisik baru sebagai uji akhir dengan kondisi pencahayaan, pose, dan cacat yang terdokumentasi, kemudian mengunci model sebelum evaluasi pada botol baru tersebut.
 
 \section*{Pernyataan Dataset Primer}
-Kami menyatakan bahwa dataset utama pada project ini merupakan \textbf{data primer yang dikumpulkan sendiri oleh kelompok di dalam lingkungan Universitas Brawijaya}. Akuisisi dilakukan bersama oleh Ivan dan Alia di lingkungan UB selama sekitar satu bulan. Identitas lengkap dan bukti proses dilengkapi oleh kelompok.
+Kami menyatakan bahwa dataset utama pada project ini merupakan \textbf{data primer yang dikumpulkan sendiri oleh kelompok di dalam lingkungan Universitas Brawijaya}. Akuisisi dilakukan bersama oleh Ivan dan Alia di lingkungan UB selama sekitar satu bulan. Seluruh 156 foto merupakan dataset lengkap kelompok.
 
 \section*{Ketersediaan Kode dan Data}
-Kode: \url{https://github.com/edesiusjatyg/pet-bottle-quality-control}. Dataset v4 (156 foto, ukuran 1024 piksel) tersedia di folder \texttt{data/comvis\_dataset\_v4} pada repositori tersebut. Folder berisi foto sebelum ROI dengan sisi panjang 1024 piksel, bukan seluruh berkas kamera resolusi penuh. Manifest menyediakan dimensi sumber dan checksum. Bukti proses akuisisi dan konfirmasi detail lapangan masih menunggu kelompok.
+Kode: \url{https://github.com/edesiusjatyg/pet-bottle-quality-control}. Dataset v4 (156 foto, ukuran 1024 piksel) tersedia di folder \texttt{data/comvis\_dataset\_v4} pada repositori tersebut. Folder berisi foto sebelum ROI dengan sisi panjang 1024 piksel, bukan seluruh berkas kamera resolusi penuh. Manifest menyediakan dimensi sumber dan checksum. Seluruh 156 foto dataset disertakan. Tidak ada foto tambahan yang masih menunggu pengumpulan.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

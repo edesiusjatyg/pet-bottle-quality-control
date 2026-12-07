@@ -25,6 +25,15 @@ def verify():
     for path,value in sources.items():assert sha(ROOT/path)==value,path
     measurements=json.loads((ROOT/'docs/final_verification/final_metrics.json').read_text())
     tex=(ROOT/'docs/laporan_final/main.tex').read_text()
+    notebook=json.loads((ROOT/'Aquviva_Final_Full_Pipeline.ipynb').read_text())
+    notebook_text='\n'.join(''.join(c['source']) for c in notebook['cells'] if c['cell_type']=='markdown')
+    identities=['Edesius Jaty Giovanni','Alia Atikah Sana','245150200111021',
+                '245150207111053','edesiusjatyg@student.ub.ac.id',
+                'aliaatikah12@student.ub.ac.id','Teknik Informatika']
+    for value in identities:
+        assert value in tex and value in notebook_text,value
+    assert notebook['metadata']['aquviva']['identity_complete']
+    assert 'Konfirmasi kelompok' not in tex
     tex_table=re.sub(r'\\textbf\{([^{}]*)\}',r'\1',tex)
     for row in measurements:
         expected=[f"{row[k]:.3f}".replace('.',',') for k in ['accuracy','precision','recall','macro_f1']]
@@ -35,6 +44,9 @@ def verify():
     with zipfile.ZipFile(ROOT/'docs/PPT_Final_Kelompok15.pptx') as deck:
         slides=[n for n in deck.namelist() if re.fullmatch(r'ppt/slides/slide\d+.xml',n)]
         assert len(slides)==15
+        cover=ET.fromstring(deck.read('ppt/slides/slide1.xml'))
+        cover_text=' '.join(t.text or '' for t in cover.findall('.//a:t',NS))
+        for value in identities:assert value in cover_text,value
         for number,split in [(8,'val'),(9,'test')]:
             xml=ET.fromstring(deck.read(f'ppt/slides/slide{number}.xml'))
             table=xml.find('.//a:tbl',NS);assert table is not None
@@ -58,9 +70,10 @@ def verify():
     report={'dataset_originals_verified':156,'prepared_files_verified':312,'selected_metric_rows':12,
             'report_table_rows_matched':12,'ppt_table_rows_matched':12,'slides':15,
             'demo_models':6,'test_exploratory':True,'all_checks_passed':True,
-            'not_ready_for_submission_until':['Complete identities, NIM, program and emails filled by the group',
-               'Genuine acquisition-process photo/video evidence added if required'],
-            'deferred_by_user':['Hugging Face and Vercel public deployment'],
+            'not_ready_for_submission_until':[],
+            'identity_complete':True,'dataset_complete':True,
+            'presentation_mode':'localhost frontend and backend',
+            'deferred_by_user':['Public backend deployment, local demo chosen by owner'],
             'docker_runtime_tested':False}
     (ROOT/'docs/final_verification/deliverables_check.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))

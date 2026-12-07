@@ -19,9 +19,11 @@
   "abstract_150_to_250_words": true,
   "keywords": 5,
   "group_members": [
-    "Ivan",
-    "Alia"
+    "Edesius Jaty Giovanni",
+    "Alia Atikah Sana"
   ],
   "group_size_exception": "Owner explicitly confirmed two members; no fictional third member added",
-  "font_engine_extension": "pdfLaTeX keeps times, XeLaTeX/Tectonic uses bundled Times-compatible Nimbus Roman"
+  "font_engine_extension": "pdfLaTeX keeps times, XeLaTeX/Tectonic uses bundled Times-compatible Nimbus Roman",
+  "program": "Teknik Informatika",
+  "identity_complete": true
 }
