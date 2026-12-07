@@ -1,0 +1,63 @@
+{
+  "macro_f1": 0.6842105263157895,
+  "accuracy": 0.6808510638297872,
+  "n": 47,
+  "per_class": {
+    "label_hilang": {
+      "precision": 0.6428571428571429,
+      "recall": 0.8181818181818182,
+      "f1": 0.72,
+      "support": 11
+    },
+    "label_miring": {
+      "precision": 0.6923076923076923,
+      "recall": 0.75,
+      "f1": 0.72,
+      "support": 12
+    },
+    "normal": {
+      "precision": 0.5833333333333334,
+      "recall": 0.5384615384615384,
+      "f1": 0.56,
+      "support": 13
+    },
+    "penyok": {
+      "precision": 0.875,
+      "recall": 0.6363636363636364,
+      "f1": 0.7368421052631579,
+      "support": 11
+    }
+  },
+  "confusion_matrix": [
+    [
+      9,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      9,
+      3,
+      0
+    ],
+    [
+      3,
+      2,
+      7,
+      1
+    ],
+    [
+      2,
+      1,
+      1,
+      7
+    ]
+  ],
+  "class_order": [
+    "label_hilang",
+    "label_miring",
+    "normal",
+    "penyok"
+  ]
+}

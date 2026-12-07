@@ -1,0 +1,32 @@
+{
+  "models": [
+    {
+      "model": "bottle_224",
+      "validation_predictions_matched": 47
+    },
+    {
+      "model": "bottle_320",
+      "validation_predictions_matched": 47
+    },
+    {
+      "model": "guarded_bottle_224",
+      "validation_predictions_matched": 47
+    },
+    {
+      "model": "guarded_bottle_320",
+      "validation_predictions_matched": 47
+    },
+    {
+      "model": "label_context_224",
+      "validation_predictions_matched": 47
+    },
+    {
+      "model": "label_context_320",
+      "validation_predictions_matched": 47
+    }
+  ],
+  "validation_predictions_matched": 282,
+  "fold_parents_disjoint": true,
+  "test_used": false,
+  "test_pixels_read": false
+}

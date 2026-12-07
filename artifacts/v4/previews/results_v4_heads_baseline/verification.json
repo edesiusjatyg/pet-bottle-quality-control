@@ -1,0 +1,41 @@
+{
+  "models": [
+    {
+      "model": "head_linear_raw",
+      "validation_predictions_matched": 47,
+      "image_embedding_equivalence": true
+    },
+    {
+      "model": "head_native_raw",
+      "validation_predictions_matched": 47,
+      "image_embedding_equivalence": true
+    },
+    {
+      "model": "head_rbf_raw",
+      "validation_predictions_matched": 47,
+      "image_embedding_equivalence": false
+    },
+    {
+      "model": "head_linear_pcd",
+      "validation_predictions_matched": 47,
+      "image_embedding_equivalence": true
+    },
+    {
+      "model": "head_native_pcd",
+      "validation_predictions_matched": 47,
+      "image_embedding_equivalence": true
+    },
+    {
+      "model": "head_rbf_pcd",
+      "validation_predictions_matched": 47,
+      "image_embedding_equivalence": false
+    }
+  ],
+  "validation_predictions_matched": 282,
+  "fold_parents_disjoint": true,
+  "same_parent_augmentation_for_raw_pcd": true,
+  "all_oof_originals_once_per_seed": true,
+  "pretrained_projection_unchanged": true,
+  "new_mlp_trained": false,
+  "test_used": false
+}
