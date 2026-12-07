@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "software",
+ "category": "inspeksi visual botol PET",
+ "primary": "Coba dengan foto",
+ "rounds": 3,
+ "start": "2026-12-07T05:21:35.454Z",
+ "by": "gate.mjs --start"
+}
