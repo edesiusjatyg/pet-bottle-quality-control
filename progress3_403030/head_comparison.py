@@ -16,7 +16,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 from common import CLASSES,read_split,identity,load_json,save_json,digest,metrics,report_predictions,load_rgb
 from deep_learning import BottleModel,seed_all,choose_device,image_views,normalize,embeddings
-from vision import prepare,letterbox
+from vision import prepare,letterbox,preprocessing_config
 
 HERE=Path(__file__).resolve().parent
 FAMILIES=['linear','native','rbf']
@@ -118,16 +118,16 @@ def view_indices(parents,aug_indices,fit,held):
     if set(parents[ti])&set(parents[vi]):raise ValueError('Augmented parent overlaps fit and heldout')
     return ti,vi
 
-def cache_features(root,frame,branch,split,out,backbone,device,size,copies,seed,batch):
+def cache_features(root,frame,branch,split,out,backbone,device,size,copies,seed,batch,preprocessing=None):
     path=out/'cache'/f'{branch}_{split}.npz';path.parent.mkdir(exist_ok=True)
     key={'dataset':identity(root),'image_ids':frame.image_id.tolist(),'branch':branch,'size':size,
-        'copies':copies,'augmentation_seed':seed,'source_sha256':source_hashes(),
+        'copies':copies,'augmentation_seed':seed,'preprocessing':preprocessing_config(preprocessing),'source_sha256':source_hashes(),
         'backbone_sha256':digest(out/'models/backbone_imagenet_v2.pt')}
     if path.exists():
         with np.load(path,allow_pickle=False) as d:
             if json.loads(str(d['key'].item()))!=key:raise ValueError('Cache provenance changed; choose a new output')
             return d['z'].copy(),d['y'].copy(),d['parents'].copy(),d['augmentation_index'].copy()
-    x,y,parents,lineage=image_views(root,frame,branch,size,copies,seed)
+    x,y,parents,lineage=image_views(root,frame,branch,size,copies,seed,preprocessing)
     z=embeddings(backbone,x,device,batch).numpy();del x
     lineage.to_csv(out/f'{branch}_{split}_augmentation_lineage.csv',index=False)
     aug=lineage.augmentation_index.to_numpy()
@@ -141,7 +141,8 @@ def torch_head_predictions(head,z):
     with torch.inference_mode():return head(torch.as_tensor(z,dtype=torch.float32)).argmax(1).numpy()
 
 def train(root,out,device_request='auto',folds=5,seeds=(2026,42,7),epochs=20,batch=16,copies=5,size=224,augmentation_seed=2026,
-          backbone_path=None,projection_path=None):
+          backbone_path=None,projection_path=None,preprocessing=None):
+    preprocessing=preprocessing_config(preprocessing)
     root,out=Path(root),Path(out)
     if (out/'selected_config.json').exists() or (out/'cv_trials.csv').exists():raise ValueError('Output already contains an experiment; use a fresh directory')
     out.mkdir(parents=True,exist_ok=True);device=choose_device(device_request)
@@ -149,7 +150,7 @@ def train(root,out,device_request='auto',folds=5,seeds=(2026,42,7),epochs=20,bat
     if len(set(seeds))!=len(seeds):raise ValueError('CV seeds must be unique')
     if not 2<=folds<=frame.class_id.value_counts().min():raise ValueError('Invalid fold count')
     if min(epochs,batch,size)<=0 or copies<0:raise ValueError('Invalid training options')
-    plan={'dataset':identity(root),'families':FAMILIES,'branches':BRANCHES,'grids':grids(),'folds':folds,'cv_seeds':seeds,
+    plan={'dataset':identity(root),'preprocessing':preprocessing,'families':FAMILIES,'branches':BRANCHES,'grids':grids(),'folds':folds,'cv_seeds':seeds,
         'epochs':epochs,'batch_size':batch,'augmentation_copies':copies,'augmentation_seed':augmentation_seed,'size':size,
         'optimizer':'AdamW','weight_decay':.001,'dropout':.2,'backbone_frozen':True,'native_projection_frozen':True,
         'new_mlp_trained':False,'validation_used_for_selection':False,'test_used_for_selection':False,
@@ -169,7 +170,7 @@ def train(root,out,device_request='auto',folds=5,seeds=(2026,42,7),epochs=20,bat
     pd.DataFrame(membership).to_csv(out/'cv_membership.csv',index=False)
     for branch in BRANCHES:
         print('Caching identical frozen CNN features:',branch,flush=True)
-        z,y,parents,aug=cache_features(root,frame,branch,'train',out,trunk,device,size,copies,augmentation_seed,batch)
+        z,y,parents,aug=cache_features(root,frame,branch,'train',out,trunk,device,size,copies,augmentation_seed,batch,preprocessing)
         zn=projected(z,projection);data[branch]=(z,zn,y,parents,aug)
         for seed,fold,fit,held in cv_splits(frame,folds,seeds):
             ti,vi=view_indices(parents,aug,fit,held)
@@ -194,7 +195,7 @@ def train(root,out,device_request='auto',folds=5,seeds=(2026,42,7),epochs=20,bat
     pd.DataFrame(history).to_csv(out/'training_history.csv',index=False)
     means=table.groupby(['family','candidate','parameters'],sort=False)[['macro_f1','accuracy']].mean().reset_index()
     means.to_csv(out/'paired_candidate_scores.csv',index=False)
-    config={'dataset':identity(root),'models':{},'size':size,'augmentation_seed':augmentation_seed,
+    config={'dataset':identity(root),'preprocessing':preprocessing,'models':{},'size':size,'augmentation_seed':augmentation_seed,
         'backbone_path':'models/backbone_imagenet_v2.pt','backbone_sha256':digest(out/'models/backbone_imagenet_v2.pt'),
         'projection_path':'models/native_projection.pt','projection_sha256':digest(out/'models/native_projection.pt'),
         'source_sha256':source_hashes(),'new_mlp_trained':False,'selection':'matched_repeated_train_only_cv'}
@@ -270,7 +271,7 @@ def evaluate_split(root,out,split,device_request='auto'):
     frame=read_split(root,split);device=choose_device(device_request)
     backbone_state=torch.load(out/cfg['backbone_path'],map_location='cpu',weights_only=True);trunk=BottleModel(backbone_state).eval()
     for branch in BRANCHES:
-        z,_,_,_=cache_features(root,frame,branch,split,out,trunk,device,cfg['size'],0,cfg['augmentation_seed'],16)
+        z,_,_,_=cache_features(root,frame,branch,split,out,trunk,device,cfg['size'],0,cfg['augmentation_seed'],16,cfg.get('preprocessing'))
         for name,c in cfg['models'].items():
             if c['branch']!=branch:continue
             scores=scores_from_embeddings(out,name,z);pred=scores.argmax(1)
@@ -282,7 +283,7 @@ def verify(root,out,device_request='auto'):
     checks=[]
     for branch in BRANCHES:
         with np.load(out/'cache'/f'{branch}_val.npz',allow_pickle=False) as d:z=d['z']
-        x,_,_,_=image_views(root,val,branch,cfg['size'],0,cfg['augmentation_seed'])
+        x,_,_,_=image_views(root,val,branch,cfg['size'],0,cfg['augmentation_seed'],cfg.get('preprocessing'))
         for name,c in cfg['models'].items():
             if c['branch']!=branch:continue
             logits=scores_from_embeddings(out,name,z);saved=pd.read_csv(out/f'{name}_val_predictions.csv')
@@ -346,7 +347,7 @@ def predict(image,out,model='all',device_request='auto'):
     for branch in BRANCHES:
         selected=[n for n in names if n in cfg['models'] and cfg['models'][n]['branch']==branch]
         if not selected:continue
-        im=prepare(rgb,'roi')[0] if branch=='pcd' else rgb;x=normalize(np.stack([letterbox(im,cfg['size'])])).to(device)
+        im=prepare(rgb,'roi',cfg.get('preprocessing'))[0] if branch=='pcd' else rgb;x=normalize(np.stack([letterbox(im,cfg['size'])])).to(device)
         with torch.inference_mode():z=trunk.backbone(x).cpu().numpy()
         for name in selected:
             scores=scores_from_embeddings(out,name,z)[0];c=cfg['models'][name]
@@ -369,19 +370,21 @@ def report(out):
     cfg=load_json(out/'selected_config.json');cv=pd.read_csv(out/'cv_summary.csv')
     def md(frame):
         return '| '+' | '.join(frame.columns)+' |\n| '+' | '.join(['---']*len(frame.columns))+' |\n'+'\n'.join('| '+' | '.join(f'{v:.4f}' if isinstance(v,float) else str(v) for v in row)+' |' for row in frame.itertuples(index=False,name=None))
-    text=['# Progress3 v3.3 — retained native head and RBF-SVM on split 40:30:30\n',
+    counts={split: int(d.loc[d.split==split,'n'].iloc[0]) for split in d.split.unique()}
+    prep=preprocessing_config(cfg.get('preprocessing'))
+    text=[f"# Retained native head and RBF-SVM — {cfg['dataset']['version']}\n",
         'No custom MLP was trained. CNN and native pretrained projection are frozen. All three classifier families use identical images, augmentation parents, and repeated TRAIN-CV folds.\n',
         f"Selected paired family from TRAIN CV: **{cfg['selected_family']}**. Selected models: {', '.join(cfg['selected_models'])}.\n",
         '## TRAIN-only selection CV\n',md(cv),
         '\nSD is variation across overlapping seed/fold scores, not a confidence interval. CV scores were used for tuning and are not unbiased nested-CV performance estimates.\n',
         '## All final results\n',md(d),
-        '\nThis is a 40:30:30 resplit of the same 102 previously used photos (40/31/31). The 31-photo test is not independent of prior experiments. Every test result here is exploratory. Highest test score does not replace the predeclared CV selection.\n',
+        f'\nReported split counts: {counts}. Dataset is a resplit including previously used photos. Every test result is exploratory. Highest test score does not replace the predeclared CV selection.\n',
         '## Architectures\n',
         '- Linear: pretrained frozen CNN → GAP 960 → dropout 0.2 → Linear(960,4); 3,844 trainable output parameters.\n'
         '- Native: same frozen CNN → GAP 960 → actual frozen pretrained Linear(960,1280) → Hardswish → dropout 0.2 → new Linear(1280,4); 5,124 trainable output parameters.\n'
         '- RBF: same CNN GAP 960 → fold-fitted StandardScaler → class-balanced RBF-SVM. Decision scores are not calibrated probabilities.\n',
         'Native and linear train for a fixed 20 epochs by default, no heldout early stopping. Hyperparameters are shared across raw/PCD within each family and selected using the paired mean CV macro-F1. Final refit seed is fixed to 2026; seeds were not selected by their score.\n',
-        'Raw uses the full RGB image with letterbox. PCD uses the unchanged v3.1 heuristic bottle ROI/alignment before letterbox. Default input is 224×224, ImageNet-normalized. No CLAHE is added.\n',
+        f"Raw uses the full RGB image with letterbox. PCD uses bottle ROI/alignment, with CLAHE-before-Canny clip {prep['clahe_edge']:g}, tile {prep['tile']}. Crops retain original RGB pixels. Input is {cfg['size']}×{cfg['size']}, ImageNet-normalized.\n",
         'Checkpoint reload and image-vs-embedding equivalence: `verification.json`. Source/selection integrity: `search_plan.json`, `selection_lock.json`, `test_receipt.json`. Full source and dataset provenance are preserved.\n']
     (out/'HEAD_COMPARISON_REPORT.md').write_text('\n'.join(text)+'\n')
     return d
@@ -396,8 +399,16 @@ def main():
     p.add_argument('--backbone',default=str(HERE/'models/backbone_imagenet_v2.pt'))
     p.add_argument('--projection',default=str(HERE/'models/native_projection.pt'))
     p.add_argument('--importance-repeats',type=int,default=10);p.add_argument('--evaluate-test',action='store_true')
+    p.add_argument('--clahe-edge',type=float,default=None);p.add_argument('--clahe-tile',type=int,default=None)
     p.add_argument('--image');p.add_argument('--model',default='all')
     a=p.parse_args();out=Path(a.output).resolve();root=Path(a.data).resolve()
+    saved=load_json(out/'selected_config.json') if (out/'selected_config.json').exists() else None
+    prep=preprocessing_config(saved.get('preprocessing') if saved else None)
+    if a.clahe_edge is not None:prep['clahe_edge']=a.clahe_edge
+    if a.clahe_tile is not None:prep['tile']=a.clahe_tile
+    try:prep=preprocessing_config(prep)
+    except ValueError as e:p.error(str(e))
+    if saved and prep!=preprocessing_config(saved.get('preprocessing')):p.error('Preprocessing differs from saved run')
     if a.stage=='predict':
         if not a.image:p.error('--image is required')
         print(json.dumps(predict(a.image,out,a.model,a.device),indent=2));return
@@ -415,7 +426,7 @@ def main():
                 'cuda_available':torch.cuda.is_available(),'gpu':torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
                 'packages':{k:version(k) for k in ['torch','torchvision','numpy','pandas','scikit-learn','opencv-python-headless','joblib']}})
             if a.stage in ['all','train']:
-                train(root,out,a.device,a.folds,a.cv_seeds,a.epochs,a.batch_size,a.augmentation_copies,a.size,a.augmentation_seed,a.backbone,a.projection)
+                train(root,out,a.device,a.folds,a.cv_seeds,a.epochs,a.batch_size,a.augmentation_copies,a.size,a.augmentation_seed,a.backbone,a.projection,prep)
             if a.stage in ['all','verify']:verify(root,out,a.device)
             if a.stage in ['all','explain']:
                 from head_explain import run as explain

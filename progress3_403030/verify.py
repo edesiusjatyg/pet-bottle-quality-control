@@ -10,7 +10,7 @@ def verify(root,output,device_request='auto'):
     output=Path(output);val=read_split(root,'val');checks=[]
     ml=load_json(output/'ml_selected_config.json')
     for name,c in ml['models'].items():
-        raw=feature_table(root,val,'roi',glcm_distance=c['glcm_distance'])
+        raw=feature_table(root,val,'roi',glcm_distance=c['glcm_distance'],preprocessing=ml.get('preprocessing'))
         p=predict_model(name,joblib.load(output/c['model_path']),reference_apply(raw,c['reference']))
         expected=pd.read_csv(output/f'{name}_val_predictions.csv')
         assert expected.image_id.tolist()==val.image_id.tolist()
@@ -18,7 +18,7 @@ def verify(root,output,device_request='auto'):
         checks.append({'model':name,'n':len(p),'exact_match':True})
     dl=load_json(output/'dl_selected_config.json');dev=choose_device(device_request)
     for branch in ['raw','pcd']:
-        x,_,_,_=image_views(root,val,branch,dl['size'],0,dl['seed'])
+        x,_,_,_=image_views(root,val,branch,dl['size'],0,dl['seed'],dl.get('preprocessing'))
         for name,c in dl['models'].items():
             if c['branch']!=branch:continue
             model,_,_=load_model(output,name,dev);p=np.array(CLASSES)[predict_tensor(model,x,dev).argmax(1)]

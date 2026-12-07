@@ -4,11 +4,31 @@ The blue/purple cap anchors a connected-edge bottle proposal. Fallbacks and
 missing measurements remain explicit; a heuristic is not a segmentation GT.
 """
 from __future__ import annotations
+import math
 import cv2
 import numpy as np
 from PIL import Image, ImageOps
 
 HEIGHT = 512
+
+
+def preprocessing_config(value=None):
+    """Serializable ROI settings. Missing settings preserve legacy predictions."""
+    config = {'clahe_edge': 0.0, 'clahe_cap': 0.0, 'tile': 8}
+    if value is not None:
+        unknown = set(value) - set(config)
+        if unknown:
+            raise ValueError(f'Unknown preprocessing settings: {sorted(unknown)}')
+        config.update(value)
+    for key in ['clahe_edge', 'clahe_cap']:
+        config[key] = float(config[key])
+        if not math.isfinite(config[key]) or config[key] < 0:
+            raise ValueError(f'{key} must be finite and nonnegative')
+    tile = config['tile']
+    if isinstance(tile, bool) or not isinstance(tile, (int, np.integer)) or tile < 1:
+        raise ValueError('CLAHE tile must be a positive integer')
+    config['tile'] = int(tile)
+    return config
 
 
 def letterbox(rgb, size=224):
@@ -122,10 +142,10 @@ def locate(rgb,clahe_edge=0,clahe_cap=0,tile=8):
     return crop,info,filled
 
 
-def prepare(rgb, mode='roi'):
+def prepare(rgb, mode='roi', preprocessing=None):
     if mode=='full':return rgb.copy(),{'roi_found':0,'axis_found':0,'fallback':0},np.ones(rgb.shape[:2],bool)
     if mode not in ['roi','roi_clahe']:raise ValueError(mode)
-    crop,info,mask=locate(rgb)
+    crop,info,mask=locate(rgb, **preprocessing_config(preprocessing))
     # Even fallback sizes are normalized for scale consistency, but flagged.
     if info['fallback']:
         scale=HEIGHT/crop.shape[0];crop=cv2.resize(crop,(max(16,round(crop.shape[1]*scale)),HEIGHT))

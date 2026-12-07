@@ -18,7 +18,7 @@ def run(root,output,device_request='auto',repeats=10):
     val=read_split(root,'val');dev=choose_device(device_request);rng=np.random.default_rng(2026)
     cfg=load_json(output/'ml_selected_config.json')
     for name,c in cfg['models'].items():
-        raw=feature_table(root,val,'roi',glcm_distance=c['glcm_distance']);xx=reference_apply(raw,c['reference'])
+        raw=feature_table(root,val,'roi',glcm_distance=c['glcm_distance'],preprocessing=cfg.get('preprocessing'));xx=reference_apply(raw,c['reference'])
         model=joblib.load(output/c['model_path']);base=metrics(val.class_name,predict_model(name,model,xx))['macro_f1'];rows=[]
         for group,cols in [('shape',SHAPE+DERIVED),('label',LABEL),('texture_intensity',TEXTURE)]:
             drops=[]
@@ -32,7 +32,7 @@ def run(root,output,device_request='auto',repeats=10):
     records=[]
     for name in names:
         model,c,_=load_model(output,name,dev);branch=c['branch']
-        x,y,_,_=image_views(root,val,branch,dl['size'],0,dl['seed']);z=embeddings(model,x,dev).numpy()
+        x,y,_,_=image_views(root,val,branch,dl['size'],0,dl['seed'],dl.get('preprocessing'));z=embeddings(model,x,dev).numpy()
         weights=model.head[1].weight.detach().cpu().numpy();bias=model.head[1].bias.detach().cpu().numpy()
         logits=z@weights.T+bias;truth=y.numpy();base=fast_f1(truth,logits.argmax(1));rows=[]
         for j in range(z.shape[1]):
@@ -56,7 +56,7 @@ def run(root,output,device_request='auto',repeats=10):
             cam=torch.relu((activation*grad).sum(1))[0].detach().cpu().numpy()
             cam=cv2.resize(cam,(dl['size'],dl['size']));cam/=max(float(cam.max()),1e-8)
             rgb=load_rgb(Path(root)/r['image_path'],1024)
-            if branch=='pcd':rgb=prepare(rgb,'roi')[0]
+            if branch=='pcd':rgb=prepare(rgb,'roi',dl.get('preprocessing'))[0]
             original=letterbox(rgb,dl['size']);heat=cv2.cvtColor(cv2.applyColorMap((cam*255).astype(np.uint8),cv2.COLORMAP_JET),cv2.COLOR_BGR2RGB)
             overlay=(original*.6+heat*.4).astype(np.uint8)
             panel=Image.new('RGB',(2*dl['size'],dl['size']+36),'white');panel.paste(Image.fromarray(original),(0,0));panel.paste(Image.fromarray(overlay),(dl['size'],0))

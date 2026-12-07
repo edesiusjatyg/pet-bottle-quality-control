@@ -12,7 +12,7 @@ from PIL import Image,ImageEnhance,ImageFilter
 from torchvision.models import mobilenet_v3_large,MobileNet_V3_Large_Weights
 from sklearn.model_selection import StratifiedKFold
 from common import CLASSES,load_rgb,read_split,save_json,load_json,metrics,report_predictions,identity,digest
-from vision import prepare,letterbox
+from vision import prepare,letterbox,preprocessing_config
 
 MEAN=torch.tensor([.485,.456,.406])[None,:,None,None]
 STD=torch.tensor([.229,.224,.225])[None,:,None,None]
@@ -48,11 +48,11 @@ def pretrained_state(path):
         path.parent.mkdir(parents=True,exist_ok=True);torch.save(b.state_dict(),path)
     return torch.load(path,map_location='cpu',weights_only=True)
 
-def image_views(root,frame,branch,size=224,copies=5,seed=2026):
+def image_views(root,frame,branch,size=224,copies=5,seed=2026,preprocessing=None):
     images=[];targets=[];parents=[];lineage=[]
     for i,r in enumerate(frame.to_dict('records')):
         rgb=load_rgb(Path(root)/r['image_path'],1024)
-        if branch=='pcd':rgb=prepare(rgb,'roi')[0]
+        if branch=='pcd':rgb=prepare(rgb,'roi',preprocessing)[0]
         base=Image.fromarray(letterbox(rgb,size))
         for aug in range(copies+1):
             # Same parameters for full-image/ROI branches and every CV run.
@@ -141,7 +141,8 @@ def predict_tensor(model,x,device,batch=16):
         for ids in torch.arange(len(x)).split(batch):probs.append(model(x[ids].to(device)).softmax(1).cpu())
     return torch.cat(probs).numpy()
 
-def run_cv(root,output,device_request='auto',size=224,folds=3,head_epochs=20,fine_epochs=8,batch=16,copies=5,blocks=2,seed=2026,backbone=None):
+def run_cv(root,output,device_request='auto',size=224,folds=3,head_epochs=20,fine_epochs=8,batch=16,copies=5,blocks=2,seed=2026,backbone=None,preprocessing=None):
+    preprocessing=preprocessing_config(preprocessing)
     root,output=Path(root),Path(output);output.mkdir(parents=True,exist_ok=True);(output/'models').mkdir(exist_ok=True)
     device=choose_device(device_request);seed_all(seed)
     source=Path(backbone) if backbone else Path(__file__).parent/'models/backbone_imagenet_v2.pt'
@@ -149,7 +150,7 @@ def run_cv(root,output,device_request='auto',size=224,folds=3,head_epochs=20,fin
     saved_backbone=output/'models/backbone_imagenet_v2.pt';torch.save(base,saved_backbone)
     frame=read_split(root,'train');cv=list(StratifiedKFold(folds,shuffle=True,random_state=seed).split(frame,frame.class_id))
     strategy_names=['frozen_lr001','frozen_lr003','partial']
-    plan={'dataset':identity(root),'seed':seed,'folds':folds,'size':size,'head_epochs':head_epochs,
+    plan={'dataset':identity(root),'preprocessing':preprocessing,'seed':seed,'folds':folds,'size':size,'head_epochs':head_epochs,
         'fine_epochs':fine_epochs,'batch_size':batch,'augmentation_copies':copies,'unfreeze_last_blocks':blocks,
         'head_learning_rates':[.001,.003],'fine_backbone_lr':1e-5,'fine_head_lr':1e-4,'weight_decay':.001,
         'dropout':.2,'partial_initialized_from_head_lr':.003,'bn_running_stats':'frozen','device':str(device),
@@ -157,7 +158,7 @@ def run_cv(root,output,device_request='auto',size=224,folds=3,head_epochs=20,fin
         'validation_used_for_selection':False,'test_used_for_selection':False,'cv_is_nested':False,
         'fixed_epochs_no_holdout_checkpoint_selection':True,'paired_geometric_augmentation':True}
     save_json(output/'dl_search_plan.json',plan)
-    rows=[];histories=[];final_cfg={'dataset':identity(root),'models':{},'size':size,'seed':seed,
+    rows=[];histories=[];final_cfg={'dataset':identity(root),'preprocessing':preprocessing,'models':{},'size':size,'seed':seed,
         'backbone_path':'models/backbone_imagenet_v2.pt','backbone_sha256':digest(saved_backbone)}
     members=[]
     for fold,(it,iv) in enumerate(cv):
@@ -165,7 +166,7 @@ def run_cv(root,output,device_request='auto',size=224,folds=3,head_epochs=20,fin
     pd.DataFrame(members).to_csv(output/'dl_cv_membership.csv',index=False)
     for branch in ['raw','pcd']:
         print(f'Preparing {branch} image views on {device}',flush=True)
-        x,y,parents,lineage=image_views(root,frame,branch,size,copies,seed)
+        x,y,parents,lineage=image_views(root,frame,branch,size,copies,seed,preprocessing)
         lineage.to_csv(output/f'{branch}_augmentation_lineage.csv',index=False)
         frozen=BottleModel(base);features=embeddings(frozen,x,device,batch);del frozen
         for fold,(it,iv) in enumerate(cv):
@@ -236,7 +237,7 @@ def evaluate_models(root,output,split='test',device_request='auto'):
     device=choose_device(device_request);cfg=load_json(Path(output)/'dl_selected_config.json');frame=read_split(root,split)
     if cfg['dataset']!=identity(root):raise ValueError('Dataset changed')
     for branch in ['raw','pcd']:
-        x,y,_,_=image_views(root,frame,branch,cfg['size'],0,cfg['seed'])
+        x,y,_,_=image_views(root,frame,branch,cfg['size'],0,cfg['seed'],cfg.get('preprocessing'))
         for name,c in cfg['models'].items():
             if c['branch']!=branch:continue
             model,_,_=load_model(output,name,device);prob=predict_tensor(model,x,device)

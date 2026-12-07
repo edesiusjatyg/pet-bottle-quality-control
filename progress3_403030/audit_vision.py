@@ -6,12 +6,12 @@ from PIL import Image,ImageDraw
 from common import load_rgb,read_split,save_json
 from vision import prepare,label_region
 
-def audit(root,output,split='train'):
+def audit(root,output,split='train',preprocessing=None):
     output=Path(output);output.mkdir(parents=True,exist_ok=True)
     f=read_split(root,split);rows=[];tiles=[]
     for rec in f.to_dict('records'):
         rgb=load_rgb(Path(root)/rec['image_path'],1024)
-        roi,d,body=prepare(rgb,'roi');mask,label=label_region(roi,body,d['axis_found'])
+        roi,d,body=prepare(rgb,'roi',preprocessing);mask,label=label_region(roi,body,d['axis_found'])
         rows.append({'image_id':rec['image_id'],'source_filename':rec['source_filename'],
             'class_name':rec['class_name'],**{k:v for k,v in d.items() if k not in ['affine_original_to_crop']},**label})
         overlay=roi.copy();overlay[mask]=(overlay[mask]*.6+np.array([0,180,0])*.4).astype(np.uint8)

@@ -1,22 +1,23 @@
 from pathlib import Path
-import sys,unittest
+import os,sys,unittest
 import numpy as np,pandas as pd,torch
 from PIL import Image
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from common import read_split,load_rgb
+from common import read_split,load_rgb,load_json
 from deep_learning import image_views,MEAN,STD
 from vision import letterbox
 
-ROOT=Path(__file__).resolve().parents[1]/'data/comvis_dataset_403030'
+ROOT=Path(os.environ.get('AQUVIVA_DATASET_ROOT',Path(__file__).resolve().parents[1]/'data/comvis_dataset_403030'))
 
 @unittest.skipUnless((ROOT/'metadata.csv').exists(),'Prepared dataset required')
 class AugmentationTests(unittest.TestCase):
     def test_split_counts_disjoint_and_all_classes(self):
         frames={s:read_split(ROOT,s) for s in ['train','val','test']}
-        self.assertEqual({s:len(f) for s,f in frames.items()},{'train':40,'val':31,'test':31})
+        revision=load_json(ROOT/'dataset_revision.json')
+        self.assertEqual({s:len(f) for s,f in frames.items()},revision['counts'])
         ids=[]
         for f in frames.values():self.assertEqual(len(f.class_id.unique()),4);ids+=f.image_id.tolist()
-        self.assertEqual(len(set(ids)),102)
+        self.assertEqual(len(set(ids)),sum(revision['counts'].values()))
     def test_augments_are_reproducible_and_paired(self):
         frame=read_split(ROOT,'train').iloc[:4].reset_index(drop=True)
         a,y,p,la=image_views(ROOT,frame,'raw',224,5,2026)

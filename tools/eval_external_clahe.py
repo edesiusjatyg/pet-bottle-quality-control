@@ -1,16 +1,18 @@
-"""Frozen evaluation of the CLAHE-retrained SVM/XGBoost on the external photos (no tuning).
-Only the two ML rows are meaningful: DL models are the original ones and would see CLAHE crops they were not trained on.
+"""Evaluate a matched CLAHE retraining run on external photos (no tuning).
 
-PYTHONPATH=progress3_403030 MODEL_DIR=build/model_clahe .venv/bin/python tools/eval_external_clahe.py --photos data/new_photos --out results_external/new_photos_clahe
+MODEL_DIR=progress3_403030/results_v4_clahe python tools/eval_external_clahe.py --photos /path/new --out runs/external_clahe
 """
-import functools, runpy, sys
+import os, runpy, sys, json
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'progress3_403030')); sys.path.insert(0, str(ROOT))
 import torch  # noqa: F401  (before xgboost)
-import vision
-vision.locate = functools.partial(vision.locate, clahe_edge=2.0)
-import demo.backend.app as app
-app.locate = vision.locate
+from vision import preprocessing_config
+model_dir = Path(os.environ.get('MODEL_DIR', ROOT/'progress3_403030/results_v4_clahe'))
+for name in ['ml', 'dl']:
+    config = json.loads((model_dir/f'{name}_selected_config.json').read_text())
+    if preprocessing_config(config.get('preprocessing'))['clahe_edge'] <= 0:
+        raise ValueError('Use a full retraining run with saved CLAHE preprocessing for both ML and DL')
+os.environ['MODEL_DIR'] = str(model_dir.resolve())
 sys.argv[0] = str(ROOT / 'tools/eval_external.py')
 runpy.run_path(str(ROOT / 'tools/eval_external.py'), run_name='__main__')

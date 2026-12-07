@@ -1,5 +1,72 @@
 # Progress3 v3.3 — split 40:30:30 dan augmentasi
 
+## Retraining v4: 156 foto dan CLAHE
+
+Dataset baru ada pada `../data/comvis_dataset_v4`: 62 train, 47 validation,
+47 test, random stratified per foto, seed 2026. Dataset menggabungkan 102 foto
+lama dan 54 foto baru. Seluruh model memakai split CSV yang sama. Test merupakan
+resplit eksploratif, bukan kumpulan foto baru yang independen dari pengembangan.
+
+Jalankan dari **root repository**, dengan dependency pada `requirements-base.txt`
+dan PyTorch/torchvision yang sesuai mesin. Eksekusi v4 memakai versi CPU yang sama
+dengan `requirements-tested.txt`.
+
+```bash
+python -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r progress3_403030/requirements-base.txt
+
+python progress3_403030/run.py all \
+  --data data/comvis_dataset_v4 --output runs/v4_clahe \
+  --device auto --clahe-edge 2 --clahe-tile 8 \
+  --ml-folds 5 --dl-folds 3 --head-epochs 20 --fine-epochs 8 \
+  --batch-size 16 --augmentation-copies 5 --glcm-distances 1 2 4
+```
+
+Untuk kontrol, gunakan output baru dan `--clahe-edge 0` dengan parameter lain
+yang sama. Default CLI tetap 0 untuk kompatibilitas hasil lama. Melanjutkan
+run ML ke DL tanpa flag CLAHE akan mewarisi konfigurasi tersimpan. Mengganti
+preprocessing pada direktori hasil yang sama ditolak.
+
+CLAHE diterapkan pada kanal L sebelum Canny untuk **lokalisasi ROI**.
+Crop mengambil piksel RGB asli, tanpa CLAHE tambahan pada crop atau cap masking.
+Konfigurasi disimpan dalam kedua `*_selected_config.json` dan dibaca oleh
+evaluasi, verifikasi, penjelasan, CLI prediksi, serta backend web. Raw DL tetap
+menerima seluruh gambar asli. Tidak ada monkey patch proses/global untuk
+mengaktifkan CLAHE.
+
+ML memakai 62 foto train asli. DL memakai original + 5 augmentasi, yaitu
+372 views dari 62 foto, bukan 372 foto primer. Pemilihan hyperparameter
+menggunakan train-only CV. Validation dilaporkan setelah seleksi. Test tidak
+dijalankan oleh perintah training di atas.
+
+Setelah konfigurasi dikunci, evaluasi test satu kali:
+
+```bash
+python progress3_403030/run.py lock --data data/comvis_dataset_v4 --output runs/v4_clahe
+python progress3_403030/run.py test --data data/comvis_dataset_v4 --output runs/v4_clahe --device auto
+```
+
+Arsip hasil retraining yang diserahkan terpisah berisi `results_v4_baseline/`
+dan `results_v4_clahe/`. Ekstrak arsip di root repository untuk menggunakan
+checkpoint baru. Ringkasan perbandingan ada pada `V4_RETRAINING.md`.
+Folder hasil lama tetap utuh.
+Bagian berikut mendokumentasikan eksperimen historis v3.3 dengan 102 foto.
+
+Untuk mereproduksi pembanding **native head** sesuai PPT 3, jalankan dari root:
+
+```bash
+python progress3_403030/head_comparison.py train \
+  --data data/comvis_dataset_v4 --output runs/v4_heads_clahe \
+  --device auto --clahe-edge 2 --clahe-tile 8 \
+  --folds 5 --cv-seeds 2026 42 7 --epochs 20 --augmentation-copies 5
+python progress3_403030/head_comparison.py verify \
+  --data data/comvis_dataset_v4 --output runs/v4_heads_clahe --device auto
+```
+
+Gunakan output baru dan `--clahe-edge 0` untuk kontrol baseline. Konfigurasi
+CLAHE ikut disimpan pada provenance cache, prediksi dan penjelasan head comparison.
+Folder hasil tambahan ada dalam arsip terpisah, bukan checkpoint default demo.
+
 Paket mandiri untuk eksperimen pembagian ulang dataset yang diminta. Label dan 102 foto primer tetap sama; split dibuat ulang secara random stratified per foto dengan seed 2026.
 
 Mulai dari `summary/REPORT_403030.md`, `summary/test_results.csv`, dan `summary/test_comparison.png`. Notebook GPU: **Progress3_403030_GPU.ipynb**.

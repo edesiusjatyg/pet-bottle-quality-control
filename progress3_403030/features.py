@@ -30,8 +30,8 @@ def glcm(gray,mask,distance=1):
             f'glcm_homogeneity_{d}':float((p/(1+(i-j)**2)).sum()),f'glcm_asm_{d}':asm,f'glcm_energy_{d}':float(np.sqrt(asm))})
     return out
 
-def extract(rgb,variant,glcm_distance=1):
-    roi,info,outline=prepare(rgb,variant);h,w=roi.shape[:2];gray=cv2.cvtColor(roi,cv2.COLOR_RGB2GRAY)
+def extract(rgb,variant,glcm_distance=1,preprocessing=None):
+    roi,info,outline=prepare(rgb,variant,preprocessing);h,w=roi.shape[:2];gray=cv2.cvtColor(roi,cv2.COLOR_RGB2GRAY)
     edge=cv2.Canny(gray,35,95);closed=cv2.morphologyEx(edge,cv2.MORPH_CLOSE,np.ones((3,3),np.uint8))
     f={'edge_density':float((edge>0).mean()),'closed_edge_density':float((closed>0).mean())}
     widths=[]
