@@ -1,0 +1,86 @@
+{
+  "dataset": {
+    "version": "v4_split40_30_30_156photos",
+    "files": {
+      "metadata.csv": "9ac5b8d80c64245d9887d2e5d75bc4602badd6b949bdce6275bafb7892427437",
+      "class_names.json": "23ef4f61928c6ed13ba6a9df45c67a01b2b2cd8fbc1687cac427bf23299c92e4",
+      "splits/train.csv": "b20cafc647fe030149d090e676609379a990e17bf8bbdeece5ecb3965208e02d",
+      "splits/val.csv": "e2c805469f7365d7c7b1b20b32ff6b1cb1c529d504dad7d8f2f30c1fe07c9e67",
+      "splits/test.csv": "b29957d7468bca73a45431f60b6b62c81656d3443f8d8eda433515ea5cb7e0c6"
+    },
+    "class_names": [
+      "label_hilang",
+      "label_miring",
+      "normal",
+      "penyok"
+    ]
+  },
+  "model_id": "facebook/dinov2-small",
+  "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+  "patch_size": 14,
+  "size": 224,
+  "preprocessing": {
+    "clahe_edge": 0.0,
+    "clahe_cap": 0.0,
+    "tile": 8
+  },
+  "branches": [
+    "raw",
+    "pcd"
+  ],
+  "feature_sets": [
+    "cls",
+    "cls_mean"
+  ],
+  "grids": {
+    "logreg": [
+      {
+        "C": 0.01
+      },
+      {
+        "C": 0.1
+      },
+      {
+        "C": 1.0
+      },
+      {
+        "C": 10.0
+      },
+      {
+        "C": 100.0
+      }
+    ],
+    "svm": [
+      {
+        "C": 0.1,
+        "gamma": "scale"
+      },
+      {
+        "C": 1.0,
+        "gamma": "scale"
+      },
+      {
+        "C": 10.0,
+        "gamma": "scale"
+      }
+    ]
+  },
+  "primary": [
+    "cls",
+    "logreg"
+  ],
+  "folds": 5,
+  "cv_seeds": [
+    2026,
+    42,
+    7
+  ],
+  "copies": 5,
+  "augmentation_seed": 2026,
+  "selection": "per (feature_set, classifier): hyperparameter with the highest mean TRAIN-CV macro-F1 over raw+pcd, all seeds/folds; ties -> accuracy, then declaration order",
+  "validation_used_for_selection": false,
+  "test_used": false,
+  "backbone_trained": false,
+  "device": "cpu",
+  "torch": "2.15.0"
+}

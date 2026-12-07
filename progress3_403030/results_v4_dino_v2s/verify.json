@@ -1,0 +1,12 @@
+{
+  "raw_max_abs_feature_diff": 2.9325485229492188e-05,
+  "pcd_max_abs_feature_diff": 3.439188003540039e-05,
+  "dino_cls_logreg_raw_prediction_mismatch": 0,
+  "dino_cls_logreg_pcd_prediction_mismatch": 0,
+  "dino_cls_svm_raw_prediction_mismatch": 0,
+  "dino_cls_svm_pcd_prediction_mismatch": 0,
+  "dino_cls_mean_logreg_raw_prediction_mismatch": 0,
+  "dino_cls_mean_logreg_pcd_prediction_mismatch": 0,
+  "dino_cls_mean_svm_raw_prediction_mismatch": 0,
+  "dino_cls_mean_svm_pcd_prediction_mismatch": 0
+}
