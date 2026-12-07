@@ -1,5 +1,10 @@
 # Progress3 v3.3 — split 40:30:30 dan augmentasi
 
+Eksperimen lanjutan area label, fallback ROI aman, dan resolusi 224/320 ada pada
+[`docs/V4_REGION_RESULTS.md`](../docs/V4_REGION_RESULTS.md). Modul baru
+`region_experiment.py` memakai train-only CV dan tidak mengevaluasi kandidat
+baru pada test lama. Hasilnya belum menunjukkan peningkatan validation.
+
 ## Retraining v4: 156 foto dan CLAHE
 
 Dataset baru ada pada `../data/comvis_dataset_v4`: 62 train, 47 validation,
