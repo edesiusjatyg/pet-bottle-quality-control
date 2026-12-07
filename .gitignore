@@ -12,3 +12,5 @@ runs/
 *.zip
 *.heic
 *.HEIC
+.claude/
+build/
