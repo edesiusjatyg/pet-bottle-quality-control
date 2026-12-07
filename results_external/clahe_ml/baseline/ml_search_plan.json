@@ -1,0 +1,66 @@
+{
+  "selection": "mean TRAIN-only CV macro-F1; accuracy then declaration order",
+  "folds": 5,
+  "seed": 2026,
+  "glcm_distances": [
+    1,
+    2,
+    4
+  ],
+  "grids": {
+    "svm": [
+      {
+        "kernel": "linear",
+        "C": 1.0
+      },
+      {
+        "kernel": "rbf",
+        "C": 0.1,
+        "gamma": "scale"
+      },
+      {
+        "kernel": "rbf",
+        "C": 1.0,
+        "gamma": "scale"
+      },
+      {
+        "kernel": "rbf",
+        "C": 10.0,
+        "gamma": "scale"
+      }
+    ],
+    "xgboost": [
+      {
+        "n_estimators": 120,
+        "max_depth": 1,
+        "learning_rate": 0.05
+      },
+      {
+        "n_estimators": 120,
+        "max_depth": 2,
+        "learning_rate": 0.05
+      }
+    ]
+  },
+  "variant": "roi",
+  "normalization": "bottle ROI height 512 pixels",
+  "validation_used_for_selection": false,
+  "test_used_for_selection": false,
+  "cv_is_nested": false,
+  "dataset": {
+    "version": "v3.3_split40_30_30",
+    "files": {
+      "metadata.csv": "17cdef2ad75cb7c331df67bf232f3f058223a61b4f30bef3ea1c5fcc5fd55a9f",
+      "class_names.json": "23ef4f61928c6ed13ba6a9df45c67a01b2b2cd8fbc1687cac427bf23299c92e4",
+      "splits/train.csv": "1e8426b357e597609e335fd6445503c5fa241b429d59a614b2323dec291176ac",
+      "splits/val.csv": "8a27dd0d873d0438d92ed4be30684a280270f2db140ef3b424c6afc9430cab1b",
+      "splits/test.csv": "791b034ebf39b3a4986303715dad590d3ed3b0a2605ec2d27f07f26228cf7e7e"
+    },
+    "class_names": [
+      "label_hilang",
+      "label_miring",
+      "normal",
+      "penyok"
+    ]
+  }
+}

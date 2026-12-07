@@ -1,0 +1,260 @@
+{
+  "dataset": {
+    "version": "v3.3_split40_30_30",
+    "files": {
+      "metadata.csv": "17cdef2ad75cb7c331df67bf232f3f058223a61b4f30bef3ea1c5fcc5fd55a9f",
+      "class_names.json": "23ef4f61928c6ed13ba6a9df45c67a01b2b2cd8fbc1687cac427bf23299c92e4",
+      "splits/train.csv": "1e8426b357e597609e335fd6445503c5fa241b429d59a614b2323dec291176ac",
+      "splits/val.csv": "8a27dd0d873d0438d92ed4be30684a280270f2db140ef3b424c6afc9430cab1b",
+      "splits/test.csv": "791b034ebf39b3a4986303715dad590d3ed3b0a2605ec2d27f07f26228cf7e7e"
+    },
+    "class_names": [
+      "label_hilang",
+      "label_miring",
+      "normal",
+      "penyok"
+    ]
+  },
+  "pcd_variant": "roi",
+  "feature_columns": [
+    "edge_density",
+    "closed_edge_density",
+    "profile_valid_fraction",
+    "profile_width_median",
+    "profile_width_iqr",
+    "profile_width_0",
+    "profile_width_1",
+    "profile_width_2",
+    "profile_width_3",
+    "profile_width_4",
+    "profile_width_5",
+    "profile_width_6",
+    "profile_width_7",
+    "profile_width_8",
+    "profile_width_9",
+    "profile_left_0",
+    "profile_left_1",
+    "profile_left_2",
+    "profile_left_3",
+    "profile_left_4",
+    "profile_left_5",
+    "profile_left_6",
+    "profile_left_7",
+    "profile_left_8",
+    "profile_left_9",
+    "profile_right_0",
+    "profile_right_1",
+    "profile_right_2",
+    "profile_right_3",
+    "profile_right_4",
+    "profile_right_5",
+    "profile_right_6",
+    "profile_right_7",
+    "profile_right_8",
+    "profile_right_9",
+    "label_found",
+    "label_coverage",
+    "label_area_ratio",
+    "label_angle_relative_deg",
+    "label_angle_valid",
+    "label_ink_ratio",
+    "glcm_contrast_h",
+    "glcm_homogeneity_h",
+    "glcm_asm_h",
+    "glcm_energy_h",
+    "glcm_contrast_v",
+    "glcm_homogeneity_v",
+    "glcm_asm_v",
+    "glcm_energy_v",
+    "gray_mean",
+    "gray_std",
+    "normal_width_deviation_0",
+    "normal_width_deviation_1",
+    "normal_width_deviation_2",
+    "normal_width_deviation_3",
+    "normal_width_deviation_4",
+    "normal_width_deviation_5",
+    "normal_width_deviation_6",
+    "normal_width_deviation_7",
+    "normal_width_deviation_8",
+    "normal_width_deviation_9",
+    "profile_dev_mean_abs",
+    "profile_dev_max_abs",
+    "profile_dev_fraction_over_03"
+  ],
+  "models": {
+    "svm": {
+      "parameters": {
+        "C": 10.0,
+        "gamma": "scale",
+        "kernel": "rbf"
+      },
+      "glcm_distance": 2,
+      "reference": {
+        "profile_width_0": 0.265625,
+        "profile_width_1": 0.279296875,
+        "profile_width_2": 0.2734375,
+        "profile_width_3": 0.28125,
+        "profile_width_4": 0.28125,
+        "profile_width_5": 0.27734375,
+        "profile_width_6": 0.251953125,
+        "profile_width_7": 0.25390625,
+        "profile_width_8": 0.265625,
+        "profile_width_9": 0.263671875
+      },
+      "model_path": "models/svm.joblib",
+      "model_sha256": "a8ffa0560cfa2c99afa38de913c9db778d1d79ce06e868c878a09f4518db775a",
+      "cv_macro_f1_mean": 0.5,
+      "validation": {
+        "macro_f1": 0.4416221033868093,
+        "accuracy": 0.45161290322580644,
+        "n": 31,
+        "per_class": {
+          "label_hilang": {
+            "precision": 0.6666666666666666,
+            "recall": 0.75,
+            "f1": 0.7058823529411765,
+            "support": 8
+          },
+          "label_miring": {
+            "precision": 0.25,
+            "recall": 0.5,
+            "f1": 0.3333333333333333,
+            "support": 8
+          },
+          "normal": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          },
+          "penyok": {
+            "precision": 1.0,
+            "recall": 0.5714285714285714,
+            "f1": 0.7272727272727273,
+            "support": 7
+          }
+        },
+        "confusion_matrix": [
+          [
+            6,
+            2,
+            0,
+            0
+          ],
+          [
+            2,
+            4,
+            2,
+            0
+          ],
+          [
+            1,
+            7,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            4
+          ]
+        ],
+        "class_order": [
+          "label_hilang",
+          "label_miring",
+          "normal",
+          "penyok"
+        ]
+      }
+    },
+    "xgboost": {
+      "parameters": {
+        "learning_rate": 0.05,
+        "max_depth": 1,
+        "n_estimators": 120
+      },
+      "glcm_distance": 2,
+      "reference": {
+        "profile_width_0": 0.265625,
+        "profile_width_1": 0.279296875,
+        "profile_width_2": 0.2734375,
+        "profile_width_3": 0.28125,
+        "profile_width_4": 0.28125,
+        "profile_width_5": 0.27734375,
+        "profile_width_6": 0.251953125,
+        "profile_width_7": 0.25390625,
+        "profile_width_8": 0.265625,
+        "profile_width_9": 0.263671875
+      },
+      "model_path": "models/xgboost.joblib",
+      "model_sha256": "e830010da5ce097e4f73852fcac9b547d514812a4b90d52e0b78d90ddd456221",
+      "cv_macro_f1_mean": 0.5133333333333333,
+      "validation": {
+        "macro_f1": 0.5610516934046346,
+        "accuracy": 0.5806451612903226,
+        "n": 31,
+        "per_class": {
+          "label_hilang": {
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "f1": 0.9411764705882353,
+            "support": 8
+          },
+          "label_miring": {
+            "precision": 0.35714285714285715,
+            "recall": 0.625,
+            "f1": 0.45454545454545453,
+            "support": 8
+          },
+          "normal": {
+            "precision": 0.3333333333333333,
+            "recall": 0.125,
+            "f1": 0.18181818181818182,
+            "support": 8
+          },
+          "penyok": {
+            "precision": 0.8,
+            "recall": 0.5714285714285714,
+            "f1": 0.6666666666666666,
+            "support": 7
+          }
+        },
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            5,
+            2,
+            0
+          ],
+          [
+            0,
+            6,
+            1,
+            1
+          ],
+          [
+            0,
+            3,
+            0,
+            4
+          ]
+        ],
+        "class_order": [
+          "label_hilang",
+          "label_miring",
+          "normal",
+          "penyok"
+        ]
+      }
+    }
+  },
+  "selection": "train_only_cv"
+}
