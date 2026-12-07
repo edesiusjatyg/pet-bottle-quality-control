@@ -83,5 +83,9 @@ Branch: `deliverables/final-report` (turunan `feat/dino-frozen`, yang memuat PR 
 
 1. `git checkout deliverables/final-report`
 2. Kerjakan butir 1--9 di atas berurutan. Butir 3 (test DINOv2) dan 1 (kompilasi) paling mendesak.
-3. Setelah angka berubah, jalankan ulang `tools/make_report_figures.py` dan `tools/build_final_ppt.py`,
+3. Folder `progress3_403030/results_v4_baseline/`, `results_v4_clahe/`, dan sejenisnya tidak ada di git
+   sebagai folder biasa. Pulihkan dulu dari arsip dengan `python tools/restore_v4_results.py`
+   sebelum menjalankan `tools/make_report_figures.py` (butuh `results_v4_baseline`).
+   `results_v4_dino_v2s/` sudah ada langsung di git.
+4. Setelah angka berubah, jalankan ulang `tools/make_report_figures.py` dan `tools/build_final_ppt.py`,
    lalu perbarui tabel di `docs/laporan_final/main.tex`.
