@@ -43,6 +43,14 @@
    "round": 2,
    "reused": true,
    "stopHookActive": false
+  },
+  {
+   "at": "2026-12-07T05:41:17.963Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": true
   }
  ],
  "max": 3,

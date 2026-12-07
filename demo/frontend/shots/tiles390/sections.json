@@ -1,0 +1,108 @@
+{
+ "url": "http://127.0.0.1:5300/index.html",
+ "views": {
+  "mobile": {
+   "width": 390,
+   "height": 844,
+   "navH": 56,
+   "scrollHeight": 6752,
+   "screens": 8,
+   "sections": [
+    {
+     "n": 1,
+     "tag": "section",
+     "id": "",
+     "cls": "hero hero--triptych",
+     "top": 0,
+     "h": 844,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "mobile-sec-01-a.jpg",
+       "scrollY": 0
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "tag": "section",
+     "id": "demo",
+     "cls": "section",
+     "top": 844,
+     "h": 1688,
+     "hScreens": 2,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "mobile-sec-02-a.jpg",
+       "scrollY": 844
+      },
+      {
+       "file": "mobile-sec-02-b.jpg",
+       "scrollY": 1688
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "tag": "section",
+     "id": "cara",
+     "cls": "section",
+     "top": 2532,
+     "h": 1688,
+     "hScreens": 2,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "mobile-sec-03-a.jpg",
+       "scrollY": 2532
+      },
+      {
+       "file": "mobile-sec-03-b.jpg",
+       "scrollY": 3376
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "tag": "section",
+     "id": "hasil",
+     "cls": "section ground-inverse mo-io is-done",
+     "top": 4220,
+     "h": 1688,
+     "hScreens": 2,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "mobile-sec-04-a.jpg",
+       "scrollY": 4220
+      },
+      {
+       "file": "mobile-sec-04-b.jpg",
+       "scrollY": 5064
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "tag": "footer",
+     "id": "contact",
+     "cls": "footer closing",
+     "top": 5908,
+     "h": 844,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "mobile-sec-05-a.jpg",
+       "scrollY": 5908
+      }
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "at": "2026-12-07T05:44:07.515Z"
+}

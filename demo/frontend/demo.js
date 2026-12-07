@@ -13,7 +13,8 @@
   ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
   drop.addEventListener('drop', e => { if (e.dataTransfer.files[0]) run(e.dataTransfer.files[0]); });
   input.onchange = () => { if (input.files[0]) run(input.files[0]); input.value = ''; };
-  document.querySelectorAll('[data-sample]').forEach(b => b.addEventListener('click', async () => {
+  document.querySelectorAll('[data-sample]').forEach(b => b.addEventListener('click', async e => {
+    e.stopPropagation();
     const blob = await (await fetch(b.dataset.sample)).blob();
     run(new File([blob], b.dataset.sample.split('/').pop(), {type: blob.type}));
   }));

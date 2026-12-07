@@ -61,11 +61,16 @@
   .app__bar { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
   .app__status { color: var(--p-ink); font-size: var(--t-small); min-height: 1.5em; flex: 1 1 160px; }
   .app__status.err { color: var(--c-label_hilang); }
-  .samples { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-3); }
-  .samples button { padding: 0; border: 1px solid rgb(255 255 255 / .18); border-radius: var(--r-sm); background: none; cursor: pointer; overflow: hidden; aspect-ratio: 3 / 4; max-height: 330px; width: 100%; transition: border-color .15s, transform .15s; }
+  .app__view, .drop, #preview { min-width: 0; max-width: 100%; }
+  .carousel { min-width: 0; max-width: 100%; overflow: hidden; padding: 3px 0; }
+  .samples { display: flex; gap: var(--s-3); width: max-content; animation: marquee 60s linear infinite; }
+  .carousel:hover .samples, .carousel:focus-within .samples { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(calc(-50% - var(--s-3) / 2)); } }
+  @media (prefers-reduced-motion: reduce) { .samples { animation: none; } .carousel { overflow-x: auto; } }
+  .samples button { flex: 0 0 190px; }
+  .samples button { padding: 0; border: 1px solid rgb(255 255 255 / .18); border-radius: var(--r-sm); background: none; cursor: pointer; overflow: hidden; aspect-ratio: 3 / 4; transition: border-color .15s, transform .15s; }
   .samples button:hover, .samples button:focus-visible { border-color: var(--p-accent); transform: translateY(-2px); }
-  @media (max-width: 639px) { .samples { grid-template-columns: repeat(2, 1fr); } .samples button { max-height: 330px; } }
-  .samples img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+    .samples img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
   .samples button:hover img { transform: scale(1.02); }
   .res { background: var(--p-surface); border: 1px solid rgb(255 255 255 / .12); border-radius: var(--r-lg); padding: var(--s-5); min-height: 540px; }
   .res__empty { color: var(--p-ink); margin: 0; }
@@ -106,10 +111,10 @@
         <a class="nav__link" href="#demo">Demo <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
-            <a class="menu-card span-3" href="#demo"><div class="panel"><img class="frame__img" src="img/normal-1.jpg" alt="Botol Aquviva utuh dengan label lurus"></div><span class="t-card">Normal</span><span class="t-small muted">Badan utuh, label lurus.</span></a>
-            <a class="menu-card span-3" href="#demo"><div class="panel"><img class="frame__img" src="img/penyok-1.jpg" alt="Botol Aquviva dengan badan penyok"></div><span class="t-card">Penyok</span><span class="t-small muted">Lekukan terlihat di badan.</span></a>
-            <a class="menu-card span-3" href="#demo"><div class="panel"><img class="frame__img" src="img/labelmiring-1.jpg" alt="Botol Aquviva dengan label miring"></div><span class="t-card">Label miring</span><span class="t-small muted">Label tidak sejajar badan.</span></a>
-            <a class="menu-card span-3" href="#demo"><div class="panel"><img class="frame__img" src="img/labelhilang-1.jpg" alt="Botol Aquviva tanpa label"></div><span class="t-card">Label hilang</span><span class="t-small muted">Label sudah dilepas.</span></a>
+            <a class="menu-card span-3" href="#demo"><div class="panel"><img width="675" height="900" class="frame__img" src="img/m/normal-1.jpg" alt="Botol Aquviva utuh dengan label lurus"></div><span class="t-card">Normal</span><span class="t-small muted">Badan utuh, label lurus.</span></a>
+            <a class="menu-card span-3" href="#demo"><div class="panel"><img loading="lazy" width="270" height="360" class="frame__img" src="img/m/penyok-1.jpg" alt="Botol Aquviva dengan badan penyok"></div><span class="t-card">Penyok</span><span class="t-small muted">Lekukan terlihat di badan.</span></a>
+            <a class="menu-card span-3" href="#demo"><div class="panel"><img loading="lazy" width="270" height="360" class="frame__img" src="img/m/labelmiring-1.jpg" alt="Botol Aquviva dengan label miring"></div><span class="t-card">Label miring</span><span class="t-small muted">Label tidak sejajar badan.</span></a>
+            <a class="menu-card span-3" href="#demo"><div class="panel"><img loading="lazy" width="270" height="360" class="frame__img" src="img/m/labelhilang-1.jpg" alt="Botol Aquviva tanpa label"></div><span class="t-card">Label hilang</span><span class="t-small muted">Label sudah dilepas.</span></a>
           </div>
         </div>
       </div>
@@ -134,19 +139,19 @@
       </div>
       <div class="ly-collage span-6 start-4" role="img" aria-label="Foto botol Aquviva: normal, penyok, label miring dan label hilang">
         <div class="ly-collage__set is-on">
-          <div class="ly-piece" style="left: 4%; top: 6%; width: 52%; height: 88%"><img src="img/normal-2.jpg" alt="" style="object-position: 50% 50%"></div>
-          <div class="ly-piece" style="left: 60%; top: 6%; width: 36%; height: 50%"><img src="img/penyok-2.jpg" alt="" style="object-position: 50% 50%"></div>
-          <div class="ly-piece" style="left: 60%; top: 60%; width: 36%; height: 34%"><img src="img/labelhilang-2.jpg" alt="" style="object-position: 50% 40%"></div>
+          <div class="ly-piece" style="left: 4%; top: 6%; width: 52%; height: 88%"><img width="270" height="360" src="img/s/normal-2.jpg" alt="" style="object-position: 50% 50%"></div>
+          <div class="ly-piece" style="left: 60%; top: 6%; width: 36%; height: 50%"><img width="270" height="360" src="img/s/penyok-2.jpg" alt="" style="object-position: 50% 50%"></div>
+          <div class="ly-piece" style="left: 60%; top: 60%; width: 36%; height: 34%"><img width="270" height="360" src="img/s/labelhilang-2.jpg" alt="" style="object-position: 50% 40%"></div>
         </div>
         <div class="ly-collage__set" aria-hidden="true">
-          <div class="ly-piece" style="left: 4%; top: 6%; width: 36%; height: 50%"><img src="img/labelmiring-2.jpg" alt="" style="object-position: 50% 50%"></div>
-          <div class="ly-piece" style="left: 44%; top: 6%; width: 52%; height: 88%"><img src="img/penyok-3.jpg" alt="" style="object-position: 50% 50%"></div>
-          <div class="ly-piece" style="left: 4%; top: 60%; width: 36%; height: 34%"><img src="img/normal-3.jpg" alt="" style="object-position: 50% 40%"></div>
+          <div class="ly-piece" style="left: 4%; top: 6%; width: 36%; height: 50%"><img width="270" height="360" src="img/s/labelmiring-2.jpg" alt="" style="object-position: 50% 50%"></div>
+          <div class="ly-piece" style="left: 44%; top: 6%; width: 52%; height: 88%"><img width="270" height="360" src="img/s/penyok-3.jpg" alt="" style="object-position: 50% 50%"></div>
+          <div class="ly-piece" style="left: 4%; top: 60%; width: 36%; height: 34%"><img width="270" height="360" src="img/s/normal-3.jpg" alt="" style="object-position: 50% 40%"></div>
         </div>
         <div class="ly-collage__set" aria-hidden="true">
-          <div class="ly-piece" style="left: 4%; top: 6%; width: 36%; height: 50%"><img src="img/labelhilang-3.jpg" alt="" style="object-position: 50% 50%"></div>
-          <div class="ly-piece" style="left: 44%; top: 6%; width: 52%; height: 88%"><img src="img/labelmiring-3.jpg" alt="" style="object-position: 50% 50%"></div>
-          <div class="ly-piece" style="left: 4%; top: 60%; width: 36%; height: 34%"><img src="img/penyok-1.jpg" alt="" style="object-position: 50% 40%"></div>
+          <div class="ly-piece" style="left: 4%; top: 6%; width: 36%; height: 50%"><img width="270" height="360" src="img/s/labelhilang-3.jpg" alt="" style="object-position: 50% 50%"></div>
+          <div class="ly-piece" style="left: 44%; top: 6%; width: 52%; height: 88%"><img width="270" height="360" src="img/s/labelmiring-3.jpg" alt="" style="object-position: 50% 50%"></div>
+          <div class="ly-piece" style="left: 4%; top: 60%; width: 36%; height: 34%"><img width="270" height="360" src="img/s/penyok-1.jpg" alt="" style="object-position: 50% 40%"></div>
         </div>
       </div>
       <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="#demo">Coba dengan foto</a></div>
@@ -162,11 +167,33 @@
         <div class="app__view">
           <div class="drop" id="drop" tabindex="0" role="button" aria-label="Pilih atau seret foto botol">
             <div id="preview">
-              <div class="samples" role="group" aria-label="Foto contoh">
-                <button type="button" data-sample="img/normal-1.jpg" aria-label="Pakai foto contoh: normal"><img src="img/normal-1.jpg" alt="Foto contoh: botol normal"></button>
-                <button type="button" data-sample="img/penyok-1.jpg" aria-label="Pakai foto contoh: penyok"><img src="img/penyok-1.jpg" alt="Foto contoh: botol penyok"></button>
-                <button type="button" data-sample="img/labelmiring-1.jpg" aria-label="Pakai foto contoh: label miring"><img src="img/labelmiring-1.jpg" alt="Foto contoh: botol berlabel miring"></button>
-                <button type="button" data-sample="img/labelhilang-1.jpg" aria-label="Pakai foto contoh: label hilang"><img src="img/labelhilang-1.jpg" alt="Foto contoh: botol tanpa label"></button>
+              <div class="carousel" role="group" aria-label="Foto contoh, bergerak otomatis, arahkan kursor untuk berhenti">
+                <div class="samples" id="samples">
+                  <button type="button" data-sample="img/normal-1.jpg" aria-label="Pakai foto contoh: normal"><img src="img/s/normal-1.jpg" alt="Foto contoh: botol normal" loading="lazy" width="675" height="900"></button>
+                  <button type="button" data-sample="img/penyok-1.jpg" aria-label="Pakai foto contoh: penyok"><img src="img/s/penyok-1.jpg" alt="Foto contoh: botol penyok" loading="lazy" width="675" height="900"></button>
+                  <button type="button" data-sample="img/labelmiring-1.jpg" aria-label="Pakai foto contoh: label miring"><img src="img/s/labelmiring-1.jpg" alt="Foto contoh: botol berlabel miring" loading="lazy" width="675" height="900"></button>
+                  <button type="button" data-sample="img/labelhilang-1.jpg" aria-label="Pakai foto contoh: label hilang"><img src="img/s/labelhilang-1.jpg" alt="Foto contoh: botol tanpa label" loading="lazy" width="675" height="900"></button>
+                  <button type="button" data-sample="img/normal-2.jpg" aria-label="Pakai foto contoh: normal"><img src="img/s/normal-2.jpg" alt="Foto contoh: botol normal" loading="lazy" width="675" height="900"></button>
+                  <button type="button" data-sample="img/penyok-2.jpg" aria-label="Pakai foto contoh: penyok"><img src="img/s/penyok-2.jpg" alt="Foto contoh: botol penyok" loading="lazy" width="675" height="900"></button>
+                  <button type="button" data-sample="img/labelmiring-2.jpg" aria-label="Pakai foto contoh: label miring"><img src="img/s/labelmiring-2.jpg" alt="Foto contoh: botol berlabel miring" loading="lazy" width="675" height="900"></button>
+                  <button type="button" data-sample="img/labelhilang-2.jpg" aria-label="Pakai foto contoh: label hilang"><img src="img/s/labelhilang-2.jpg" alt="Foto contoh: botol tanpa label" loading="lazy" width="675" height="900"></button>
+                  <button type="button" data-sample="img/normal-3.jpg" aria-label="Pakai foto contoh: normal"><img src="img/s/normal-3.jpg" alt="Foto contoh: botol normal" loading="lazy" width="675" height="900"></button>
+                  <button type="button" data-sample="img/penyok-3.jpg" aria-label="Pakai foto contoh: penyok"><img src="img/s/penyok-3.jpg" alt="Foto contoh: botol penyok" loading="lazy" width="675" height="900"></button>
+                  <button type="button" data-sample="img/labelmiring-3.jpg" aria-label="Pakai foto contoh: label miring"><img src="img/s/labelmiring-3.jpg" alt="Foto contoh: botol berlabel miring" loading="lazy" width="675" height="900"></button>
+                  <button type="button" data-sample="img/labelhilang-3.jpg" aria-label="Pakai foto contoh: label hilang"><img src="img/s/labelhilang-3.jpg" alt="Foto contoh: botol tanpa label" loading="lazy" width="675" height="900"></button>
+                  <button tabindex="-1" type="button" data-sample="img/normal-1.jpg" aria-hidden="true" data-dup aria-label="Pakai foto contoh: normal"><img loading="lazy" src="img/s/normal-1.jpg" alt=" botol normal" width="675" height="900"></button>
+                  <button tabindex="-1" type="button" data-sample="img/penyok-1.jpg" aria-hidden="true" data-dup aria-label="Pakai foto contoh: penyok"><img loading="lazy" src="img/s/penyok-1.jpg" alt=" botol penyok" width="675" height="900"></button>
+                  <button tabindex="-1" type="button" data-sample="img/labelmiring-1.jpg" aria-hidden="true" data-dup aria-label="Pakai foto contoh: label miring"><img loading="lazy" src="img/s/labelmiring-1.jpg" alt=" botol berlabel miring" width="675" height="900"></button>
+                  <button tabindex="-1" type="button" data-sample="img/labelhilang-1.jpg" aria-hidden="true" data-dup aria-label="Pakai foto contoh: label hilang"><img loading="lazy" src="img/s/labelhilang-1.jpg" alt=" botol tanpa label" width="675" height="900"></button>
+                  <button tabindex="-1" type="button" data-sample="img/normal-2.jpg" aria-hidden="true" data-dup aria-label="Pakai foto contoh: normal"><img loading="lazy" src="img/s/normal-2.jpg" alt=" botol normal" width="675" height="900"></button>
+                  <button tabindex="-1" type="button" data-sample="img/penyok-2.jpg" aria-hidden="true" data-dup aria-label="Pakai foto contoh: penyok"><img loading="lazy" src="img/s/penyok-2.jpg" alt=" botol penyok" width="675" height="900"></button>
+                  <button tabindex="-1" type="button" data-sample="img/labelmiring-2.jpg" aria-hidden="true" data-dup aria-label="Pakai foto contoh: label miring"><img loading="lazy" src="img/s/labelmiring-2.jpg" alt=" botol berlabel miring" width="675" height="900"></button>
+                  <button tabindex="-1" type="button" data-sample="img/labelhilang-2.jpg" aria-hidden="true" data-dup aria-label="Pakai foto contoh: label hilang"><img loading="lazy" src="img/s/labelhilang-2.jpg" alt=" botol tanpa label" width="675" height="900"></button>
+                  <button tabindex="-1" type="button" data-sample="img/normal-3.jpg" aria-hidden="true" data-dup aria-label="Pakai foto contoh: normal"><img loading="lazy" src="img/s/normal-3.jpg" alt=" botol normal" width="675" height="900"></button>
+                  <button tabindex="-1" type="button" data-sample="img/penyok-3.jpg" aria-hidden="true" data-dup aria-label="Pakai foto contoh: penyok"><img loading="lazy" src="img/s/penyok-3.jpg" alt=" botol penyok" width="675" height="900"></button>
+                  <button tabindex="-1" type="button" data-sample="img/labelmiring-3.jpg" aria-hidden="true" data-dup aria-label="Pakai foto contoh: label miring"><img loading="lazy" src="img/s/labelmiring-3.jpg" alt=" botol berlabel miring" width="675" height="900"></button>
+                  <button tabindex="-1" type="button" data-sample="img/labelhilang-3.jpg" aria-hidden="true" data-dup aria-label="Pakai foto contoh: label hilang"><img loading="lazy" src="img/s/labelhilang-3.jpg" alt=" botol tanpa label" width="675" height="900"></button>
+                </div>
               </div>
               <p class="drop__hint">Klik satu foto contoh, atau seret fotomu ke sini.</p>
             </div>
@@ -200,7 +227,7 @@
           <li><span class="rows__name">Baca dengan MobileNetV3</span><p>Dua model membaca foto mentah dan hasil potongan, lalu dibandingkan.</p><span class="rows__value">4</span></li>
         </ul>
         <div class="frame frame--photo frame--fill span-6 start-7">
-          <img class="frame__img" src="img/labelmiring-2.jpg" alt="Foto botol Aquviva dengan label miring, bahan uji sistem" loading="lazy">
+          <img width="675" height="900" class="frame__img" src="img/m/labelmiring-2.jpg" alt="Foto botol Aquviva dengan label miring, bahan uji sistem" loading="lazy">
         </div>
       </div>
     </div>
