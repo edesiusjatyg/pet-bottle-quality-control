@@ -72,6 +72,8 @@
   .samples button:hover, .samples button:focus-visible { border-color: var(--p-accent); transform: translateY(-2px); }
     .samples img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
   .samples button:hover img { transform: scale(1.02); }
+  @media (max-width: 639px) { #hasil .t-lead { margin-top: var(--s-5); } #hasil .rows { margin-bottom: var(--s-6); } #hasil .wrap { padding-bottom: var(--s-7); } .score__row { grid-template-columns: 1fr 48px; gap: var(--s-2) var(--s-3); } .score__name { grid-column: 1 / -1; } }
+  @media (min-width: 900px) { #hasil .rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-8); } #hasil .rows > li { padding-block: var(--s-3); } #hasil .score { gap: var(--s-3); } }
   .res { background: var(--p-surface); border: 1px solid rgb(255 255 255 / .12); border-radius: var(--r-lg); padding: var(--s-5); min-height: 540px; }
   .res__empty { color: var(--p-ink); margin: 0; }
   .res__verdict { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s-3); margin: 0 0 var(--s-3); }
@@ -227,7 +229,7 @@
           <li><span class="rows__name">Baca dengan MobileNetV3</span><p>Dua model membaca foto mentah dan hasil potongan, lalu dibandingkan. DINOv2 membaca keduanya juga, tanpa dilatih ulang.</p><span class="rows__value">4</span></li>
         </ul>
         <div class="frame frame--photo frame--fill span-6 start-7">
-          <img width="675" height="900" class="frame__img" src="img/m/labelmiring-2.jpg" alt="Foto botol Aquviva dengan label miring, bahan uji sistem" loading="lazy">
+          <img width="675" height="900" class="frame__img" src="img/labelmiring-2.jpg" alt="Foto botol Aquviva dengan label miring, bahan uji sistem" loading="lazy">
         </div>
       </div>
     </div>
@@ -236,23 +238,27 @@
   <section class="section ground-inverse" id="hasil" aria-labelledby="hasil-h" style="--hm: 2" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
     <div class="wrap">
       <div class="section-head">
-        <h2 id="hasil-h">Diuji pada 54 foto baru. <span class="muted">Botolnya lain dari data latih, modelnya tidak disetel ulang.</span></h2>
+        <h2 id="hasil-h">Diuji pada 47 foto validasi. <span class="muted">Modelnya dipilih dari data latih, validasi tidak ikut menyetel.</span></h2>
       </div>
-      <div class="grid grid--top fill">
-        <div class="score span-7" role="list" aria-label="Akurasi tiap model pada 54 foto baru">
-          <div class="score__row" role="listitem"><span class="score__name">MobileNetV3, foto mentah</span><span class="score__bar"><i style="width:77.8%"></i></span><span class="score__val">78%</span></div>
-          <div class="score__row" role="listitem"><span class="score__name">MobileNetV3, hasil PCD</span><span class="score__bar"><i style="width:68.5%"></i></span><span class="score__val">69%</span></div>
-          <div class="score__row" role="listitem"><span class="score__name">SVM</span><span class="score__bar"><i style="width:50%"></i></span><span class="score__val">50%</span></div>
-          <div class="score__row" role="listitem"><span class="score__name">XGBoost</span><span class="score__bar"><i style="width:48.1%"></i></span><span class="score__val">48%</span></div>
+      <div class="grid grid--top">
+        <div class="score span-7" role="list" aria-label="Akurasi tiap model pada 47 foto validasi">
+          <div class="score__row" role="listitem"><span class="score__name">DINOv2, hasil PCD</span><span class="score__bar"><i style="width:95.7%"></i></span><span class="score__val">96%</span></div>
+          <div class="score__row" role="listitem"><span class="score__name">MobileNetV3, hasil PCD</span><span class="score__bar"><i style="width:91.5%"></i></span><span class="score__val">92%</span></div>
+          <div class="score__row" role="listitem"><span class="score__name">DINOv2, foto mentah</span><span class="score__bar"><i style="width:83.0%"></i></span><span class="score__val">83%</span></div>
+          <div class="score__row" role="listitem"><span class="score__name">MobileNetV3, foto mentah</span><span class="score__bar"><i style="width:78.7%"></i></span><span class="score__val">79%</span></div>
+          <div class="score__row" role="listitem"><span class="score__name">SVM</span><span class="score__bar"><i style="width:76.6%"></i></span><span class="score__val">77%</span></div>
+          <div class="score__row" role="listitem"><span class="score__name">XGBoost</span><span class="score__bar"><i style="width:55.3%"></i></span><span class="score__val">55%</span></div>
         </div>
-        <p class="t-lead span-4 start-9">Satu foto bernilai sekitar 1,9 poin akurasi, jadi selisih kecil antar model belum berarti.</p>
+        <p class="t-lead span-4 start-9">Satu foto bernilai sekitar 2,1 poin akurasi, jadi selisih kecil antar model belum berarti. Foto dibagi acak per foto, sehingga botol yang sama bisa muncul di data latih.</p>
       </div>
-      <div class="grid grid--top fill">
-        <ul class="rows span-12" aria-label="Kesalahan terbanyak tiap model">
-          <li><span class="rows__name">MobileNetV3, foto mentah</span><p>6 dari 14 foto normal terbaca label miring.</p><span class="rows__value">6/14</span></li>
-          <li><span class="rows__name">MobileNetV3, hasil PCD</span><p>8 dari 14 foto normal terbaca label miring, 6 foto label miring terbaca penyok.</p><span class="rows__value">8/14</span></li>
-          <li><span class="rows__name">SVM</span><p>10 dari 14 foto normal terbaca label miring, begitu juga 9 dari 12 foto label hilang.</p><span class="rows__value">10/14</span></li>
-          <li><span class="rows__name">XGBoost</span><p>12 dari 14 foto normal terbaca label miring, begitu juga 10 dari 12 foto label hilang.</p><span class="rows__value">12/14</span></li>
+      <div class="grid grid--top">
+        <ul class="rows span-12" aria-label="Kesalahan terbanyak tiap model, nilai di kanan adalah jumlah foto salah">
+          <li><span class="rows__name">DINOv2, hasil PCD</span><p>Hanya 2 dari 47 foto salah: 1 label miring terbaca normal, 1 penyok terbaca label miring.</p><span class="rows__value">2/47</span></li>
+          <li><span class="rows__name">DINOv2, foto mentah</span><p>3 dari 12 foto normal terbaca label miring, 3 dari 13 foto label miring terbaca normal.</p><span class="rows__value">8/47</span></li>
+          <li><span class="rows__name">MobileNetV3, hasil PCD</span><p>2 dari 11 foto penyok terbaca label miring.</p><span class="rows__value">4/47</span></li>
+          <li><span class="rows__name">MobileNetV3, foto mentah</span><p>7 dari 12 foto normal terbaca label miring.</p><span class="rows__value">10/47</span></li>
+          <li><span class="rows__name">SVM</span><p>3 dari 13 foto label miring terbaca normal, 2 dari 12 foto normal terbaca label miring.</p><span class="rows__value">11/47</span></li>
+          <li><span class="rows__name">XGBoost</span><p>5 dari 12 foto normal terbaca label miring, 4 dari 13 foto label miring terbaca normal.</p><span class="rows__value">21/47</span></li>
         </ul>
       </div>
     </div>
