@@ -52,6 +52,21 @@ checkpoint baru. Ringkasan perbandingan ada pada `V4_RETRAINING.md`.
 Folder hasil lama tetap utuh.
 Bagian berikut mendokumentasikan eksperimen historis v3.3 dengan 102 foto.
 
+Untuk mereproduksi pembanding **native head** sesuai PPT 3, jalankan dari root:
+
+```bash
+python progress3_403030/head_comparison.py train \
+  --data data/comvis_dataset_v4 --output runs/v4_heads_clahe \
+  --device auto --clahe-edge 2 --clahe-tile 8 \
+  --folds 5 --cv-seeds 2026 42 7 --epochs 20 --augmentation-copies 5
+python progress3_403030/head_comparison.py verify \
+  --data data/comvis_dataset_v4 --output runs/v4_heads_clahe --device auto
+```
+
+Gunakan output baru dan `--clahe-edge 0` untuk kontrol baseline. Konfigurasi
+CLAHE ikut disimpan pada provenance cache, prediksi dan penjelasan head comparison.
+Folder hasil tambahan ada dalam arsip terpisah, bukan checkpoint default demo.
+
 Paket mandiri untuk eksperimen pembagian ulang dataset yang diminta. Label dan 102 foto primer tetap sama; split dibuat ulang secara random stratified per foto dengan seed 2026.
 
 Mulai dari `summary/REPORT_403030.md`, `summary/test_results.csv`, dan `summary/test_comparison.png`. Notebook GPU: **Progress3_403030_GPU.ipynb**.

@@ -41,11 +41,11 @@ def run(root,out,device_request='auto',repeats=10,channel_block=32):
     records=[];occlusion_rows=[]
     for branch in ['raw','pcd']:
         with np.load(out/'cache'/f'{branch}_val.npz',allow_pickle=False) as data:z=data['z']
-        x,_,_,_=image_views(root,val,branch,cfg['size'],0,cfg['augmentation_seed'])
+        x,_,_,_=image_views(root,val,branch,cfg['size'],0,cfg['augmentation_seed'],cfg.get('preprocessing'))
         pictures=[]
         for row in val.to_dict('records'):
             rgb=load_rgb(root/row['image_path'],1024)
-            if branch=='pcd':rgb=prepare(rgb,'roi')[0]
+            if branch=='pcd':rgb=prepare(rgb,'roi',cfg.get('preprocessing'))[0]
             pictures.append(letterbox(rgb,cfg['size']))
         for name,c in cfg['models'].items():
             if c['branch']!=branch:continue
