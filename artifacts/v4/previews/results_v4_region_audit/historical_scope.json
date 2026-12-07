@@ -1,0 +1,7 @@
+{
+  "historical_model_dir": "progress3_403030/results_v4_heads_clahe",
+  "scope": "diagnosis of already evaluated old model only",
+  "new_models_evaluated": false,
+  "model_fitting": false,
+  "new_experiment_selection_uses_test": false
+}

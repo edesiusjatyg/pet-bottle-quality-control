@@ -1,0 +1,14 @@
+{
+  "images": 20,
+  "split_counts": {
+    "train": 13,
+    "val": 7
+  },
+  "source": "existing bbox annotations, not newly fabricated labels",
+  "test_used": false,
+  "label_angle_ground_truth_available": false,
+  "mean_bbox_iou": {
+    "0": 0.7653619647328709,
+    "2": 0.7849023228591012
+  }
+}

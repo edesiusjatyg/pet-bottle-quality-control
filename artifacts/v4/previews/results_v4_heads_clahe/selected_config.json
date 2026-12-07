@@ -1,0 +1,123 @@
+{
+  "dataset": {
+    "version": "v4_split40_30_30_156photos",
+    "files": {
+      "metadata.csv": "9ac5b8d80c64245d9887d2e5d75bc4602badd6b949bdce6275bafb7892427437",
+      "class_names.json": "23ef4f61928c6ed13ba6a9df45c67a01b2b2cd8fbc1687cac427bf23299c92e4",
+      "splits/train.csv": "b20cafc647fe030149d090e676609379a990e17bf8bbdeece5ecb3965208e02d",
+      "splits/val.csv": "e2c805469f7365d7c7b1b20b32ff6b1cb1c529d504dad7d8f2f30c1fe07c9e67",
+      "splits/test.csv": "b29957d7468bca73a45431f60b6b62c81656d3443f8d8eda433515ea5cb7e0c6"
+    },
+    "class_names": [
+      "label_hilang",
+      "label_miring",
+      "normal",
+      "penyok"
+    ]
+  },
+  "preprocessing": {
+    "clahe_edge": 2.0,
+    "clahe_cap": 0.0,
+    "tile": 8
+  },
+  "models": {
+    "head_linear_raw": {
+      "family": "linear",
+      "branch": "raw",
+      "parameters": {
+        "lr": 0.003
+      },
+      "input_features": 960,
+      "model_path": "models/head_linear_raw.pt",
+      "sha256": "f9e26662b5cb844778113363f9614983117e5e4139d33b1362747c18fd997ff3",
+      "paired_cv_macro_f1": 0.8045568783068783,
+      "trainable_output_parameters": 3844
+    },
+    "head_linear_pcd": {
+      "family": "linear",
+      "branch": "pcd",
+      "parameters": {
+        "lr": 0.003
+      },
+      "input_features": 960,
+      "model_path": "models/head_linear_pcd.pt",
+      "sha256": "04485f3d9794db284a6e76d71f65b47d3ed4a8b5b78132c940fd158edcedd2b0",
+      "paired_cv_macro_f1": 0.8045568783068783,
+      "trainable_output_parameters": 3844
+    },
+    "head_native_raw": {
+      "family": "native",
+      "branch": "raw",
+      "parameters": {
+        "lr": 0.001
+      },
+      "input_features": 1280,
+      "model_path": "models/head_native_raw.pt",
+      "sha256": "b8c312938bc64825c9de102230ec3969ba6eeb7d955e8c30f42a28a17a26fdf3",
+      "paired_cv_macro_f1": 0.807308201058201,
+      "trainable_output_parameters": 5124
+    },
+    "head_native_pcd": {
+      "family": "native",
+      "branch": "pcd",
+      "parameters": {
+        "lr": 0.001
+      },
+      "input_features": 1280,
+      "model_path": "models/head_native_pcd.pt",
+      "sha256": "a9094ac152ef245f7fb1ce9121c3969e89c99cf1728f1201b98fee605446bb57",
+      "paired_cv_macro_f1": 0.807308201058201,
+      "trainable_output_parameters": 5124
+    },
+    "head_rbf_raw": {
+      "family": "rbf",
+      "branch": "raw",
+      "parameters": {
+        "C": 10.0,
+        "gamma": 0.0001
+      },
+      "input_features": 960,
+      "model_path": "models/head_rbf_raw.joblib",
+      "sha256": "ed036e97eafcded7285438753c48de688103939a1909bb1e8226647136c887b9",
+      "paired_cv_macro_f1": 0.8055357142857142,
+      "trainable_output_parameters": null
+    },
+    "head_rbf_pcd": {
+      "family": "rbf",
+      "branch": "pcd",
+      "parameters": {
+        "C": 10.0,
+        "gamma": 0.0001
+      },
+      "input_features": 960,
+      "model_path": "models/head_rbf_pcd.joblib",
+      "sha256": "b8fecf890c39f151d26b3a817f608eb2e87ca11643798c9bd8aaffe9e5d64935",
+      "paired_cv_macro_f1": 0.8055357142857142,
+      "trainable_output_parameters": null
+    }
+  },
+  "size": 224,
+  "augmentation_seed": 2026,
+  "backbone_path": "models/backbone_imagenet_v2.pt",
+  "backbone_sha256": "b7a7efa64ea61003526939d928dda076f0e46d79e7fdfc4e956c4aab9031b483",
+  "projection_path": "models/native_projection.pt",
+  "projection_sha256": "bac9896f4e068b0e069dd4c912b6058e12e4eb1e3654631a8185d7e444843a4e",
+  "source_sha256": {
+    "head_comparison.py": "1d787dc62049886a7a5522916d16b93fb5d55e98157596b2b73c759361c3ce21",
+    "common.py": "bb92622cd029b9be654f5fc889f3ca6fe85bacd6d961a04b44c9f4a91e825a1d",
+    "deep_learning.py": "c06690b48edb15ffb9b9e0cb041bc82f270a646e6682997e80f9ed7811dac6e2",
+    "vision.py": "c86ad7246386c7657eb206546acee1cfe14c3dd01873ca40e0186309aa0fe5e2"
+  },
+  "new_mlp_trained": false,
+  "selection": "matched_repeated_train_only_cv",
+  "selected_family": "native",
+  "paired_family_scores": {
+    "linear": 0.8045568783068783,
+    "native": 0.807308201058201,
+    "rbf": 0.8055357142857142
+  },
+  "selected_models": [
+    "head_native_raw",
+    "head_native_pcd"
+  ]
+}

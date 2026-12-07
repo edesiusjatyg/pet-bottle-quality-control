@@ -1,0 +1,81 @@
+{
+  "dataset": {
+    "version": "v4_split40_30_30_156photos",
+    "files": {
+      "metadata.csv": "9ac5b8d80c64245d9887d2e5d75bc4602badd6b949bdce6275bafb7892427437",
+      "class_names.json": "23ef4f61928c6ed13ba6a9df45c67a01b2b2cd8fbc1687cac427bf23299c92e4",
+      "splits/train.csv": "b20cafc647fe030149d090e676609379a990e17bf8bbdeece5ecb3965208e02d",
+      "splits/val.csv": "e2c805469f7365d7c7b1b20b32ff6b1cb1c529d504dad7d8f2f30c1fe07c9e67",
+      "splits/test.csv": "b29957d7468bca73a45431f60b6b62c81656d3443f8d8eda433515ea5cb7e0c6"
+    },
+    "class_names": [
+      "label_hilang",
+      "label_miring",
+      "normal",
+      "penyok"
+    ]
+  },
+  "preprocessing": {
+    "clahe_edge": 0.0,
+    "clahe_cap": 0.0,
+    "tile": 8
+  },
+  "models": {
+    "dl_raw_frozen_lr001": {
+      "branch": "raw",
+      "strategy": "frozen_lr001",
+      "model_path": "models/dl_raw_frozen_lr001.pt",
+      "sha256": "6026139ba775b33b30ab9d3bf091fb983557a1e3d9fe58d6407cba899ce2fa56",
+      "full_state": false
+    },
+    "dl_raw_frozen_lr003": {
+      "branch": "raw",
+      "strategy": "frozen_lr003",
+      "model_path": "models/dl_raw_frozen_lr003.pt",
+      "sha256": "f2d7c06020dd13779c86369d99365de3d4e0908ffb1a4bc62cfbeb7aa080f486",
+      "full_state": false
+    },
+    "dl_raw_partial": {
+      "branch": "raw",
+      "strategy": "partial",
+      "model_path": "models/dl_raw_partial.pt",
+      "sha256": "ccbb635d67fd367e232f4a439017468fdcf2902aa98c3e62e71a1a35ade238f1",
+      "full_state": true
+    },
+    "dl_pcd_frozen_lr001": {
+      "branch": "pcd",
+      "strategy": "frozen_lr001",
+      "model_path": "models/dl_pcd_frozen_lr001.pt",
+      "sha256": "90bb4e6fd4d7fac96ac990d395e221dfb0cb97076ca5e8fa1180321980953d67",
+      "full_state": false
+    },
+    "dl_pcd_frozen_lr003": {
+      "branch": "pcd",
+      "strategy": "frozen_lr003",
+      "model_path": "models/dl_pcd_frozen_lr003.pt",
+      "sha256": "729e5ceb0d7c91827e687fec5380aa0c986293b0d48e4aae5cb7d74143783e59",
+      "full_state": false
+    },
+    "dl_pcd_partial": {
+      "branch": "pcd",
+      "strategy": "partial",
+      "model_path": "models/dl_pcd_partial.pt",
+      "sha256": "b81502b83cf37e215328adaf1de70f12c8f80ddae6b3e80f077f6c4d34988ee9",
+      "full_state": true
+    }
+  },
+  "size": 224,
+  "seed": 2026,
+  "backbone_path": "models/backbone_imagenet_v2.pt",
+  "backbone_sha256": "accc255bbb59fc8d6e920953d2aa078b71fb43dd76bf359c7026b81164059abb",
+  "selected_strategy": "frozen_lr003",
+  "paired_cv_scores": {
+    "frozen_lr001": 0.7660661098161099,
+    "frozen_lr003": 0.7725993913493913,
+    "partial": 0.7718284030784032
+  },
+  "selected_models": [
+    "dl_raw_frozen_lr003",
+    "dl_pcd_frozen_lr003"
+  ]
+}

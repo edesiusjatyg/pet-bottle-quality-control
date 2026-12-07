@@ -1,5 +1,9 @@
 # Progress3 v3.3 — split 40:30:30 dan augmentasi
 
+Seluruh hasil v4 kini tersedia di [`artifacts/v4/`](../artifacts/v4/).
+Pulihkan dengan `python tools/restore_v4_results.py` dari root repository.
+Mulai kelanjutan pipeline DINO dari [`docs/DINO_HANDOFF.md`](../docs/DINO_HANDOFF.md).
+
 Eksperimen lanjutan area label, fallback ROI aman, dan resolusi 224/320 ada pada
 [`docs/V4_REGION_RESULTS.md`](../docs/V4_REGION_RESULTS.md). Modul baru
 `region_experiment.py` memakai train-only CV dan tidak mengevaluasi kandidat

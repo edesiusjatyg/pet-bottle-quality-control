@@ -1,0 +1,48 @@
+{
+  "checkpoints": [
+    {
+      "model": "svm",
+      "n": 47,
+      "exact_match": true
+    },
+    {
+      "model": "xgboost",
+      "n": 47,
+      "exact_match": true
+    },
+    {
+      "model": "dl_raw_frozen_lr001",
+      "n": 47,
+      "exact_match": true
+    },
+    {
+      "model": "dl_raw_frozen_lr003",
+      "n": 47,
+      "exact_match": true
+    },
+    {
+      "model": "dl_raw_partial",
+      "n": 47,
+      "exact_match": true
+    },
+    {
+      "model": "dl_pcd_frozen_lr001",
+      "n": 47,
+      "exact_match": true
+    },
+    {
+      "model": "dl_pcd_frozen_lr003",
+      "n": 47,
+      "exact_match": true
+    },
+    {
+      "model": "dl_pcd_partial",
+      "n": 47,
+      "exact_match": true
+    }
+  ],
+  "n_validation_predictions": 376,
+  "cv_parent_overlap": false,
+  "partial_backbone_updates_confirmed": true,
+  "test_used": false
+}

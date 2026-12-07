@@ -1,0 +1,87 @@
+{
+  "dataset": {
+    "version": "v4_split40_30_30_156photos",
+    "files": {
+      "metadata.csv": "9ac5b8d80c64245d9887d2e5d75bc4602badd6b949bdce6275bafb7892427437",
+      "class_names.json": "23ef4f61928c6ed13ba6a9df45c67a01b2b2cd8fbc1687cac427bf23299c92e4",
+      "splits/train.csv": "b20cafc647fe030149d090e676609379a990e17bf8bbdeece5ecb3965208e02d",
+      "splits/val.csv": "e2c805469f7365d7c7b1b20b32ff6b1cb1c529d504dad7d8f2f30c1fe07c9e67",
+      "splits/test.csv": "b29957d7468bca73a45431f60b6b62c81656d3443f8d8eda433515ea5cb7e0c6"
+    },
+    "class_names": [
+      "label_hilang",
+      "label_miring",
+      "normal",
+      "penyok"
+    ]
+  },
+  "source_sha256": {
+    "region_experiment.py": "8f556f4c004eeb713aa9c511dafe86d4192d5ece8b3cc7aff6b69bfdb12ce65c",
+    "common.py": "bb92622cd029b9be654f5fc889f3ca6fe85bacd6d961a04b44c9f4a91e825a1d",
+    "deep_learning.py": "c06690b48edb15ffb9b9e0cb041bc82f270a646e6682997e80f9ed7811dac6e2",
+    "head_comparison.py": "1d787dc62049886a7a5522916d16b93fb5d55e98157596b2b73c759361c3ce21",
+    "vision.py": "c86ad7246386c7657eb206546acee1cfe14c3dd01873ca40e0186309aa0fe5e2"
+  },
+  "preprocessing": {
+    "clahe_edge": 0.0,
+    "clahe_cap": 0.0,
+    "tile": 8
+  },
+  "selected_model": "guarded_bottle_320",
+  "models": {
+    "bottle_224": {
+      "region": "bottle",
+      "size": 224,
+      "learning_rate": 0.003,
+      "cv_macro_f1": 0.7870767195767195,
+      "model_path": "models/bottle_224.pt",
+      "sha256": "2a06e6eea09dc60782468855cda295da50adcac9445505af9db315c2c9a7ba66"
+    },
+    "bottle_320": {
+      "region": "bottle",
+      "size": 320,
+      "learning_rate": 0.001,
+      "cv_macro_f1": 0.7976370851370851,
+      "model_path": "models/bottle_320.pt",
+      "sha256": "a5c2cefc5d825f0822f5ff25a7be81aef7f035d0a06ff05e84dda77993117536"
+    },
+    "guarded_bottle_224": {
+      "region": "guarded_bottle",
+      "size": 224,
+      "learning_rate": 0.003,
+      "cv_macro_f1": 0.7698941798941799,
+      "model_path": "models/guarded_bottle_224.pt",
+      "sha256": "8a995d9916f0246664772d31ed5f17c0c3f67930f225cc35c7980fd68c259dab"
+    },
+    "guarded_bottle_320": {
+      "region": "guarded_bottle",
+      "size": 320,
+      "learning_rate": 0.001,
+      "cv_macro_f1": 0.8028354978354978,
+      "model_path": "models/guarded_bottle_320.pt",
+      "sha256": "360137017ff6c78308ecee3f18a603a942535a7e8039f9420805e68bd2b65079"
+    },
+    "label_context_224": {
+      "region": "label_context",
+      "size": 224,
+      "learning_rate": 0.003,
+      "cv_macro_f1": 0.801415343915344,
+      "model_path": "models/label_context_224.pt",
+      "sha256": "3ddcd8102b51b449b03af491d12007effa137b4a728c421e244296f0622849c6"
+    },
+    "label_context_320": {
+      "region": "label_context",
+      "size": 320,
+      "learning_rate": 0.003,
+      "cv_macro_f1": 0.7860233285233285,
+      "model_path": "models/label_context_320.pt",
+      "sha256": "89c62fbc9064ba47b35d4ff491120a12d3fbdf475354096d10cfb2836181f4f7"
+    }
+  },
+  "backbone_path": "models/backbone_imagenet_v2.pt",
+  "backbone_sha256": "b7a7efa64ea61003526939d928dda076f0e46d79e7fdfc4e956c4aab9031b483",
+  "projection_path": "models/native_projection.pt",
+  "projection_sha256": "bac9896f4e068b0e069dd4c912b6058e12e4eb1e3654631a8185d7e444843a4e",
+  "validation_used_for_selection": false,
+  "test_used": false
+}
