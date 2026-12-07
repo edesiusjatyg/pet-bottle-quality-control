@@ -1,0 +1,14 @@
+{
+  "all_checks_passed": true,
+  "markdown_heading_cells": 29,
+  "code_cells": 29,
+  "embedded_modules": 16,
+  "code_comment_tokens": 0,
+  "code_docstrings": 0,
+  "english_identifier_review": "Identifiers reviewed, common Indonesian variable names rejected",
+  "embedded_module_hashes_verified": true,
+  "pdf_forbidden_prose_punctuation": [],
+  "technical_identifier_punctuation_preserved": true,
+  "pdf_sha256": "d70e12085faf57acc1f65838fed1b15d188a0b47c2845c544c2643e62b3e386a",
+  "notebook_sha256": "1da249d62cb67cf0ae4222f5fcac742e780c227438fc0bf6da71d2c3ac69464d"
+}

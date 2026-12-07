@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "seconds": 105.47964429855347,
+  "seconds": 114.50591921806335,
   "cells": 58,
   "executed_code_cells": 29,
   "executor": "IPython InteractiveShell, sequential cells; isolated working directory; Jupyter kernel sockets unavailable in execution environment",
@@ -8,12 +8,12 @@
   "external_repo_python_required": false,
   "new_training_results_replace_report": false,
   "error": null,
-  "notebook_sha256": "c388d129554432b2d10dbc2e2d099e7f51d91c8d577a5cb51b9845a4b5660a98",
-  "embedded_modules_byte_exact": true,
+  "notebook_sha256": "1da249d62cb67cf0ae4222f5fcac742e780c227438fc0bf6da71d2c3ac69464d",
+  "embedded_modules_byte_exact": false,
+  "embedded_modules_ast_normalized": true,
   "notebook_schema_valid": true,
   "default_profile": "full",
-  "smoke_profile": "reduced epochs/folds/augmentation on all 156 photos",
-  "last_executed_notebook_sha256": "10c7f2f7c302c354fd20df17f60cd30d2592e8aa17b496286685afd230a30570",
-  "code_cells_unchanged_since_execution": true,
-  "revision_scope": "Identity and dataset-completeness markdown/metadata only; prior sequential code-cell execution remains applicable."
+  "code_comments": 0,
+  "docstrings": 0,
+  "markdown": "section headings only"
 }

@@ -33,7 +33,7 @@ lain dan merupakan resplit foto lama, jadi hasil tetap **eksploratif**.
 
 ## Validasi teknis
 
-IPYNB memuat 58 cell dan 16 modul source terbaca. Sebanyak 29 code cell sudah dijalankan
+IPYNB memuat 58 cell dan 16 modul source tanpa komentar atau docstring. Markdown hanya berisi heading section. Identitas disimpan dalam metadata notebook. Sebanyak 29 code cell sudah dijalankan
 berurutan dalam folder bersih memakai profil sanity pada semua 156 foto, mencakup
 training enam model, lock/test, tabel, confusion matrix dan inference. Profil FULL
 tetap default untuk pengguna. Hasil sanity tidak menggantikan metrik laporan.
@@ -67,3 +67,7 @@ Bukti terstruktur: `docs/final_verification/`. Mulai pemeriksaan ulang dengan
 Tidak ada data identitas, bukti proses, atau tambahan foto yang masih diminta.
 Pengujian di laptop presentasi tetap perlu dilakukan oleh pemilik karena lingkungan
 hardware dan sistem operasi berbeda dari lingkungan verifikasi.
+
+Laporan diperluas menjadi 6 halaman dengan technical jargon berbahasa Inggris serta
+prosa yang memakai koma dan titik. Revisi notebook telah dijalankan ulang pada
+29 code cell dengan profil sanity. Pemeriksaan gaya ada di `submission_style.json`.

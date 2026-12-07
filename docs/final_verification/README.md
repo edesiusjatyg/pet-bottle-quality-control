@@ -13,3 +13,6 @@
 - `deliverables_check.json`: pemeriksaan dataset dan konsistensi luaran, beserta blocker manusia.
 
 Identitas dan kontribusi mengikuti konfirmasi pemilik. Dataset lengkap berjumlah 156 foto. Bukti proses terpisah tidak diminta. Template dosen sudah dapat diakses dan diperiksa. Metrik test bersifat eksploratif. Dataset dan model tidak diubah.
+
+`submission_style.json` memeriksa heading-only markdown, kode tanpa komentar dan
+docstring, hash modul embedded, serta tanda baca prosa hasil ekstraksi PDF.

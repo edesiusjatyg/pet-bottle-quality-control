@@ -1,6 +1,6 @@
 """Build the single-file submission notebook with all project source embedded."""
 from pathlib import Path
-import json,hashlib,textwrap
+import json,hashlib,textwrap,ast
 ROOT=Path(__file__).resolve().parents[1]
 cells=[]
 def md(s):cells.append({'cell_type':'markdown','metadata':{},'source':textwrap.dedent(s).strip().splitlines(keepends=True)})
@@ -284,7 +284,92 @@ print('Output tersimpan:',archive)
 print('Profil:', 'SANITY, bukan hasil final' if FAST_SANITY else 'FULL')
 ''')
 notebook={'cells':cells,'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},'language_info':{'name':'python','version':'3.12'},'aquviva':{'standalone_source':True,'source_fetch_required':False,'dataset_commit':'e95e81804046bea5428341585f0626fef502437a','default_profile':'full','members':['Edesius Jaty Giovanni','Alia Atikah Sana'],'identity_complete':True,'program':'Teknik Informatika','student_ids':['245150200111021','245150207111053'],'emails':['edesiusjatyg@student.ub.ac.id','aliaatikah12@student.ub.ac.id']}},'nbformat':4,'nbformat_minor':5}
-for i,cell in enumerate(cells):cell['id']=f'aquviva-{i:03d}'
+class RemoveDocstrings(ast.NodeTransformer):
+    def visit_Module(self,node):
+        self.generic_visit(node)
+        if node.body and isinstance(node.body[0],ast.Expr) and isinstance(node.body[0].value,ast.Constant) and isinstance(node.body[0].value.value,str):
+            node.body.pop(0)
+        return node
+
+    def visit_FunctionDef(self,node):
+        self.visit_Module(node)
+        if not node.body:
+            node.body=[ast.Pass()]
+        return node
+
+    visit_AsyncFunctionDef=visit_FunctionDef
+    visit_ClassDef=visit_FunctionDef
+
+section_names=[
+    '# Aquviva full pipeline',
+    '## Configuration',
+    '## Data loading',
+    '## Pipeline modules',
+    '## Data audit',
+    '## Preprocessing and feature extraction',
+    '## Machine learning training',
+    '## MobileNetV3 training',
+    '## DINOv2 training',
+    '## CLAHE ablation',
+    '## Test evaluation',
+    '## Model comparison and error analysis',
+    '## Inference',
+    '## Output export',
+]
+module_names={
+    'common.py':'Common utilities','vision.py':'Image preprocessing',
+    'features.py':'Feature extraction','ml.py':'Machine learning',
+    'deep_learning.py':'Deep learning','audit_vision.py':'Preprocessing audit',
+    'verify.py':'Prediction verification','explain.py':'Model explanations',
+    'make_report.py':'Result reporting','run.py':'Experiment workflow',
+    'predict.py':'Baseline inference','dino_frozen.py':'DINO feature extraction',
+    'dino_test.py':'DINO test evaluation','dino_linear.py':'DINO linear heads',
+    'dino_predict.py':'DINO inference',
+}
+section_index=0
+messages={
+    'ROI tegak':'Upright ROI','Mask badan':'Body mask',
+    'Pilih RUN_ID baru untuk training baru':'Choose a new RUN_ID for a new training run',
+    'Pilih RUN_ID baru untuk training DINO baru':'Choose a new RUN_ID for a new DINO training run',
+    'CLAHE ablation tidak dijalankan. Model utama tetap CLAHE off.':'CLAHE ablation disabled. The primary model uses CLAHE off.',
+    'Menggunakan hasil test baseline yang sudah tersimpan, tanpa evaluasi ulang.':'Using saved baseline test results without reevaluation.',
+    'Menggunakan hasil test DINO yang sudah tersimpan, tanpa evaluasi ulang.':'Using saved DINO test results without reevaluation.',
+    'Prediksi':'Prediction',
+    'Inference selesai. Probabilitas belum dikalibrasi, keputusan harus ditinjau pada foto baru.':'Inference complete. Probabilities are uncalibrated.',
+    'Output tersimpan:':'Output saved:',
+    'Profil:':'Profile:',
+    'SANITY, bukan hasil final':'SANITY, not final experiment results',
+}
+for i,cell in enumerate(cells):
+    cell['id']=f'aquviva-{i:03d}'
+    if cell['cell_type']=='markdown':
+        title=''.join(cell['source']).splitlines()[0]
+        if title.startswith('### '):
+            heading='### '+module_names[title[4:]]
+        else:
+            heading=section_names[section_index]
+            section_index+=1
+        cell['source']=[heading+'\n']
+        continue
+    source=''.join(cell['source'])
+    magic=''
+    if source.startswith('%%writefile '):
+        magic,source=source.split('\n',1)
+        magic+='\n'
+    for old,new in messages.items():
+        source=source.replace(old,new)
+    tree=RemoveDocstrings().visit(ast.parse(source))
+    ast.fix_missing_locations(tree)
+    normalized=ast.unparse(tree)+'\n'
+    cell['source']=(magic+normalized).splitlines(keepends=True)
+    if magic:
+        cell['metadata']['upstream_source_sha256']=cell['metadata'].pop('embedded_source_sha256')
+        cell['metadata']['embedded_source_sha256']=hashlib.sha256(normalized.encode()).hexdigest()
+notebook['metadata']['aquviva']['style']={
+    'markdown':'section headings only','code_comments':False,
+    'docstrings':False,'variable_language':'English',
+    'embedded_source_format':'AST normalized, comments and docstrings removed',
+}
 path=ROOT/'Aquviva_Final_Full_Pipeline.ipynb';path.write_text(json.dumps(notebook,ensure_ascii=False,indent=1)+'\n')
 print(path,'cells',len(cells),'bytes',path.stat().st_size)
 if __name__=='__main__':pass

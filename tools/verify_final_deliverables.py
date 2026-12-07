@@ -31,7 +31,7 @@ def verify():
                 '245150207111053','edesiusjatyg@student.ub.ac.id',
                 'aliaatikah12@student.ub.ac.id','Teknik Informatika']
     for value in identities:
-        assert value in tex and value in notebook_text,value
+        assert value in tex and value in json.dumps(notebook['metadata']),value
     assert notebook['metadata']['aquviva']['identity_complete']
     assert 'Konfirmasi kelompok' not in tex
     tex_table=re.sub(r'\\textbf\{([^{}]*)\}',r'\1',tex)
